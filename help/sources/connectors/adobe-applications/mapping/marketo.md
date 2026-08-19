@@ -17,6 +17,10 @@ role_v2:
 ---
 # [!DNL Marketo Engage] field mappings {#marketo-engage-field-mappings}
 
+>[!NOTE]
+>
+>Marketo supports mapping between the fields and custom objects.
+
 The tables below contain the mappings between the fields in the nine [!DNL Marketo] datasets and their corresponding Experience Data Model (XDM) fields.
 
 >[!TIP]
