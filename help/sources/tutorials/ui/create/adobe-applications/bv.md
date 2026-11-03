@@ -1,10 +1,10 @@
 ---
-title: Connect Adobe Analytics To Experience Platform
-description: Learn how to bring your Adobe Analytics report suite data to Experience Platform
+title: Connect Adobe Brand Visibility To Experience Platform
+description: Learn how to bring your Adobe Brand Visibility data into Experience Platform
 ---
-# Connect Adobe Brand Visibilty to Experience Platform
+# Connect Adobe Brand Visibility to Experience Platform
 
-To learn how to use Adobe Brand Visibility source connector to ingest insights AI-generated data into Adobe Experience Platform, read this guide. 
+To learn how to use the Adobe Brand Visibility source connector to ingest insights AI-generated data into Adobe Experience Platform, read this guide. 
 
 ## Get started
 
@@ -49,7 +49,7 @@ See [Adobe Brand Visibility source connector](/help/sources/connectors/adobe-app
    
       ![Step 3 of the Brand Visibility source configuration](/help/sources/images/tutorials/create/bv/bv-source-step-3.png)
 
-   1. select **[!UICONTROL Finish]**.
+   1. Select **[!UICONTROL Finish]**.
 
 The dataset is assigned automatically and no field mapping is required.
 
