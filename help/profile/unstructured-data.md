@@ -132,145 +132,264 @@ If you fulfill all of these prerequisites, contact Adobe Customer Care for more 
 
 ## Requirements {#requirements}
 
-Before continuing Profile with unstructured data set up, you'll need to complete the following steps:
+Before setting up Profile with unstructured data, complete these prerequisites in the organization and sandbox you intend to use:
 
-- Enable [Identity Graph Linking Rules](/help/identity-service/identity-graph-linking-rules/overview.md)
-- Create a profile-enabled dataset and ingest at least one profile into this dataset
-  - This lets Profile with unstructured data create the profile narrative. This dataset is **separate** from the dataset where conversations and other unstructured data is ingested.
+- Enable [Identity Graph Linking Rules](/help/identity-service/identity-graph-linking-rules/overview.md).
+- Create a separate dataset for structured profile context, enable it for [!DNL Real-Time Customer Profile], and ingest at least one profile.
+- Obtain permission to manage the schemas, datasets, and source connections required for your ingestion path.
+- Agree on the customer identity namespace and apply your organization's consent, access, and retention requirements.
 
-Once Profile with unstructured data has been enabled, you can start using this feature by setting up the following steps:
+The structured dataset supplies profile context. Do not use the unstructured conversation dataset for this prerequisite.
 
-- Ingest unstructured data in Experience Platform
-- Configure the profile context to personalize conversations
-- Configure signals to extract data from unstructured data for activation
+>[!IMPORTANT]
+>
+>For all three ingestion paths, do not enable unstructured data schemas or datasets for standard [!DNL Real-Time Customer Profile].
+>Do not enable the unstructured data datasets for [!DNL Identity Service].
+>Defining an identity field or providing `identityMap` does not require enabling these datasets for either service.
+>Semantic profile enablement is separate from the standard **[!UICONTROL Profile]** control.
+
+After beta enablement, ingest unstructured data, configure profile context, and configure signals for activation.
 
 ## Ingest unstructured data {#ingest}
 
-In order to use unstructured data as part of your personalization process, you'll first need to ingest that data into Experience Platform.
+Choose an ingestion path based on the source of your conversations. Source ingestion and semantic profile processing are separate operations.
 
-The method to ingest unstructured data differs, depending on the source of the unstructured data.
+Semantic profile enablement makes datasets eligible for conversation storage and signal extraction. It does not confirm that conversations have been processed.
+
+| Source | Resources you configure | Resources created by the system | Semantic profile enablement |
+| --- | --- | --- | --- |
+| Standard raw text | Schema, dataset, source connection, and field mappings | Resources provisioned by your selected source connector | Arrange enablement for your dataset with Adobe. |
+| [!DNL WhatsApp Business] | Source account, dataflow, and webhook configuration | Schema, dataset, and field mappings | The system sets `semanticProfile.enablement.status` to `READY`. |
+| [!DNL Brand Concierge] conversations | [!DNL Brand Concierge] setup | Schemas and datasets for prompts, responses, and feedback | The system sets `semanticProfile.enablement.status` to `READY`. |
 
 >[!BEGINTABS]
 
 >[!TAB Standard raw text]
 
-For the standard simple identity with raw text use case, you can use an ExperienceEvent schema and dataset to ingest the data in to Experience Platform. This is best used for most use cases, including importing transcripts, conversations, notes, and reviews.
+Use this path for completed transcripts, conversations, notes, and reviews with a customer identity and text content.
+For completed chat transcripts, model one completed session as one event. Prepare the complete transcript before delivery.
 
-### Create a schema
+### Create a schema {#raw-text-schema}
 
->[!IMPORTANT]
->
->Do **not** enable the unstructured data schema for Profile. or the unstructured data dataset for Profile and Identity.
+Create an XDM ExperienceEvent schema with the standard **[!UICONTROL Unstructured Content Details]** field group.
+Follow the [schema creation tutorial](/help/xdm/tutorials/create-schema-ui.md), with these requirements:
 
-You'll first need to create an XDM ExperienceEvent schema for the dataset. This schema needs to include the following information:
+1. Select the **[!UICONTROL Experience Event]** class when creating the schema.
+1. Add **[!UICONTROL Unstructured Content Details]** from the standard field groups.
+1. Confirm that `unstructuredContent.identity` and `unstructuredContent.rawText` are strings.
+1. Configure the customer identity using an identity descriptor or `identityMap`.
+1. Save the schema without enabling **[!UICONTROL Profile]**.
 
-- The `unstructuredContent` field group. For more information about the unstructured content field group, look at the [XDM GitHub](https://github.com/adobe/xdm/blob/master/components/fieldgroups/experience-event/experienceevent-unstructured-content.schema.json).
-- An identity to mark the known individual. This identity can either be an identity map or a field that's marked as the identity descriptor.
+For the example in this guide, select `unstructuredContent.identity` and select **[!UICONTROL Identity]** in **[!UICONTROL Field properties]**.
+Choose **[!UICONTROL Email]** under **[!UICONTROL Identity namespace]**, leave **[!UICONTROL Primary identity]** unchecked, and select **[!UICONTROL Apply]**.
+Save the schema. Use the namespace agreed for your customer identities rather than assuming every source uses email.
 
-To learn how to create a schema, read the [create a schema guide](/help/xdm/tutorials/create-schema-ui.md).
+Read [Define identity fields](/help/xdm/ui/fields/identity.md) and [Identity namespaces](/help/identity-service/features/namespaces.md) for identity configuration details.
+Do not follow generic instructions to enable this schema for [!DNL Real-Time Customer Profile].
 
-### Create a dataset
+The XDM ExperienceEvent class supplies the required `_id` and `timestamp` fields.
+The [Unstructured Content field group definition](https://github.com/adobe/xdm/blob/master/components/fieldgroups/experience-event/experienceevent-unstructured-content.schema.json){target="_blank"} supplies the transcript fields.
 
->[!IMPORTANT]
->
->Do **not** enable the unstructured data dataset for Profile or Identity.
+### Create a dataset {#raw-text-dataset}
 
-After you create the schema, you can create a dataset that uses this schema. To learn how to create a dataset based off of an existing schema, read the [create a dataset guide](/help/catalog/datasets/user-guide.md#schema).
+Create the dataset from your saved schema, even when your source file is CSV.
 
-Once you've created the dataset, you can make a PATCH request to the `v2/dataSets` endpoint while providing the ID of the newly created dataset. This lets you update the dataset for usage with Profile with unstructured data.
+1. Open **[!UICONTROL Datasets]** and select **[!UICONTROL Create dataset]**.
+1. Select **[!UICONTROL Create dataset from schema]**.
+1. Select your completed transcript schema and confirm that it uses XDM ExperienceEvent.
+1. Name the dataset, then select **[!UICONTROL Finish]**.
+1. Open **[!UICONTROL Dataset activity]** and confirm the associated schema.
+1. Record the **[!UICONTROL Dataset ID]** from **[!UICONTROL Dataset details]** and leave **[!UICONTROL Profile]** off.
 
-+++Sample patch request and response to enable the dataset for Profile with unstructured data.
+Do not select **[!UICONTROL Create dataset from CSV file]**. That option creates an ad hoc schema instead of using your configured schema.
+For the full procedure, read [Create a dataset with an existing schema](/help/catalog/datasets/user-guide.md#schema).
 
-```shell
-curl -X PATCH https://platform.adobe.io/data/foundation/catalog/v2/dataSets/67b3077efa10d92ab7a71858 \
-  -H 'Authorization: Bearer {ACCESS_TOKEN}' \
-  -H 'x-api-key: {API_KEY}' \
-  -H 'x-gw-ims-org-id: {ORG_ID}' \
-  -H 'x-sandbox-name: {SANDBOX_NAME}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "extensions": {
-        "adobe_unifiedProfile": {
-            "semanticProfile": {
-                "enablement": {
-                    "status": "READY"
-                }
-            }
-        },
-        "adobe_dataContent": {
-            "channel": "call_transcripts"
-        }
-    }
-  }'
-```
+### Arrange semantic profile enablement {#raw-text-enablement}
 
-A successful response returns HTTP status 200 with the ID of your newly updated dataset.
+Standard raw text datasets, including transcripts delivered through [!DNL Amazon S3], require semantic profile enablement for the selected dataset.
+Before starting the initial load, contact Adobe Customer Care to confirm the supported enablement procedure for your organization and sandbox.
+Provide your organization ID, sandbox, dataset ID, identity namespace, source, and completed transcript model.
+Ask Adobe to confirm the required channel metadata and whether existing batches need additional processing.
+
+Keep channel metadata separate from semantic profile enablement. Do not use the standard **[!UICONTROL Profile]** control for either operation.
+After enablement, [inspect the dataset metadata](#verify-semantic-enablement) and verify conversation availability separately.
+
+### Prepare transcript records {#raw-text-records}
+
+Prepare one row per completed session. The following example maps four source columns to the required event and transcript fields.
+
+| Source column | Example value | Target XDM field |
+| --- | --- | --- |
+| `session_id` | `chat-session-001` | `_id` |
+| `session_end_time` | `2026-10-29T18:03:00Z` | `timestamp` |
+| `email` | `amina@example.com` | `unstructuredContent.identity` |
+| `transcript` | Complete transcript as a string | `unstructuredContent.rawText` |
+
+The mapped record has the following structure. This synthetic transcript contains one exchange for readability.
 
 ```json
-[
-    "@/dataSets/67b3077efa10d92ab7a71858"
-]
+{
+  "_id": "chat-session-001",
+  "timestamp": "2026-10-29T18:03:00Z",
+  "unstructuredContent": {
+    "identity": "amina@example.com",
+    "rawText": "[{\"speaker\":\"user\",\"content\":\"Do you offer delivery?\"},{\"speaker\":\"assistant\",\"content\":\"Yes, delivery is available.\"}]"
+  }
+}
 ```
 
-+++
+Keep the complete transcript in `rawText` as a string, not an array or object.
+Serialized messages are one possible text representation. The source connector does not assemble sessions or convert them into structured turns.
+For CSV files, use a CSV writer to escape quotes, commas, and line breaks within the transcript column.
 
-### Ingest data
+Use a unique event `_id` for each completed session. The event ID identifies the event, not the customer.
+Use stable event IDs for retries, but do not assume they prevent duplicate records in the data lake.
+Read the [XDM ExperienceEvent class reference](/help/xdm/classes/experienceevent.md) for event ID constraints.
 
-Now that the schema and dataset are set up, you can now start ingesting data into Experience Platform. You can use a standard source connector to load the data into Experience Platform, as CSV, JSON, and Parquet are all supported. When ingesting the data, put the unstructured text into the `rawText` field and the identity in the `identity` column.
+Use the actual session completion time, including a timezone, for `timestamp`.
+If you only have the last message time, define the event as observed at that time rather than asserting session completion.
+Do not substitute file upload time for the event observation time.
 
-You can now contact Adobe Customer Care with information such as the organization ID, sandbox information, dataset information, and method of ingestion (simple ID with raw text XDM) to complete the setup of data ingestion.
+### Configure source ingestion {#raw-text-source}
+
+Use a source connector that supports your delivery format. For [!DNL Amazon S3], follow these steps with the linked connector procedures:
+
+1. Complete the [Amazon S3 prerequisites](/help/sources/connectors/cloud-storage/s3.md) for your Experience Platform infrastructure.
+1. [Connect Amazon S3](/help/sources/tutorials/ui/create/cloud-storage/s3.md) using an account authorized to read the intended bucket and folder.
+1. Follow the [cloud storage dataflow tutorial](/help/sources/tutorials/ui/dataflow/batch/cloud-storage.md) to select your file or folder.
+1. For CSV files, select **[!UICONTROL Delimited]** under **[!UICONTROL Data format]** and choose the matching **[!UICONTROL Delimiter]**.
+1. In **[!UICONTROL Dataflow detail]**, select **[!UICONTROL Existing dataset]** and choose your transcript dataset.
+1. In **[!UICONTROL Mapping]**, apply the four mappings in the example, then select **[!UICONTROL Validate]** and **[!UICONTROL Preview data]**.
+1. In **[!UICONTROL Scheduling]**, configure the recurrence, UTC start time, and applicable **[!UICONTROL Backfill]** setting.
+1. In **[!UICONTROL Review]**, confirm the source, dataset, mappings, and schedule, then select **[!UICONTROL Finish]**.
+
+Leave **[!UICONTROL Profile dataset]** off if the source workflow offers that control.
+Do not follow generic connector instructions to enable this dataset for [!DNL Real-Time Customer Profile].
+Enter credentials only through the supported authentication workflow. Keep credentials out of transcript files and shared screenshots.
+
+A CSV containing serialized JSON text is still CSV. Do not select **[!UICONTROL JSON]** solely because a transcript contains serialized messages.
+For cloud storage ingestion, JSON and [!DNL Apache Parquet] files must already conform to the target XDM schema.
+For mapping details, read the [Data Prep mapping guide](/help/data-prep/ui/mapping.md).
+
+For recurring ingestion, decide whether to include existing files through **[!UICONTROL Backfill]**.
+Source file selection uses file modification times, not event timestamps. Finish uploading files before the scheduled run.
+Use dedicated source folders and uniquely named files. Review the [scheduling guidance](/help/sources/tutorials/ui/dataflow/batch/cloud-storage.md#schedule-ingestion-runs) before retrying or replacing files.
+
+### Verify source ingestion {#raw-text-verification}
+
+Check the source run and stored records before considering the initial load successful.
+
+1. After the scheduled start, inspect the run status and diagnostics using [dataflow monitoring](/help/sources/tutorials/ui/monitor.md).
+1. Open your dataset's **[!UICONTROL Dataset activity]** and inspect the batch result.
+1. After successful ingestion, select **[!UICONTROL Preview dataset]** and inspect the mapped records.
+1. Confirm the expected record count, distinct event IDs, observation timestamps, customer identities, and complete transcript strings.
+1. Resolve failed records before continuing delivery.
+
+An enabled dataflow with no runs does not confirm ingestion.
+If no run starts, check the UTC schedule, selected source path, backfill setting, and source permissions.
+A successful source run does not confirm semantic profile processing. Complete the [separate readiness checks](#verify-semantic-enablement).
 
 >[!TAB WhatsApp Business]
 
 >[!AVAILABILITY]
 >
->The [!DNL WhatsApp] connector is in **closed beta**.
+>The [!DNL WhatsApp] connector is in closed beta. Contact your Adobe representative to request access.
 
-To learn how to set up the [!DNL WhatsApp] connector, read the [[!DNL WhatsApp] connector guide](/help/sources/connectors/marketing-automation/whatsapp.md).
+Use the [WhatsApp connector overview](/help/sources/connectors/marketing-automation/whatsapp.md) and [source connection tutorial](/help/sources/tutorials/ui/create/marketing-automation/whatsapp.md) to configure message delivery.
+Complete the business account subscription, webhook verification, and message subscription described in those guides.
 
-When you set up the WhatsApp connector, the **[!DNL WhatsApp] Webhook Raw Event** dataset is automatically created. This dataset is automatically enabled for Profile with unstructured data with the channel info also applied.
+The connector creates or reuses the XDM ExperienceEvent schema and creates a dataset and field mappings for each dataflow.
+You do not create a replacement schema, select a target dataset, or map fields manually.
+Identify the assigned dataset from the dataflow rather than relying only on its display name.
 
-After setting up the [!DNL WhatsApp] connector, contact Adobe Customer Care with information including the organization ID, sandbox information, channel ([!DNL WhatsApp] Business), and the mode (streaming or batch) to allowlist the connector to be used for Profile with unstructured data.
+The system applies channel metadata and sets `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` to `READY`.
+You do not need to PATCH the dataset for initial semantic profile enablement.
+Do not enable its schema or dataset for standard [!DNL Real-Time Customer Profile], or enable its dataset for [!DNL Identity Service].
 
->[!TAB Brand Concierge Conversations]
+Send a synthetic test message after completing the webhook setup.
+Use [streaming dataflow monitoring](/help/sources/tutorials/ui/monitor-streaming.md) and dataset preview to confirm that the message reached Experience Platform.
+If no records arrive, follow the [WhatsApp troubleshooting guidance](/help/sources/connectors/marketing-automation/whatsapp.md#troubleshooting).
 
-For Brand Concierge conversations, three datasets that track user prompt, agent response, and feedback are automatically created. 
+Contact Adobe Customer Care to confirm semantic profile processing for your organization and sandbox, including the applicable processing mode.
+Provide the organization ID, sandbox, and assigned dataset ID.
+Automatic dataset enablement does not replace verifying [conversation availability](#verify-semantic-enablement).
 
-To enable these datasets for Profile with unstructured data, you need to make a PATCH request to the `v2/dataSets` endpoint while providing the ID of each of the three datasets.
+>[!TAB Brand Concierge conversations]
 
-+++Sample patch request and response to enable the dataset for Profile with unstructured data.
+[!DNL Brand Concierge] provisioning creates the schemas and three datasets that capture user prompts, agent responses, and feedback.
+Use these system resources rather than creating replacements or applying the standard raw text mappings.
+
+The system applies channel metadata and sets `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` to `READY` on the conversation datasets.
+You do not need to PATCH the three datasets for initial semantic profile enablement.
+Do not enable their schemas or datasets for standard [!DNL Real-Time Customer Profile], or enable their datasets for [!DNL Identity Service].
+
+Identify all three datasets in your organization and sandbox, and record their dataset IDs.
+If a dataset is missing, contact Adobe Customer Care rather than creating a substitute.
+Generate a synthetic test conversation and inspect the corresponding records using [dataset activity and preview](/help/catalog/datasets/user-guide.md#view-datasets).
+Check enablement metadata for each dataset, then verify [conversation availability](#verify-semantic-enablement).
+
+>[!ENDTABS]
+
+## Verify semantic profile enablement {#verify-semantic-enablement}
+
+Inspect dataset enablement independently from source ingestion. Use the same organization and sandbox throughout verification.
+
+Before making API requests, read [Getting started with Catalog Service](/help/catalog/api/getting-started.md) for authentication and required headers.
+Use your dataset ID in the following [dataset lookup request](/help/catalog/api/look-up-object.md).
 
 ```shell
-curl -X PATCH https://platform.adobe.io/data/foundation/catalog/v2/dataSets/67b3077efa10d92ab7a71858 \
+curl -X GET \
+  'https://platform.adobe.io/data/foundation/catalog/dataSets/{DATASET_ID}?properties=name,extensions' \
   -H 'Authorization: Bearer {ACCESS_TOKEN}' \
   -H 'x-api-key: {API_KEY}' \
   -H 'x-gw-ims-org-id: {ORG_ID}' \
-  -H 'x-sandbox-name: {SANDBOX_NAME}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "extensions": {
-        "adobe_unifiedProfile": {
-            "semanticProfile": {
-                "enablement": {
-                    "status": "READY"
-                }
-            }
-        }
-    }
-  }'
+  -H 'x-sandbox-name: {SANDBOX_NAME}'
 ```
 
-A successful response returns HTTP status 200 with the ID of your newly updated dataset.
+A successful lookup returns HTTP status 200 and a dataset object keyed by dataset ID.
+The following illustrative response shows the semantic profile status. Your dataset can contain additional extension metadata.
 
 ```json
-[
-    "@/dataSets/67b3077efa10d92ab7a71858"
-]
+{
+  "{DATASET_ID}": {
+    "name": "Example conversation dataset",
+    "extensions": {
+      "adobe_unifiedProfile": {
+        "semanticProfile": {
+          "enablement": {
+            "status": "READY"
+          }
+        }
+      }
+    }
+  }
+}
 ```
 
-+++
+Confirm that `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` is `READY`.
+For [!DNL Brand Concierge], inspect all three datasets.
+If the field is missing or not `READY`, provide Adobe Customer Care with the dataset ID and returned status.
+Do not modify system metadata to bypass an enablement issue.
 
->[!ENDTABS]
+Use these separate checks to assess readiness:
+
+| Check | Evidence | What it does not prove |
+| --- | --- | --- |
+| Source ingestion | Successful source processing and expected records in the target dataset | Semantic profile enablement or conversation availability |
+| Semantic profile enablement | Dataset metadata contains `semanticProfile.enablement.status` set to `READY` | Completed conversation processing or successful signal extraction |
+| Conversation availability | Adobe confirms the expected conversation is available for an authorized customer identity | That signals have been configured or extracted |
+
+During beta onboarding, work with Adobe to verify downstream conversation availability after the test ingestion.
+Provide the dataset IDs, test event or conversation identifiers, run or batch details, and customer identity namespace.
+
+## Manage conversation ingestion {#manage-conversation-ingestion}
+
+Distinguish source delivery from semantic profile processing when requesting changes.
+Stopping a source dataflow is not the same operation as changing semantic profile enablement or deleting stored conversations.
+
+Contact Adobe Customer Care to confirm the supported procedure for starting or stopping semantic profile processing in your organization and sandbox.
+Ask how the change affects future records, existing conversations, and signal extraction before applying it.
+Do not assume that changing or removing the `READY` value is a supported opt out procedure.
 
 ## Configure the profile context
 
