@@ -711,7 +711,7 @@ curl -X POST "https://platform.adobe.io/data/core/semanticprofile/query/v1/profi
 | `entityId` | The identity value within the namespace. You **must** URL encode reserved characters. |
 
 | Request field | Type | Description |
-| ------------- | -------- | ---- | ----------- |
+| ------------- | -------- | ---- |
 | `conversations` | Object | An object that determines you want to return information about the conversations. By leaving it as an empty object, you automatically will receive information about the interactions, metadata, and signals.  |
 
 A sample response returns HTTP status 200 with information about the conversations for the requested entity.
