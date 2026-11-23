@@ -74,16 +74,7 @@ You can use the Catalog Service to submit requests for dataset deletion. For mor
 
 The [[!UICONTROL Data Hygiene] workspace](../../hygiene/ui/overview.md) in the Adobe Experience Platform UI allows you to schedule expirations for datasets. When a dataset reaches its expiration date, the data lake, Identity Service, and Real-Time Customer Profile begin separate processes to remove the dataset's contents from their respective services. For more information, read the guide on [managing dataset expirations using the [!UICONTROL Data Hygiene] workspace](../../hygiene/ui/dataset-expiration.md).
 
-The table below provides a breakdown of differences between dataset deletion in Catalog Service and Data hygiene:
-
-| Dataset deletion | Catalog Service | Data hygiene |
-| --- | --- | --- |
-| Accepted use cases |  Delete full datasets and their associated identity information in Experience Platform. | Management of data stored in Experience Platform. |
-| Estimated latency | Days | Days |
-| Services impacted | Dataset deletion through Catalog Service deletes data from Identity Service, Real-Time Customer Profile, and data lake. | Dataset deletion through Data hygiene deletes data from Identity Service, Real-Time Customer Profile, and data lake. |
-| Deletion pattern | Delete linked identities from Identity Service established by a particular dataset. | Delete linked identities from Identity Service established by a particular dataset, based on expiration schedule. |
-
-{style="table-layout:auto"}
+Dataset deletion and scheduled expiration use the same deletion process. The difference is when deletion begins: when you submit a deletion request or when the dataset reaches its expiration date.
 
 ## Different states of identity graphs after deletion
 
