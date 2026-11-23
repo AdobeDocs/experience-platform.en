@@ -62,9 +62,9 @@ The table below provides a breakdown of single identity deletion in Privacy Serv
 
 {style="table-layout:auto"}
 
-## Dataset deletion
+## Identity deletion through dataset deletion
 
-The following sections outline the mechanisms that can be used to delete datasets and associated identity linkages in Experience Platform.
+Deleting a dataset removes the identity linkages established by that dataset. Identities can remain in a graph if other datasets still provide links between them.
 
 ### Dataset deletion in Catalog Service
 
