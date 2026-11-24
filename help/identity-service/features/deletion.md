@@ -76,7 +76,9 @@ The [[!UICONTROL Data Hygiene] workspace](../../hygiene/ui/overview.md) in the A
 
 Dataset deletion and scheduled expiration use the same deletion process. The difference is when deletion begins: when you submit a deletion request or when the dataset reaches its expiration date.
 
-Data in the data lake and Real-Time Customer Profile is soft-deleted before it is physically removed. Identity Service removes the associated identity linkages through a daily job.
+Data in the data lake and Real-Time Customer Profile is soft-deleted before it is physically removed. Identity Service removes the associated identity linkages through a daily job. For the stages and completion times of scheduled dataset expiration, see the [dataset expiration processing timelines](../../hygiene/data-lifecycle-processing-timelines.md#dataset-expiration-timelines).
+
+You can recreate a deleted dataset using the same name, which also retains the same SQL table name. However, the recreated dataset receives a new dataset ID. Recreate any source dataflows that need to write to the new dataset.
 
 ## Different states of identity graphs after deletion
 
