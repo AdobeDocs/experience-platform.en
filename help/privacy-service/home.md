@@ -64,9 +64,9 @@ If your data operations fall under the purview of any of the supported regulatio
 
 In addition to legal regulations, any organizational or industry standards applicable to your organization should also be considered when making these decisions.
 
-### Label data for privacy requests {#label}
+### Prepare applications for privacy requests {#label}
 
-Depending on the [!DNL CX Enterprise] applications that you are using, you must label the specific data fields that should be accessed or deleted in response to privacy requests. The process for labeling data varies between applications. To learn how to label data for each supported Adobe application, see the document on [CX Enterprise applications](./experience-cloud-apps.md).
+The steps required to prepare data for privacy requests vary by Adobe application. Some applications require privacy-specific data labels, while others use different configuration methods. Follow the instructions for each application in the [CX Enterprise applications guide](./experience-cloud-apps.md).
 
 ### Determine the types of identity data to send to Privacy Service {#identity}
 
