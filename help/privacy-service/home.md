@@ -45,8 +45,8 @@ These decisions can be summarized through the following questions:
 
 1. **What information am I gathering from my customers?**
     * To make the best use of Privacy Service, you must have a detailed understanding of the types of data you collect from your customers, and which of it is subject to privacy regulations. See the section on [determining privacy requirements](#requirements) for more information.
-1. **Have I correctly labeled my data?**
-    * Data must be properly labeled for the service to determine which fields to access or delete during privacy jobs. See the section on [labeling data](#label) for more information.
+1. **Have I configured my applications to process privacy requests?**
+    * Each Adobe application has its own requirements for identifying the data to access or delete. See the section on [preparing applications for privacy requests](#label) for more information.
 1. **Do I know which IDs to send to Privacy Service?**
     * When sending privacy requests, individual customer IDs specific to particular Adobe applications must be provided. See the sections on [providing identity data](#identity)  and [making privacy requests](#requests) for more information.
 1. **How am I tracking my privacy jobs?**
