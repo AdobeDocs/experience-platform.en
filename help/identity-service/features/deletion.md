@@ -66,15 +66,17 @@ The table below provides a breakdown of single identity deletion in Privacy Serv
 
 Deleting a dataset removes the identity linkages established by that dataset. Identities can remain in a graph if other datasets still provide links between them.
 
-### Dataset deletion in Catalog Service
+### Delete a dataset
 
-You can use the Catalog Service to submit requests for dataset deletion. For more information on how to delete datasets with Catalog Service, read the guide on [deleting objects using the Catalog Service API](../../catalog/api/delete-object.md). Alternatively, you can use Experience Platform UI to submit requests for dataset deletion. For more information, read the [datasets user guide](../../catalog/datasets/user-guide.md#delete-a-dataset).
+You can delete a dataset through the Experience Platform UI. For more information on how to delete datasets, read the [datasets user guide](../../catalog/datasets/user-guide.md#delete-a-dataset). Alternatively, you can submit a deletion request through the Catalog Service API. For more information, read the guide on [deleting objects using the Catalog Service API](../../catalog/api/delete-object.md).
 
 ### Dataset expirations in Data hygiene
 
 The [[!UICONTROL Data Hygiene] workspace](../../hygiene/ui/overview.md) in the Adobe Experience Platform UI allows you to schedule expirations for datasets. When a dataset reaches its expiration date, the data lake, Identity Service, and Real-Time Customer Profile begin separate processes to remove the dataset's contents from their respective services. For more information, read the guide on [managing dataset expirations using the [!UICONTROL Data Hygiene] workspace](../../hygiene/ui/dataset-expiration.md).
 
 Dataset deletion and scheduled expiration use the same deletion process. The difference is when deletion begins: when you submit a deletion request or when the dataset reaches its expiration date.
+
+Data in the data lake and Real-Time Customer Profile is soft-deleted before it is physically removed. Identity Service removes the associated identity linkages through a daily job.
 
 ## Different states of identity graphs after deletion
 
