@@ -225,6 +225,8 @@ A successful response returns HTTP status 201 (Created) and the details of the n
 
 To manage the `meta:enum` of a custom field, you can update the field's parent class, field group, or data type through a PATCH request.
 
+Once you update a field's `meta:enum` through the Schema Registry API, you can no longer edit that field's suggested values in the Schema Editor UI. Use the API for subsequent updates.
+
 >[!WARNING]
 >
 >In contrast with standard fields, updating the `meta:enum` of a custom field affects all other schemas that employ that field. If you do not want changes to propagate across schemas, consider creating a new custom resource instead:
@@ -232,6 +234,23 @@ To manage the `meta:enum` of a custom field, you can update the field's parent c
 >* [Create a custom class](../api/classes.md#create)
 >* [Create a custom field group](../api/field-groups.md#create)
 >* [Create a custom data type](../api/data-types.md#create)
+
+A JSON Patch operation that targets the entire `meta:enum` object replaces its contents rather than merging entries. This also applies to an `add` operation when the object already exists. To append suggested values without losing existing entries, use either of these approaches:
+
+1. Fetch the current `meta:enum` object and merge the new entries into it. Submit a PATCH request containing the merged object, or a PUT request containing the complete updated resource.
+1. Use an `add` operation that targets the individual new property under `meta:enum`, rather than the entire object.
+
+   ```json
+   [
+     {
+       "op": "add",
+       "path": "/definitions/.../properties/.../meta:enum/newKey",
+       "value": "New Label"
+     }
+   ]
+   ```
+
+   Replace the placeholder path with your field's actual resource path.
 
 The following request updates the `meta:enum` of a "loyalty level" field provided by a custom data type:
 
