@@ -64,7 +64,7 @@ The table below provides a breakdown of single identity deletion in Privacy Serv
 
 ## Identity deletion through dataset deletion
 
-Deleting a dataset removes the identity linkages established by that dataset. Identities can remain in a graph if other datasets still provide links between them.
+WHen you delete a dataset, its identity linkages are removed. Identities can remain in a graph if other datasets still provide links between them.
 
 ### Delete a dataset
 
