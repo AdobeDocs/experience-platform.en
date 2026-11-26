@@ -1,8 +1,8 @@
 ---
 keywords: Experience Platform;home;popular topics;sources;connectors;source connectors;sources sdk;sdk;SDK
 solution: Experience Platform
-title: Use a Text Editor in Your Local Environment to Create a Sources Documentation Page
-description: This document provides steps on how to use your local environment to author documentation for your source and submit a pull request (PR).
+title: Create Sources Documentation with a Local Text Editor
+description: Learn how to use your local environment to author documentation for your source and submit a pull request (PR).
 exl-id: 4cc89d1d-bc42-473d-ba54-ab3d1a2cd0d6
 TQID: https://experienceleague.adobe.com/2cI60PYEFSn-EAZCnKuJDC9TO7Qys6-pfCzzLHjEL2E
 product_v2:
