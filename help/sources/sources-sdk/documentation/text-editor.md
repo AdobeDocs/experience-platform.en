@@ -22,7 +22,7 @@ Use a local text editor to write documentation for your source and submit it for
 
 ## Prerequisites
 
-Install [Github Desktop](https://desktop.github.com/) on your local machine before you begin.
+Install [GitHub Desktop](https://desktop.github.com/) on your local machine before you begin.
 
 ## Connect to GitHub and set up your local authoring environment
 
@@ -46,7 +46,7 @@ Wait for GitHub Desktop to clone the `experience-platform.en` repository.
 
 ![cloning](../assets/cloning.png)
 
-Once cloning is complete, create a new branch in GitHub Desktop. Select **Master** from the top navigation and then select **New branch**.
+Once cloning is complete, create a new branch in GitHub Desktop. Select **Main** from the top navigation and then select **New branch**.
 
 ![new-branch](../assets/new-branch.png)
 
@@ -62,7 +62,7 @@ Next, select **Publish branch**.
 
 Use your [preferred text editor](https://experienceleague.adobe.com/docs/contributor/contributor-guide/setup/install-tools.html#understand-markdown-editors) to create the documentation page for your source.
 
-Adobe recommends [Visual Studio Code](https://code.visualstudio.com/) with the Adobe Markdown Authoring extension. To install the extension, launch Visual Studio Code, and then select the **Extensions** tab from the left-navigation.
+Adobe recommends [Visual Studio Code](https://code.visualstudio.com/) with the Adobe Markdown Authoring extension. To install the extension, launch Visual Studio Code, and then select the **Extensions** tab in the left navigation.
 
 ![extension](../assets/extension.png)
 
@@ -90,7 +90,7 @@ To create a pull request, select **Create Pull Request**.
 
 ![create-pr-vs](../assets/create-pr-vs.png)
 
-Ensure that the base and compare branches are correct. Add a note to the PR describing your update and then select **Create pull request**. This opens a PR to merge your working branch into the master branch of the Adobe repository.
+Ensure that the base and compare branches are correct. Add a note to the PR describing your update and then select **Create pull request**. This opens a PR to merge your working branch into the main branch of the Adobe repository.
 
 >[!TIP]
 >
