@@ -1,6 +1,6 @@
 ---
-title: Adobe Analytics source connector for report suite data
-description: This document provides an overview of the Adobe Analytics source connector for Adobe Experience Platform.
+title: Adobe Brand Visibility source connector for report suite data
+description: This document provides an overview of the Adobe Adobe Brand Visibility source connector for Adobe Experience Platform.
 ---
 # Adobe Brand Visibility source connector
 
