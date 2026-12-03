@@ -92,7 +92,7 @@ Use the following procedure to verify the connection:
 
 Review the following steps if issues occur:
 
-* The dataset does not appear in AEP.
+* The dataset does not appear in Experience Platform.
 
   Verify that:
 

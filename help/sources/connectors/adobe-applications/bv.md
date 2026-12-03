@@ -49,7 +49,7 @@ Ensure you have values for all required details listed in the table below for ea
 | CDN provider | Identify the CDN that serves the site. |
 | CDN log forwarding status | Proof that logs for the site are forwarded and detected by the Brand Visibility. |
 | Site available in Brand Visibility source | Confirm that the site is available to select in the Brand Visibility source. A site is available based on the availability of parsed CDN logs in Brand Visibility. |
-| IMS organization | Use the exact IMS organization associated with Brand Visibility, Experience Platform. |
+| Adobe organization | Use the exact customer or partner organization that is associated with Brand Visibility and Experience Platform. |
 | Sandbox | Use the exact sandbox name that is designated for the inbound integration. |
 
 Confirm that each site is available to select in the Adobe Brand Visibility source before you continue.
