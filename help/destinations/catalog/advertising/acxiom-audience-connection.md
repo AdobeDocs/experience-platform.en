@@ -53,7 +53,7 @@ For example, the Marketing Operations department at a global financial services 
 Before configuring the [!DNL Acxiom Audience Connection] destination, complete the following prerequisites.
 
 * **Confirm terms of use:** Read and sign [!DNL Acxiom]'s Terms of Use Agreement. You receive the link to the agreement once your executed sales order is complete. Until you sign the agreement, the [!DNL Acxiom Audience Connection] destination card does not appear in the [!DNL Experience Platform] destination catalog. After you accept and sign the agreement, [!DNL Adobe] completes your setup and the [!DNL Acxiom Audience Connection] destination card becomes visible.
-* **Know your [!DNL Adobe] organization ID:** Your [!DNL Adobe] organization ID is needed to complete your Terms of Use Agreement. See [!DNL Adobe]'s *Organizations in Experience Cloud* topic for details on how to [view your organization ID](https://experienceleague.adobe.com/en/docs/core-services/interface/administration/organizations#concept_EA8AEE5B02CF46ACBDAD6A8508646255).
+* **Know your [!DNL Adobe] organization ID:** Your [!DNL Adobe] organization ID is needed to complete your Terms of Use Agreement. See [!DNL Adobe]'s *Organizations in CX Enterprise* topic for details on how to [view your organization ID](https://experienceleague.adobe.com/en/docs/core-services/interface/administration/organizations#concept_EA8AEE5B02CF46ACBDAD6A8508646255).
 
 ## Supported audiences {#supported-audiences}
 
@@ -249,7 +249,7 @@ The following target fields are prepopulated automatically in the order [!DNL Ac
 
 In the **[!UICONTROL Source Field]** column, enter the name of each source attribute you want to map to the corresponding target field. Or select **[!UICONTROL Select source field]** to browse available source fields.
 
-![Mapping screen showing source and target field columns with [!DNL Acxiom]'s required fields prepopulated for the [!DNL Acxiom Audience Connection] destination.](../../assets/catalog/advertising/acxiom-audience-distribution/mapping_screen.png){zoomable="yes"}
+![Mapping screen showing source and target field columns with [!DNL Acxiom]'s required fields prepopulated for the [!DNL Acxiom Audience Connection] destination.](../../assets/catalog/advertising/acxiom-audience-distribution/mapping_screen.png){width="750" zoomable="yes"}
 
 After you map all the fields, select **[!UICONTROL Next]**.
 
@@ -261,7 +261,7 @@ After you complete all the steps, review your destination connection status and 
 
 If you are satisfied with the results, select **[!UICONTROL Finish]** to activate your destination.
 
-![Review your audience screen showing the destination connection status and selected audiences.](../../assets/catalog/advertising/acxiom-audience-distribution/review_audience.png){zoomable="yes"}
+![Review your audience screen showing the destination connection status and selected audiences.](../../assets/catalog/advertising/acxiom-audience-distribution/review_audience.png){width="750" zoomable="yes"}
 
 ## Troubleshooting {#troubleshooting}
 

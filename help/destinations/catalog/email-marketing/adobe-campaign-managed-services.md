@@ -75,7 +75,7 @@ To help you better understand how and when you should use the [!DNL Adobe Campai
 
   For example, a sports attire company wants to leverage the [!DNL Adobe Experience Platform] powered audiences and activate them using [!DNL Adobe Campaign] to reach out to their customer base across the different channels supported by [!DNL Adobe Campaign]. Once the messages are sent, they want to enhance the customer profile in [!DNL Adobe Experience Platform] with experience data from [!DNL Adobe Campaign] such as sends, open and clicks.
 
-  The result is cross channel campaigns that are more consistent across the Adobe Experience cloud ecosystem and a rich customer profile that is quickly adapting and learning.
+  The result is cross channel campaigns that are more consistent across the Adobe CX Enterprise ecosystem and a rich customer profile that is quickly adapting and learning.
 
 
 * In addition to audience activation in Campaign, you can leverage the [!DNL Adobe Campaign Managed Services] destination to bring in additional profile attributes which are tied to a profile on [!DNL Adobe Experience Platform] and have a sync process in place so that they are updated in the [!DNL Adobe Campaign] database. 
@@ -95,7 +95,7 @@ To help you better understand how and when you should use the [!DNL Adobe Campai
 |Target Identity|Description|Considerations|
 |---|---|---|
 |`external_id`|Custom profile IDs|Map a source profile attribute to this target identity, such as an email address or another string or number field. Use an attribute that identifies the corresponding profile in [!DNL Adobe Campaign], such as `loyalty_ID`, `account_ID`, or `customer_ID`. This target identity only accepts source profile attributes.|
-|ECID|Experience Cloud ID|A namespace that represents ECID. This namespace can also be referred to by the following aliases: "Adobe Marketing Cloud ID", "[!DNL Adobe Experience Cloud] ID", "[!DNL Adobe Experience Platform] ID". See the following document on [ECID](/help/identity-service/features/ecid.md) for more information.|
+|ECID|ECID|A namespace that represents ECID. This namespace can also be referred to by the following aliases: "Adobe Marketing Cloud ID", "[!DNL Adobe Experience Cloud] ID", "[!DNL Adobe Experience Platform] ID". See the following document on [ECID](/help/identity-service/features/ecid.md) for more information.|
 |email_lc_sha256|Email addresses hashed with the SHA256 algorithm|Both plain text and SHA256 hashed email addresses are supported by [!DNL Adobe Experience Platform]. When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option, to have [!DNL Experience Platform] automatically hash the data on activation.|
 |phone_sha256|Phone numbers hashed with the SHA256 algorithm|Both plain text and SHA256 hashed phone numbers are supported by [!DNL Adobe Experience Platform]. When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option, to have [!DNL Experience Platform] automatically hash the data on activation.|
 |GAID|Google Advertising ID|Select the GAID target identity when your source identity is a GAID namespace.|
@@ -151,7 +151,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![[!DNL Adobe Campaign Managed Cloud Services] destination details form showing fields for Name, Description, instance selection, target mapping, and sync type.](../../assets/catalog/email-marketing/adobe-campaign-managed-services/destination-details.png)
+![[!DNL Adobe Campaign Managed Cloud Services] destination details form showing fields for Name, Description, instance selection, target mapping, and sync type.](../../assets/catalog/email-marketing/adobe-campaign-managed-services/destination-details.png){width="750" zoomable="yes"}
 
 *  **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 *  **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
@@ -208,7 +208,7 @@ Select XDM fields to export with the profiles and map them to the corresponding 
       >
       >Make sure that the deduplication key attribute's name matches a column name of the selected target mapping.
 
-    ![Attribute mapping screen showing XDM source fields mapped to [!DNL Adobe Campaign] target fields, with mandatory and deduplication key indicators.](../../assets/catalog/email-marketing/adobe-campaign-managed-services/mapping.png)
+    ![Attribute mapping screen showing XDM source fields mapped to [!DNL Adobe Campaign] target fields, with mandatory and deduplication key indicators.](../../assets/catalog/email-marketing/adobe-campaign-managed-services/mapping.png){width="750" zoomable="yes"}
 
 1. Once mapping has been performed, you can review and complete the destination configuration to start sending data to **[!DNL Campaign]**.
 [Learn how to review and complete destination configuration](/help/destinations/destination-types.md#destination-types-and-categories).
@@ -221,13 +221,13 @@ Once a destination has been activated, you can access the corresponding job and 
 
 Navigate to the **[!UICONTROL Administration]** > **[!UICONTROL Audit]** > **[!UICONTROL Audience load jobs]** menu to monitor all export jobs activated from [!DNL Adobe Experience Platform].
 
-![[!DNL Adobe Campaign] Audience load jobs screen showing export jobs activated from [!DNL Adobe Experience Platform].](../../assets/catalog/email-marketing/adobe-campaign-managed-services/campaign-jobs.png)
+![[!DNL Adobe Campaign] Audience load jobs screen showing export jobs activated from [!DNL Adobe Experience Platform].](../../assets/catalog/email-marketing/adobe-campaign-managed-services/campaign-jobs.png){width="750" zoomable="yes"}
 
 ### Access exported data {#data}
 
 For **[!UICONTROL Audience sync]**, you can check the exported audience by navigating to the **[!UICONTROL Profile and target]** > **[!UICONTROL List]** > **[!UICONTROL AEP audiences]** menu.
 
-![[!DNL Adobe Campaign] AEP audiences list view showing exported audiences from Experience Platform available under Profile and target.](../../assets/catalog/email-marketing/adobe-campaign-managed-services/campaign-audiences.png)
+![[!DNL Adobe Campaign] AEP audiences list view showing exported audiences from Experience Platform available under Profile and target.](../../assets/catalog/email-marketing/adobe-campaign-managed-services/campaign-audiences.png){width="750" zoomable="yes"}
 
 For **[!UICONTROL Profile sync (Update only)]**, data is automatically updated into the Campaign database for each profile targeted by the audience activated in the destination.
 

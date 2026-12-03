@@ -2,9 +2,18 @@
 title: setDebug()
 description: Enable debugging on your site through the browser console.
 exl-id: c042d521-46b4-441b-a91f-685e0428e4dd
-role_v2:
-  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
-    internal-label: Developer
+feature_v2:
+  - id: e08599ea-8888-4294-ba74-3ba0a7762a46
+    internal-label: Data collection tags
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
+topic_v2:
+  - id: d3cdead0-685a-4489-9250-4bb709942f66
+    internal-label: Data collection
+  - id: c1579802-ddd4-4214-8a91-97b2066abe11
+    internal-label: Troubleshooting
+autotag-review: '2026-11-05T22:08:57.077Z'
 ---
 # `setDebug()`
 
@@ -42,8 +51,8 @@ _satellite.logger.warn('Incorrect rule trigger detected');
 
 When calling this method, debug mode uses the following scope:
 
-* **Local storage**: debug mode is stored in the browser's local storage, so it persists across page loads and browser restarts. It remains enabled until you explicitly disable it or clear the site's data.
-* **Origin-scoped**: debug mode persists only for the same site (domain + port + protocol).
-* **Per browser profile**: debug mode is not cross-profile.
+* **Local storage**: Debug mode is stored in the browser's local storage, so it persists across page loads and browser restarts. It remains enabled until you explicitly disable it or clear the site's data.
+* **Origin-scoped**: Debug mode persists only for the same site (domain + port + protocol).
+* **Per browser profile**: Debug mode is not cross-profile.
 
 For the relationship between tag debug mode and Web SDK logging controls, see [Enable debug logging](../debugging/logging.md#enable-logging).

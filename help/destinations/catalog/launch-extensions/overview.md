@@ -39,7 +39,7 @@ For an introduction to tags, see the resources below:
 
 To find the extensions in the Experience Platform interface, browse to **[!UICONTROL Destinations]** > **[!UICONTROL Catalog]** and select **[!UICONTROL Extensions]** in the **[!UICONTROL Types]** filter. 
 
-![Extensions filter in the interface](../../assets/catalog/launch-extensions/filter.png)
+![Extensions filter in the interface](../../assets/catalog/launch-extensions/filter.png){width="750" zoomable="yes"}
 
 ## How tag extensions work {#how-extensions-work}
 
@@ -49,7 +49,7 @@ It is important to differentiate between tag and event forwarding extensions. Th
 
 ## Benefits of using tag extensions {#extensions-benefits}
 
-Experience Platform's tag capabilities are free for existing Experience Cloud customers. The system simplifies tag deployment on your website via easy-to-use extensions that you can install, configure, update, and delete. Tags leave a small footprint on your website and keep your pages loading quickly.
+Experience Platform's tag capabilities are free for existing CX Enterprise customers. The system simplifies tag deployment on your website via easy-to-use extensions that you can install, configure, update, and delete. Tags leave a small footprint on your website and keep your pages loading quickly.
 
 While you cannot activate audiences to tag extensions, you can set up rules to only forward event data in certain situations. This powerful functionality enables you to forward event data only in certain situations as opposed to sending event data on every interaction. For more information, read about rules in the [tags documentation](../../../tags/ui/managing-resources/rules.md).
 

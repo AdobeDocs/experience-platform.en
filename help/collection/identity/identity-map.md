@@ -2,9 +2,25 @@
 title: Using identityMap in Data Collection
 description: Learn how to construct and send identityMap payloads to identify known visitors across namespaces in your Web SDK implementation.
 exl-id: 33b409cb-48f5-4e77-ba2f-7dfe0b2cb2a9
-role_v2:
-  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
-    internal-label: Developer
+feature_v2:
+  - id: d5947817-d24b-4ba3-8126-2c3d66e9422b
+    internal-label: Web SDK
+  - id: a50ad69b-1331-40e9-b634-531a085a6a54
+    internal-label: Identities
+subfeature_v2:
+  - id: 108d0b35-90bb-47f1-aaee-ff2a1fb17a85
+    internal-label: Namespaces
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
+topic_v2:
+  - id: d3cdead0-685a-4489-9250-4bb709942f66
+    internal-label: Data collection
+  - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
+    internal-label: Customer profiles
+  - id: b23e006f-0a29-4f1d-8fd0-77aa56f3d12b
+    internal-label: Data modeling
+autotag-review: '2026-11-05T22:08:57.077Z'
 ---
 # Using identityMap in Data Collection
 
@@ -13,7 +29,7 @@ The `identityMap` payload object is how you tell the Edge Network who a visitor 
 * **Stitch activity to a person across devices and channels.** [Identity Service](/help/identity-service/home.md) links the identities you send into an [identity graph](/help/identity-service/features/identity-graph-viewer.md), connecting anonymous device-level behavior to a known person.
 * **Build unified customer profiles.** [Real-Time Customer Profile](/help/profile/home.md) uses the primary identity that you set to anchor events and attributes to a single profile, enabling person-level segmentation and audience building.
 * **Activate audiences on downstream destinations.** Many [Destinations](/help/destinations/home.md) require resolved person-level identities (hashed emails, phone numbers, etc.) to match your audiences to their user bases.
-* **Orchestrate cross-channel journeys.** [Journey Optimizer](https://experienceleague.adobe.com/docs/journey-optimizer/using/ajo-home.html) uses resolved identities to trigger and personalize journeys across email, push, and in-app channels based on a visitor's authenticated behavior.
+* **Orchestrate cross-channel journeys.** [Journey Optimizer](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/ajo-home) uses resolved identities to trigger and personalize journeys across email, push, and in-app channels based on a visitor's authenticated behavior.
 
 This page covers how to construct `identityMap` payloads, choose the right settings for each identity, and handle common implementation scenarios.
 
@@ -73,7 +89,7 @@ For the full list of standard namespaces and their definitions, see [Identity na
 
 The identifier you need is rarely available directly on the page. Common collection strategies include:
 
-* **Data layer**: Read the identifier from your site's data layer after the visitor signs in. This location is the most reliable approach because the data layer is populated by your application's backend and reflects the authenticated session state.
+* **Data layer**: Read the identifier from your site's data layer after the visitor signs in. This location is the most reliable approach because the data layer is populated by your application's backend and reflects the authenticated session state. If you use the [Adobe Client Data Layer](/help/collection/acdl/overview.md), have your site push the identifier with a sign-in event, then read it with [`getState()`](/help/collection/acdl/methods/getstate.md) when you build the identity map.
 * **Auth token or session cookie**: Decode or look up the identifier from a JWT or session cookie that your authentication system sets. Validate that the token is still active before using the value.
 * **Server-side enrichment**: Use [Data Prep for Data Collection](/help/datastreams/data-prep.md) or an [event forwarding rule](/help/tags/ui/event-forwarding/overview.md) to map or transform the identifier at the Edge before it reaches downstream services. This location is useful when the client only has an opaque session token that maps to an internal ID on the server side.
 
@@ -261,7 +277,7 @@ Key behaviors to be aware of:
 
 * **Identities sent on the same event are linked together.** If you include a CRMID and an Email namespace on the same `sendEvent` call, Identity Service creates a link between those two identities. Spreading identifiers across separate events produces weaker links and can result in fragmented graphs.
 * **The `primary` identity anchors the event in Real-Time Customer Profile.** Profile uses the primary identity to determine which profile the event belongs to. Marking the wrong identity as primary (for example, setting ECID as primary when a person-level ID is available) can cause events to be stored against device-level profiles rather than person-level profiles.
-* **The `authenticatedState` influences graph confidence.** Sending `authenticated` for an identity that has not actually been verified can create incorrect cross-device links that are difficult to undo. Use `authenticated` only when the visitor has actively proven their identity during the current session.
+* **The `authenticatedState` influences graph confidence.** Sending `authenticated` for an identity that has not been verified can create incorrect cross-device links that are difficult to undo. Use `authenticated` only when the visitor has actively proven their identity during the current session.
 
 If your implementation uses [identity graph linking rules](/help/identity-service/identity-graph-linking-rules/overview.md) (such as namespace priority or the identity optimization algorithm), review the [implementation guide](/help/identity-service/identity-graph-linking-rules/implementation-guide.md) to understand how those rules interact with the identities you send through `identityMap`.
 

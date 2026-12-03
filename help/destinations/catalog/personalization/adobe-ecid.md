@@ -34,13 +34,13 @@ topic_v2:
 
 ## Overview {#overview}
 
-This extension implements the Visitor ID Service, which identifies visitors across all [!DNL Experience Cloud] solutions.
+This extension implements the Visitor ID Service, which identifies visitors across all [!DNL CX Enterprise] solutions.
 
 [!DNL Experience Cloud] ID Service is a personalization extension in [!DNL Adobe Experience Platform]. For more information about the extension functionality, see the [Experience Cloud ID Service extension page](../../../tags/extensions/client/id-service/overview.md) in the tags documentation.
 
 This destination is a tag extension. For more information about how tags extensions work in Experience Platform, see the [tag extensions overview](../launch-extensions/overview.md).
 
-![Adobe ECID extension](../../assets/catalog/personalization/adobe-ecid/catalog.png)
+![Adobe ECID extension](../../assets/catalog/personalization/adobe-ecid/catalog.png){width="750" zoomable="yes"}
 
 ## Prerequisites {#prerequisites}
 

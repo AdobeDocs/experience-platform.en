@@ -40,7 +40,7 @@ topic_v2:
 
 Use the [!DNL Merkury Enterprise Identity] destination to build more accurate, comprehensive, and insightful consumer profiles. With improved profile data, marketers can power better insights, segments, and models resulting in more accurate targeting and predictive modeling.
 
-![A diagram showing the interconnection between Merkury and Experience Platform, including ingestion and activation](../../assets/catalog/data-partners/merkury-identity/media/image1.png)
+![A diagram showing the interconnection between Merkury and Experience Platform, including ingestion and activation](../../assets/catalog/data-partners/merkury-identity/media/image1.png){width="750" zoomable="yes"}
 
 Follow the steps in this documentation page to create a [!DNL Merkury Identity] destination connection and activate audiences for identification and enrichment using the [!DNL Adobe Experience Platform] user interface.
 
@@ -48,7 +48,7 @@ Follow the steps in this documentation page to create a [!DNL Merkury Identity] 
 >
 >If you are looking to activate audiences to media destinations with your [!DNL Merkury Connect] account, use the [!DNL Merkury Connections] destination instead.
 
-![The Merkury Enterprise Identity destination card highlighted in the Experience Platform destinations catalog.](../../assets/catalog/data-partners/merkury-identity/media/image2.png)
+![The Merkury Enterprise Identity destination card highlighted in the Experience Platform destinations catalog.](../../assets/catalog/data-partners/merkury-identity/media/image2.png){width="750" zoomable="yes"}
 
 ## Use Cases {#use-cases}
 
@@ -67,7 +67,7 @@ The [!DNL Merkury Enterprise Identity] destination provides the ability to secur
 >[!IMPORTANT]
 >
 >* To connect to the destination, you need the **View Destinations** and **Manage Destinations**, **Activate Destinations**, **View Profiles**, and **View Segments** [[access control permissions]](https://experienceleague.adobe.com/en/docs/experience-platform/access-control/home#permissions). Read the [[access control overview]](https://experienceleague.adobe.com/en/docs/experience-platform/access-control/ui/overview) or contact your product administrator to obtain the required permissions.
->* To export *identities*, you need the **View Identity Graph** [[access control permission]](https://experienceleague.adobe.com/en/docs/experience-platform/access-control/home#permissions).\![Select identity namespace highlighted in the workflow to activate audiences to destinations.](../../assets/catalog/data-partners/merkury-identity/media/image3.png)
+>* To export *identities*, you need the **View Identity Graph** [[access control permission]](https://experienceleague.adobe.com/en/docs/experience-platform/access-control/home#permissions). <br> ![Select identity namespace highlighted in the workflow to activate audiences to destinations.](../../assets/catalog/data-partners/merkury-identity/media/image3.png){zoomable="yes"}
 
 ## Supported identities {#supported-identities}
 
@@ -75,7 +75,7 @@ The [!DNL Merkury Enterprise Identity] destination provides the ability to secur
 |---|---|---|
 |GAID|Google Advertising ID|Select the GAID target identity when your source identity is a GAID namespace.|
 |IDFA|Apple ID for Advertisers|Select the IDFA target identity when your source identity is an IDFA namespace.|
-|ECID|Experience Cloud ID|A namespace that represents ECID. This namespace can also be referred to by the following aliases: "Adobe Marketing Cloud ID", "[!DNL Adobe Experience Cloud] ID", "[!DNL Adobe Experience Platform] ID". See the following document on [ECID](/help/identity-service/features/ecid.md) for more information.|
+|ECID|ECID|A namespace that represents ECID. This namespace can also be referred to by the following aliases: "Adobe Marketing Cloud ID", "[!DNL Adobe Experience Cloud] ID", "[!DNL Adobe Experience Platform] ID". See the following document on [ECID](/help/identity-service/features/ecid.md) for more information.|
 |phone_sha256|Phone numbers hashed with the SHA256 algorithm|Both plain text and SHA256 hashed phone numbers are supported by [!DNL Adobe Experience Platform]. When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option, to have [!DNL Experience Platform] automatically hash the data on activation.|
 |email_lc_sha256|Email addresses hashed with the SHA256 algorithm|Both plain text and SHA256 hashed email addresses are supported by [!DNL Adobe Experience Platform]. When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option, to have [!DNL Experience Platform] automatically hash the data on activation.|
 |extern_id|Custom user IDs|Select this target identity when your source identity is a custom namespace.|
@@ -140,13 +140,13 @@ To access your bucket on Experience Platform, you need to provide valid values f
 
 {style="table-layout:auto"}
 
-![new destination creation screen](../../assets/catalog/data-partners/merkury-identity/media/image4.png)
+![new destination creation screen](../../assets/catalog/data-partners/merkury-identity/media/image4.png){width="750" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![A screenshot of destination details](../../assets/catalog/data-partners/merkury-identity/media/image6.png)
+![A screenshot of destination details](../../assets/catalog/data-partners/merkury-identity/media/image6.png){width="750" zoomable="yes"}
 
 
 * **Name (Required)** - The name the destination will be saved under
@@ -159,13 +159,13 @@ To configure details for the destination, fill in the required and optional fiel
 >
 >When selecting the CSV option, Delimiter, Quote Character, Escape Character, Empty Value, Null Value, Compression format, and Include manifest file options will be presented, consult your Merkury team for the appropriate settings for your account.
 
-![image of csv option](../../assets/catalog/data-partners/merkury-identity/media/image8.png)
+![image of csv option](../../assets/catalog/data-partners/merkury-identity/media/image8.png){width="400" zoomable="yes"}
 
 ### Existing Account {#existing-account}
 
 Accounts already defined using the Merkury Enterprise Identity destination appear in a list pop-up. When selected, you can see details on the account in the right rail. View the example from the UI, when you navigate to **Destinations** > **Accounts**;
 
-![A screenshot of destination account in destination accounts page](../../assets/catalog/data-partners/merkury-identity/media/image5.png)
+![A screenshot of destination account in destination accounts page](../../assets/catalog/data-partners/merkury-identity/media/image5.png){width="750" zoomable="yes"}
 
 
 ### Enable alerts {#enable-alerts}

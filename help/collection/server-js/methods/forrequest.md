@@ -2,6 +2,18 @@
 title: forRequest (Server SDK)
 description: Create a handle that is scoped to a single visitor's request.
 badge: Alpha
+feature_v2:
+  - id: b7798bb6-f089-4907-8492-05fc80e10632
+    internal-label: Server API
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
+topic_v2:
+  - id: d3cdead0-685a-4489-9250-4bb709942f66
+    internal-label: Data collection
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
+    internal-label: Implementation
+autotag-review: '2026-11-05T22:08:57.077Z'
 ---
 # `forRequest` (Server SDK)
 
@@ -39,7 +51,7 @@ The handle never reuses the `cookie` or `storage` services that you passed to `c
 
 ## Return value {#return}
 
-Unlike other methods, `forRequest` doesn't return a promise. It returns a handle right away. The handle has the following methods, which work the same way as on the top-level instance:
+Unlike other methods, `forRequest` doesn't return a promise. It returns a handle immediately. The handle has the following methods, which work the same way as on the top-level instance:
 
 * [`sendEvent`](sendevent/overview.md)
 * [`getIdentity`](getidentity.md)

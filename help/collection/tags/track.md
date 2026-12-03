@@ -2,9 +2,21 @@
 title: track()
 description: Trigger a direct call rule.
 exl-id: 738cecb0-3dd4-4326-ad64-403ce584fda5
-role_v2:
-  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
-    internal-label: Developer
+feature_v2:
+  - id: e08599ea-8888-4294-ba74-3ba0a7762a46
+    internal-label: Data collection tags
+subfeature_v2:
+  - id: 1a2b3c4d-0006-4006-8006-000000000006
+    internal-label: Data collection tags rules
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
+topic_v2:
+  - id: d3cdead0-685a-4489-9250-4bb709942f66
+    internal-label: Data collection
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
+    internal-label: Implementation
+autotag-review: '2026-11-05T22:08:57.077Z'
 ---
 # `track()`
 
@@ -12,7 +24,7 @@ The `_satellite.track()` method allows you to trigger a [Direct call rule](/help
 
 >[!IMPORTANT]
 >
->Adobe considers `_satellite.track()` a **legacy implementation method**. While it is still fully supported, Adobe strongly recommends using more modern implementation practices, such as the [Adobe Client Data Layer](/help/tags/extensions/client/client-data-layer/overview.md), which is the recommended approach for new implementations.
+>Adobe considers `_satellite.track()` a **legacy implementation method**. While it is still fully supported, Adobe strongly recommends using more modern implementation practices, such as the [Adobe Client Data Layer](/help/collection/acdl/overview.md), which is the recommended approach for new implementations.
 >
 >If you opt to use `_satellite.track()` on your site, **guard every call** so that your site is not tightly coupled to the tag library. If not guarded, removing the tag property in the future causes all references to the `_satellite` object to throw errors.
 

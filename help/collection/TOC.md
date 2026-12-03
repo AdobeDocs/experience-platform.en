@@ -1,12 +1,18 @@
 ---
 audience: user
-solution: Data Collection
 user-guide-title: Data Collection
 breadcrumb-title: Data Collection
 user-guide-description: Learn how to send data to Adobe Experience Platform.
-feature: Data Collection
-role: Developer
-nudge: true
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+topic_v2:
+  - id: d3cdead0-685a-4489-9250-4bb709942f66
+    internal-label: Data collection
+autotag-review: '2026-11-05T22:08:57.077Z'
 ---
 
 # Data collection {#collection}
@@ -38,6 +44,7 @@ nudge: true
     + [applyResponse](js/commands/applyresponse.md)
     + configure {#configure}
       + [Overview](js/commands/configure/overview.md)
+      + [advertising](js/commands/configure/advertising.md)
       + [autoCollectPropositionInteractions](js/commands/configure/autocollectpropositioninteractions.md)
       + [clickCollection](js/commands/configure/clickcollection.md)
       + [clickCollectionEnabled](js/commands/configure/clickcollectionenabled.md)
@@ -119,6 +126,22 @@ nudge: true
     + [setConsent](server-js/methods/setconsent.md)
     + [setDebug](server-js/methods/setdebug.md)
   + [Differences from Web SDK](server-js/differences.md)
++ Adobe Client Data Layer {#acdl}
+  + [Overview](acdl/overview.md)
+  + [Release notes](https://github.com/adobe/adobe-client-data-layer/releases)
+  + [Install](acdl/install.md)
+  + Concepts {#acdl-concepts}
+    + [Data and the computed state](acdl/concepts/computed-state.md)
+    + [Events](acdl/concepts/events.md)
+    + [Queue and history](acdl/concepts/queue.md)
+  + Methods {#acdl-methods}
+    + [Overview](acdl/methods/overview.md)
+    + [addEventListener](acdl/methods/addeventlistener.md)
+    + [getState](acdl/methods/getstate.md)
+    + [push](acdl/methods/push.md)
+    + [removeEventListener](acdl/methods/removeeventlistener.md)
+  + [Send data with the Web SDK](acdl/web-sdk.md)
+  + [Troubleshooting](acdl/troubleshooting.md)
 + Tags client-side JavaScript {#tags}
   + [Overview](tags/overview.md)
   + [buildInfo](tags/buildinfo.md)

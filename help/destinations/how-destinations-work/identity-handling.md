@@ -45,11 +45,11 @@ For [file-based destinations](/help/destinations/destination-types.md#file-based
 
 If you choose to add identities to your file exports, note that only a single identity from the [identity namespace](/help/identity-service/features/identity-graph-viewer.md#access-identity-graph-viewer) can be selected in an export. When you select an identity for export, it is automatically selected as a [mandatory attribute](/help/destinations/ui/batch-destinations-mapping-reference.md#mandatory-attributes) and [deduplication key](/help/destinations/ui/batch-destinations-mapping-reference.md#deduplication-keys).
 
-![An identity selected as mandatory attribute and deduplication key.](/help/destinations/assets/how-destinations-work/selected-identity.png)
+![An identity selected as mandatory attribute and deduplication key.](/help/destinations/assets/how-destinations-work/selected-identity.png){width="750" zoomable="yes"}
 
 As a workaround, you can add more identities to the export if these have been ingested into [!DNL Experience Platform] as attributes. See below an example where the XDM attribute email address was selected for export, in addition to the identity namespace `Phone_E.164`.
 
-![Example of email address attribute selected for export.](/help/destinations/assets/how-destinations-work/email-selected.png)
+![Example of email address attribute selected for export.](/help/destinations/assets/how-destinations-work/email-selected.png){width="750" zoomable="yes"}
 
 ## Identity map versus XDM attribute export {#identity-map-or-attribute}
 
@@ -99,11 +99,11 @@ Note, however, that you have the flexibility to use data from either [private gr
 >
 >When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option to have [!DNL Experience Platform] automatically hash the data on activation. Read more about the **[!UICONTROL Apply transformation]** option in the [streaming destinations activation tutorial](/help/destinations/ui/activate-segment-streaming-destinations.md#apply-transformation).
 
-![Example of email address attribute mapped to identity field for Pinterest destination.](/help/destinations/assets/how-destinations-work/email-mapped-to-identity.png)
+![Example of email address attribute mapped to identity field for Pinterest destination.](/help/destinations/assets/how-destinations-work/email-mapped-to-identity.png){width="750" zoomable="yes"}
 
 ### Third-party cookie destinations {#third-party-cookie-destinations}
 
-Advertising destinations relying on third party cookies (for example: [!DNL Google Ads], [!DNL Google Ad Manager], [!DNL Google DV360], [!DNL Bing], [!DNL The Trade Desk]) do not require customers to select IDs in the activation workflow. For these destinations, when setting up an activation workflow, [!DNL Experience Platform] automatically looks up the identity match table constructed by the [Experience Cloud ID Service](https://experienceleague.adobe.com/docs/id-service/using/intro/overview.html) and exports all identities that are available for a profile and supported by the destination.
+Advertising destinations relying on third party cookies (for example: [!DNL Google Ads], [!DNL Google Ad Manager], [!DNL Google DV360], [!DNL Bing], [!DNL The Trade Desk]) do not require customers to select IDs in the activation workflow. For these destinations, when setting up an activation workflow, [!DNL Experience Platform] automatically looks up the identity match table constructed by the [Visitor ID Service](https://experienceleague.adobe.com/docs/id-service/using/intro/overview.html) and exports all identities that are available for a profile and supported by the destination.
 
 These destinations require an ID sync to happen through either the [!UICONTROL Experience Cloud ID Service] or through [!UICONTROL [!DNL Experience Platform] Web SDK]. 
 
