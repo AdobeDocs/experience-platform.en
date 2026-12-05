@@ -9,19 +9,21 @@ description: Learn how to use Real-Time Customer Profile with unstructured data,
 >
 >This feature is currently in **beta**. The functionality and documentation are subject to change. To participate in this beta, contact Adobe Customer Care or your account representative.
 
-In Adobe Experience Platform, you can consolidate your customer data into a unified view by combining data from multiple channels with Real-Time Customer Profile. Real-Time Customer Profile with unstructured data extends existing customer profiles with conversational and other text-based customer data. This lets customer-facing agents use configured profile context and conversation history, and lets marketers define signals for audience qualification and downstream personalization.
+In Adobe Experience Platform, you can consolidate your customer data into a unified view by combining data from multiple channels with Real-Time Customer Profile. Real-Time Customer Profile with unstructured data extends existing customer profiles with conversational and other text-based customer data.
+
+Use configured profile context and conversation history to personalize customer conversations through your agents. Define signals for audience qualification and downstream personalization.
 
 ## Understanding Profile with unstructured data {#understanding}
 
-Real-Time Customer Profile currently combines structured data from multiple channels, including online, offline, CRM, and third party, consolidating this data into a unified view that offers an actionable and timestamped account of every customer interaction. However, this doesn't cover unstructured data ingestion, meaning data from conversations, transcripts, or other multi-modal data (such as PDFs or images) are unavailable to be used with Profile.
+Use Real-Time Customer Profile to combine structured data from online channels, offline interactions, customer relationship management systems, and other sources. The resulting unified view records customer interactions and their timestamps. However, this structured data does not capture content from conversations, transcripts, or other unstructured sources, such as PDFs and images.
 
-Profile with unstructured data makes conversational and other text-based customer data available for customer context and signal extraction, letting you personalize interactions across supported agents and channels.
+Use Profile with unstructured data to enrich customer context with conversations and other text data. Extract signals from this data to personalize interactions across supported agents and channels.
 
-Profile with unstructured data provides the following capabilities to Experience Platform customers:
+Use Profile with unstructured data to:
 
-- **Understand customer intent**: Ingest conversations, messaging, search queries, call transcripts, surveys, and other text-based interactions to enrich the existing customer profile.
-- **Personalize conversations**: Combine profile attributes, audience membership, and conversation history together so Brand Concierge and other customer-facing agents can deliver personalized experiences with continuity across agents, sessions, devices, and channels.
-- **Activate intent in real time**: Extract marketer-defined signals from conversations and activate them through audiences, journeys, and personalization. These downstream activations can be used throughout Experience Platform, including Adobe Journey Optimizer and Target.
+- **Understand customer intent**: Enrich customer profiles with conversations, messages, search queries, call transcripts, surveys, and other text interactions.
+- **Personalize conversations**: Use profile attributes, audience membership, and conversation history with [!DNL Brand Concierge] and other agents to personalize conversations consistently across agents, sessions, devices, and channels.
+- **Activate intent in real time**: Extract signals you define from conversations and activate them through audiences, journeys, and personalization across Experience Platform, including [!DNL Adobe Journey Optimizer] and [!DNL Adobe Target].
 
 ## Use cases {#use-cases}
 
@@ -111,15 +113,15 @@ A customer discusses vehicle options, budget, and an upcoming lease expiration t
 
 ## Sample flow {#sample-flow}
 
-Consider a retailer that sells clothing and outdoor apparel.
+Suppose you sell clothing and outdoor apparel.
 
-In this scenario, a customer, John, visits the retailer's site and starts a conversational AI agent to ask for workout clothing recommendations. Since John is signed in, Profile with unstructured data can provide the configured customer context, including his Gold loyalty tier, activewear preferences, and interest in outdoor sports. The agent can then use this context to further tailor its recommendations.
+Amira signs in to your website and asks a conversational AI agent for workout clothing recommendations. Use Profile with unstructured data to share their configured customer context with the agent. This context includes their Gold loyalty tier, activewear preferences, and interest in outdoor sports.
 
-John then states "I am training for a half marathon, and mornings are freezing and windy. I need something that can keep me warm without overheating." The agent can now combine John's stated needs with his existing preferences to recommend a suitable apparel, such as a lightweight, wind-resistant running jacket.
+Amira tells the agent, "I am training for a half marathon, and mornings are freezing and windy. I need something that keeps me warm without overheating". The agent combines these needs with their existing preferences to recommend a lightweight running jacket that blocks wind.
 
-Additionally, Experience Platform uses Profile with unstructured data to detect a marketer-defined "Outdoor performance" intent signal from the conversations. As a result, this signal lets John qualify for an "Outdoor Performance Intent" audience, and support subsequent personalized experiences.
+You define an *Outdoor performance* intent signal to detect these needs in conversations. Use this signal to qualify Amira for your *Outdoor Performance Intent* audience.
 
-For example, the retailer can use the "Outdoor Performance Intent" audience to show John a cold weather training offer when he returns to the website, or send a personalized email through an application such as Adobe Journey Optimizer. With the appropriate audience and journey configured, this email can feature both relevant running apparel as well as a Gold member double points offer.
+Use the *Outdoor Performance Intent* audience to show Amira an offer for cold weather training when they return. With the appropriate audience and journey configured, you can also send a personalized email through [!DNL Adobe Journey Optimizer]. Include relevant running apparel and an offer for Gold members to earn double points.
 
 ## Beta prerequisites {#prerequisites}
 
@@ -135,7 +137,7 @@ If you fulfill all of these prerequisites, contact Adobe Customer Care for more 
 Before setting up Profile with unstructured data, complete these prerequisites in the organization and sandbox you intend to use:
 
 - Enable [Identity Graph Linking Rules](/help/identity-service/identity-graph-linking-rules/overview.md).
-- Create a separate dataset for structured profile context, enable it for [!DNL Real-Time Customer Profile], and ingest at least one profile.
+- Create a separate dataset for structured profile context, enable it for Real-Time Customer Profile, and ingest at least one profile.
 - Obtain permission to manage the schemas, datasets, and source connections required for your ingestion path.
 - Agree on the customer identity namespace and apply your organization's consent, access, and retention requirements.
 
@@ -143,10 +145,10 @@ The structured dataset supplies profile context. Do not use the unstructured con
 
 >[!IMPORTANT]
 >
->For all three ingestion paths, do not enable unstructured data schemas or datasets for standard [!DNL Real-Time Customer Profile].
->Do not enable the unstructured data datasets for [!DNL Identity Service].
->Defining an identity field or providing `identityMap` does not require enabling these datasets for either service.
->Enablement for unstructured data support in [!DNL Real-Time CDP] is separate from the standard **[!UICONTROL Profile]** control.
+>- For all three ingestion paths, do not enable unstructured data schemas or datasets for standard Real-Time Customer Profile.
+>- Do not enable the unstructured data datasets for Identity Service.
+>- Defining an identity field or providing `identityMap` does not require enabling these datasets for either service.
+>- Enablement for unstructured data support in Real-Time CDP is separate from the standard **[!UICONTROL Profile]** control.
 
 After beta enablement, ingest unstructured data, configure profile context, and configure signals for activation.
 
@@ -174,13 +176,11 @@ The following table lists cloud storage sources from the [sources catalog](/help
 | [Oracle Object Storage](/help/sources/connectors/cloud-storage/oracle-object-storage.md) | Batch |
 | [SFTP](/help/sources/connectors/cloud-storage/sftp.md) | Batch |
 
-Choose an ingestion path based on the source of your conversations.
-Source ingestion and processing for unstructured data support in [!DNL Real-Time CDP] are separate operations.
+Choose an ingestion path based on where your conversations originate. This path determines how you ingest the data, but processing in Real-Time CDP is a separate operation.
 
-Enable unstructured data support in [!DNL Real-Time CDP] to make datasets eligible for conversation storage and signal extraction.
-Enablement does not confirm that conversations have been processed.
+Your datasets need unstructured data support enabled in Real-Time CDP to be eligible for conversation storage and signal extraction. Dataset enablement alone does not confirm that your conversations have been processed.
 
-| Source | Resources you configure | Resources created by the system | Enablement for unstructured data support in [!DNL Real-Time CDP] |
+| Source | Resources you configure | Resources created by the system | Enablement for unstructured data support in Real-Time CDP |
 | --- | --- | --- | --- |
 | Standard raw text | Schema, dataset, source connection, and field mappings | Resources provisioned by your selected source connector | Arrange enablement for your dataset with Adobe. |
 | [!DNL WhatsApp Business] | Source account, dataflow, and webhook configuration | Schema, dataset, and field mappings | The system sets `semanticProfile.enablement.status` to `READY`. |
@@ -195,8 +195,7 @@ For completed chat transcripts, model one completed session as one event. Prepar
 
 ### Create a schema {#raw-text-schema}
 
-Create an XDM ExperienceEvent schema with the standard **[!UICONTROL Unstructured Content Details]** field group.
-Follow the [schema creation tutorial](/help/xdm/tutorials/create-schema-ui.md), with these requirements:
+Create an XDM ExperienceEvent schema with the standard **[!UICONTROL Unstructured Content Details]** field group. Follow the [schema creation tutorial](/help/xdm/tutorials/create-schema-ui.md), with these requirements:
 
 1. Select the **[!UICONTROL Experience Event]** class when creating the schema.
 1. Add **[!UICONTROL Unstructured Content Details]** from the standard field groups.
@@ -204,26 +203,40 @@ Follow the [schema creation tutorial](/help/xdm/tutorials/create-schema-ui.md), 
 1. Configure the customer identity using an identity descriptor or `identityMap`.
 1. Save the schema without enabling **[!UICONTROL Profile]**.
 
-For the example in this guide, select `unstructuredContent.identity` and select **[!UICONTROL Identity]** in **[!UICONTROL Field properties]**.
-Choose **[!UICONTROL Email]** under **[!UICONTROL Identity namespace]**, leave **[!UICONTROL Primary identity]** unchecked, and select **[!UICONTROL Apply]**.
-Save the schema. Use the namespace agreed for your customer identities rather than assuming every source uses email.
+To configure the identity field for the example in this guide:
 
-Read [Define identity fields](/help/xdm/ui/fields/identity.md) and [Identity namespaces](/help/identity-service/features/namespaces.md) for identity configuration details.
-Do not follow generic instructions to enable this schema for [!DNL Real-Time Customer Profile].
+1. Select `unstructuredContent.identity`.
+1. Select **[!UICONTROL Identity]** in **[!UICONTROL Field properties]**.
+1. Select **[!UICONTROL Email]** for **[!UICONTROL Identity namespace]**.
+1. Leave **[!UICONTROL Primary identity]** unchecked.
+1. Select **[!UICONTROL Apply]**.
+1. Save the schema.
 
-The XDM ExperienceEvent class supplies the required `_id` and `timestamp` fields.
-The [Unstructured Content field group definition](https://github.com/adobe/xdm/blob/master/components/fieldgroups/experience-event/experienceevent-unstructured-content.schema.json){target="_blank"} supplies the transcript fields.
+Use the identity namespace your organization has agreed to use for each source. Not every source uses email.
+
+Read [Define identity fields](/help/xdm/ui/fields/identity.md) and [Identity namespaces](/help/identity-service/features/namespaces.md) for identity configuration details. Do not follow generic instructions to enable this schema for Real-Time Customer Profile.
+
+The XDM ExperienceEvent class supplies the required `_id` and `timestamp` fields. The [Unstructured Content field group definition](https://github.com/adobe/xdm/blob/master/components/fieldgroups/experience-event/experienceevent-unstructured-content.schema.json){target="_blank"} supplies the transcript fields.
 
 #### Arrange unstructured data support in Real-Time CDP {#raw-text-enablement}
 
-Enable unstructured data support in [!DNL Real-Time CDP] for each standard raw text dataset, including transcripts delivered through [!DNL Amazon S3].
-Before starting the initial load, contact Adobe Customer Care to confirm the supported enablement procedure for your organization and sandbox.
-Provide your organization ID, sandbox, dataset ID, identity namespace, source, and completed transcript model.
-Ask Adobe to confirm the required channel metadata and whether existing batches need additional processing.
+Each standard raw text dataset requires unstructured data support in Real-Time CDP, including datasets populated through [!DNL Amazon S3].
 
-Keep channel metadata separate from enablement for unstructured data support in [!DNL Real-Time CDP].
-Do not use the standard **[!UICONTROL Profile]** control for either operation.
-After enablement, [inspect the dataset metadata](#verify-semantic-enablement) and verify conversation availability separately.
+Before your initial data load, arrange enablement with Adobe Customer Care:
+
+1. Contact Adobe Customer Care to confirm the enablement procedure for your organization and sandbox.
+1. Provide the following details:
+   - Organization ID
+   - Sandbox
+   - Dataset ID
+   - Customer identity namespace
+   - Data source
+   - Data model for completed transcripts
+1. Ask Adobe Customer Care to confirm the required channel metadata and whether existing batches need additional processing.
+
+Treat channel metadata configuration and dataset enablement as separate operations. Do not use the standard **[!UICONTROL Profile]** control for either operation.
+
+After unstructured data support is enabled, [inspect the dataset metadata](#verify-semantic-enablement). Separately verify that your conversations are available.
 
 #### Prepare transcript records {#raw-text-records}
 
@@ -249,17 +262,18 @@ The mapped record has the following structure. This synthetic transcript contain
 }
 ```
 
-Keep the complete transcript in `rawText` as a string, not an array or object.
-Serialized messages are one possible text representation. The source connector does not assemble sessions or convert them into structured turns.
-For CSV files, use a CSV writer to escape quotes, commas, and line breaks within the transcript column.
+Apply these requirements when preparing transcript records:
 
-Use a unique event `_id` for each completed session. The event ID identifies the event, not the customer.
-Use stable event IDs for retries, but do not assume they prevent duplicate records in the data lake.
-Read the [XDM ExperienceEvent class reference](/help/xdm/classes/experienceevent.md) for event ID constraints.
-
-Use the actual session completion time, including a timezone, for `timestamp`.
-If you only have the last message time, define the event as observed at that time rather than asserting session completion.
-Do not substitute file upload time for the event observation time.
+- Store the complete transcript in `rawText` as a string, not an array or object.
+  - You can use serialized messages, as shown in the example.
+  - Prepare the complete session before ingestion because the source connector does not assemble sessions or convert them into structured turns.
+  - For CSV files, use a CSV writer to escape quotes, commas, and line breaks in the transcript column.
+- Assign a unique event `_id` to each completed session to identify the event, not the customer.
+  - Reuse the same event ID for retries, but do not assume this prevents duplicate records in the data lake.
+  - Read the [XDM ExperienceEvent class reference](/help/xdm/classes/experienceevent.md) for event ID constraints.
+- Set `timestamp` to the actual session completion time, including a timezone.
+  - If only the last message time is available, use it as the event observation time, not proof of session completion.
+  - Do not use the file upload time as the event observation time.
 
 ### Create a dataset {#raw-text-dataset}
 
@@ -273,6 +287,7 @@ Create the dataset from your saved schema, even when your source file is CSV.
 1. Record the **[!UICONTROL Dataset ID]** from **[!UICONTROL Dataset details]** and leave **[!UICONTROL Profile]** off.
 
 Do not select **[!UICONTROL Create dataset from CSV file]**. That option creates an ad hoc schema instead of using your configured schema.
+
 For the full procedure, read [Create a dataset with an existing schema](/help/catalog/datasets/user-guide.md#schema).
 
 ### Configure source ingestion {#raw-text-source}
@@ -281,9 +296,9 @@ Use a source connector that supports your delivery format.
 
 >[!NOTE]
 >
->This procedure uses [!DNL Amazon S3] as an example.
->You can use any cloud storage provider supported by Adobe Experience Platform Sources.
->Choose your preferred provider from the [cloud storage sources](#ingest) and follow its connector procedures.
+>- This procedure uses [!DNL Amazon S3] as an example.
+>- You can use any cloud storage provider supported by Adobe Experience Platform Sources.
+>- Choose your preferred provider from the [cloud storage sources](#ingest) and follow its connector procedures.
 
 For the [!DNL Amazon S3] example, follow these steps with the linked connector procedures:
 
@@ -306,10 +321,7 @@ Check the source run and stored records before considering the initial load succ
 1. Confirm the expected record count, distinct event IDs, observation timestamps, customer identities, and complete transcript strings.
 1. Resolve failed records before continuing delivery.
 
-An enabled dataflow with no runs does not confirm ingestion.
-If no run starts, check the UTC schedule, selected source path, backfill setting, and source permissions.
-A successful source run does not confirm processing for unstructured data support in [!DNL Real-Time CDP].
-Complete the [separate readiness checks](#verify-semantic-enablement).
+An enabled dataflow alone does not confirm ingestion. If no run starts, check the UTC schedule, selected source path, backfill setting, and source permissions. Even after a successful source run, you must verify that Real-Time CDP has processed the conversations for unstructured data support. Complete the [separate readiness checks](#verify-semantic-enablement) to verify dataset enablement and conversation availability.
 
 >[!TAB WhatsApp Business]
 
@@ -317,48 +329,35 @@ Complete the [separate readiness checks](#verify-semantic-enablement).
 >
 >The [!DNL WhatsApp] connector is in closed beta. Contact your Adobe representative to request access.
 
-Use the [WhatsApp connector overview](/help/sources/connectors/marketing-automation/whatsapp.md) and [source connection tutorial](/help/sources/tutorials/ui/create/marketing-automation/whatsapp.md) to configure message delivery.
-Complete the business account subscription, webhook verification, and message subscription described in those guides.
+To configure message delivery, follow the [WhatsApp connector overview](/help/sources/connectors/marketing-automation/whatsapp.md) and [source connection tutorial](/help/sources/tutorials/ui/create/marketing-automation/whatsapp.md). Complete the business account subscription, webhook verification, and message subscription described in those guides.
 
-The connector creates or reuses the XDM ExperienceEvent schema and creates a dataset and field mappings for each dataflow.
-You do not create a replacement schema, select a target dataset, or map fields manually.
-Identify the assigned dataset from the dataflow rather than relying only on its display name.
+The connector creates or reuses an XDM ExperienceEvent schema. For each dataflow, it creates a dataset and field mappings. You do not need to create a replacement schema, select a target dataset, or map fields manually. Identify the assigned dataset from your dataflow rather than relying only on its display name.
 
-The system applies channel metadata and sets `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` to `READY`.
-You do not need to PATCH the dataset to enable unstructured data support in [!DNL Real-Time CDP] initially.
-Do not enable its schema or dataset for standard [!DNL Real-Time Customer Profile], or enable its dataset for [!DNL Identity Service].
+The system applies channel metadata and sets `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` to `READY`. During initial setup, you do not need to send a PATCH request to enable unstructured data support in Real-Time CDP.
 
-Send a synthetic test message after completing the webhook setup.
-Use [streaming dataflow monitoring](/help/sources/tutorials/ui/monitor-streaming.md) and dataset preview to confirm that the message reached Experience Platform.
-If no records arrive, follow the [WhatsApp troubleshooting guidance](/help/sources/connectors/marketing-automation/whatsapp.md#troubleshooting).
+Do not enable the schema or dataset for standard Real-Time Customer Profile. Do not enable the dataset for Identity Service.
 
-Contact Adobe Customer Care to confirm processing for unstructured data support in [!DNL Real-Time CDP] in your organization and sandbox.
-Confirm the applicable processing mode.
-Provide the organization ID, sandbox, and assigned dataset ID.
-Automatic dataset enablement does not replace verifying [conversation availability](#verify-semantic-enablement).
+After completing the webhook setup, send a synthetic test message. Use [streaming dataflow monitoring](/help/sources/tutorials/ui/monitor-streaming.md) and dataset preview to confirm that the message reached Experience Platform. If no records arrive, follow the [WhatsApp troubleshooting guidance](/help/sources/connectors/marketing-automation/whatsapp.md#troubleshooting).
+
+Contact Adobe Customer Care to confirm conversation processing and the applicable processing mode for unstructured data support in Real-Time CDP. Provide your organization ID, sandbox, and assigned dataset ID. Even though dataset enablement is automatic, you must separately verify [conversation availability](#verify-semantic-enablement).
 
 >[!TAB Brand Concierge conversations]
 
-[!DNL Brand Concierge] provisioning creates the schemas and three datasets that capture user prompts, agent responses, and feedback.
-Use these system resources rather than creating replacements or applying the standard raw text mappings.
+[!DNL Brand Concierge] provisioning creates the schemas and three datasets for user prompts, agent responses, and feedback. Use these resources rather than creating replacements or applying the standard raw text mappings.
 
-The system applies channel metadata and sets `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` to `READY` on the conversation datasets.
-You do not need to PATCH the three datasets to enable unstructured data support in [!DNL Real-Time CDP] initially.
-Do not enable their schemas or datasets for standard [!DNL Real-Time Customer Profile], or enable their datasets for [!DNL Identity Service].
+The system applies channel metadata and sets `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` to `READY` on the conversation datasets. During initial setup, you do not need to send PATCH requests to enable unstructured data support in Real-Time CDP.
 
-Identify all three datasets in your organization and sandbox, and record their dataset IDs.
-If a dataset is missing, contact Adobe Customer Care rather than creating a substitute.
-Generate a synthetic test conversation and inspect the corresponding records using [dataset activity and preview](/help/catalog/datasets/user-guide.md#view-datasets).
-Check enablement metadata for each dataset, then verify [conversation availability](#verify-semantic-enablement).
+Do not enable the schemas or datasets for standard Real-Time Customer Profile. Do not enable the datasets for Identity Service.
+
+Identify all three datasets in your organization and sandbox, and record their dataset IDs. If a dataset is missing, contact Adobe Customer Care rather than creating a replacement.
+
+Generate a synthetic test conversation and inspect the corresponding records using [dataset activity and preview](/help/catalog/datasets/user-guide.md#view-datasets). Check each dataset's enablement metadata, then separately verify [conversation availability](#verify-semantic-enablement).
 
 >[!ENDTABS]
 
 ## Verify unstructured data support in Real-Time CDP {#verify-semantic-enablement}
 
-Inspect dataset enablement independently from source ingestion. Use the same organization and sandbox throughout verification.
-
-Before making API requests, read [Getting started with Catalog Service](/help/catalog/api/getting-started.md) for authentication and required headers.
-Use your dataset ID in the following [dataset lookup request](/help/catalog/api/look-up-object.md).
+Verify dataset enablement separately from source ingestion, using the same organization and sandbox throughout verification. Before making API requests, review [Getting started with Catalog Service](/help/catalog/api/getting-started.md) for authentication requirements and required headers. Then use your dataset ID in the following [dataset lookup request](/help/catalog/api/look-up-object.md).
 
 ```shell
 curl -X GET \
@@ -370,8 +369,8 @@ curl -X GET \
 ```
 
 A successful lookup returns HTTP status 200 and a dataset object keyed by dataset ID.
-The following illustrative response shows the enablement status for unstructured data support in [!DNL Real-Time CDP].
-Your dataset can contain additional extension metadata.
+
+The following illustrative response shows the enablement status for unstructured data support in Real-Time CDP. Your dataset can contain additional extension metadata.
 
 ```json
 {
@@ -390,31 +389,23 @@ Your dataset can contain additional extension metadata.
 }
 ```
 
-Confirm that `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` is `READY`.
-For [!DNL Brand Concierge], inspect all three datasets.
-If the field is missing or not `READY`, provide Adobe Customer Care with the dataset ID and returned status.
-Do not modify system metadata to bypass an enablement issue.
+Confirm that `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` is `READY` for your dataset, checking all three datasets if you use [!DNL Brand Concierge]. If the field is missing or has a different value, contact Adobe Customer Care with the dataset ID. Include the returned status, or indicate that the field is missing. Do not modify system metadata to bypass an enablement issue.
 
 Use these separate checks to assess readiness:
 
 | Check | Evidence | What it does not prove |
 | --- | --- | --- |
-| Source ingestion | Successful source processing and expected records in the target dataset | Enablement for unstructured data support in [!DNL Real-Time CDP] or conversation availability |
-| Enablement for unstructured data support in [!DNL Real-Time CDP] | Dataset metadata contains `semanticProfile.enablement.status` set to `READY` | Completed conversation processing or successful signal extraction |
+| Source ingestion | Successful source processing and expected records in the target dataset | Enablement for unstructured data support in Real-Time CDP or conversation availability |
+| Enablement for unstructured data support in Real-Time CDP | Dataset metadata contains `semanticProfile.enablement.status` set to `READY` | Completed conversation processing or successful signal extraction |
 | Conversation availability | Adobe confirms the expected conversation is available for an authorized customer identity | That signals have been configured or extracted |
 
-During beta onboarding, work with Adobe to verify downstream conversation availability after the test ingestion.
-Provide the dataset IDs, test event or conversation identifiers, run or batch details, and customer identity namespace.
+During beta onboarding, work with Adobe after your test ingestion to verify that the conversations are available for downstream use. To support verification, provide the dataset IDs, test event or conversation identifiers, run or batch details, and customer identity namespace.
 
 ## Manage conversation ingestion {#manage-conversation-ingestion}
 
-Distinguish source delivery from processing for unstructured data support in [!DNL Real-Time CDP] when requesting changes.
-Do not equate a stopped source dataflow with disabled unstructured data support in [!DNL Real-Time CDP] or deleted conversations.
+Treat source delivery and conversation processing in Real-Time CDP as separate operations when requesting changes. A stopped source dataflow does not confirm that unstructured data support is disabled or that existing conversations are deleted.
 
-Contact Adobe Customer Care before starting or stopping processing for unstructured data support in [!DNL Real-Time CDP].
-Confirm the supported procedure for your organization and sandbox.
-Ask how the change affects future records, existing conversations, and signal extraction before applying it.
-Do not assume that changing or removing the `READY` value is a supported opt out procedure.
+Before starting or stopping conversation processing, contact Adobe Customer Care to confirm the supported procedure for your organization and sandbox. Ask how the change affects future records, existing conversations, and signal extraction before you apply it. Do not assume that changing or removing the `READY` status is a supported way to disable unstructured data support.
 
 ## Configure the profile context
 
@@ -424,20 +415,26 @@ After ingesting unstructured data into Experience Platform, you can configure th
 
 >[!TAB CX Enterprise Coworker]
 
-To begin setup, ask Coworker to create a configuration for unstructured data support in [!DNL Real-Time CDP].
+To begin setup, ask [!DNL Coworker] to create a configuration for unstructured data support in Real-Time CDP.
 
-Coworker will guide you through the steps to set up Profile with unstructured data by proceeding through the following steps:
+Follow the prompts to configure your profile context:
 
-- Coworker will ask "What is your use case"?
-- After describing your use case, Coworker will provide a list of relevant attributes, based on the use case
-- Once you confirm the attributes look fine, Coworker will guide you through the remaining configuration options. By default, the configuration will have **no** audience descriptions, use **precise** profile narrative, have **no** marketing action labels, and uses the **default** person namespace.
-  - If you want to add the audience descriptions to the profile narrative
-    - Including the audience description adds context to the profile narrative when the profile qualifies for that audience. Adding audience descriptions does **not** filter which customers receive personalization.
-  - The preciseness of the profile narrative
-  - The marketing actions
-  - The person namespace used
+1. Describe your use case when prompted.
+1. Review and confirm the profile attributes recommended for your use case.
+1. Review and adjust the remaining configuration options as needed.
 
-After going through these steps, your Profile with unstructured data context is created.
+The configuration uses these defaults:
+
+| Configuration option | Default |
+| --- | --- |
+| Audience descriptions in the profile narrative | Not included |
+| Profile narrative precision | Precise |
+| Marketing action labels | None |
+| Person namespace | Default |
+
+Include audience descriptions to add context to the profile narrative when a profile qualifies for an audience. Audience descriptions do not filter which customers receive personalization.
+
+After you complete these steps, [!DNL Coworker] creates your profile context.
 
 >[!TAB API calls]
 
