@@ -195,6 +195,8 @@ To edit an existing schema, select the **[!UICONTROL Browse]** tab, and then sel
 
 Once you select a schema, the [!DNL Schema Editor] appears with the schema's structure shown in the canvas. You can now customize your schema using the tools and options described in the following section.
 
+Fields that belong to a custom data type must be edited in the data type editor, not directly in the schema editor. For instructions, see the guide on editing an [editing an existing data type](./data-types.md#edit).
+
 ## Customize a schema {#customize-schema}
 
 Once you have a schema open in the Schema Editor, you can customize its structure, fields, and display properties. This section covers the main customization options available for tailoring schemas to your specific requirements.
