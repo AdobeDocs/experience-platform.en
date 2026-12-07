@@ -66,28 +66,23 @@ The table below provides a breakdown of single identity deletion in Privacy Serv
 
 When a Data Lifecycle record-delete work order specifies a single identity, only that identity and its associated links are removed from the identity graph. If the graph contains only two identities, the graph is removed because Identity Service does not support single-node graphs.
 
-## Dataset deletion
+## Identity deletion through dataset deletion
 
-The following sections outline the mechanisms that can be used to delete datasets and associated identity linkages in Experience Platform.
+When you delete a dataset, its identity linkages are removed. Identities can remain in a graph if other datasets still provide links between them.
 
-### Dataset deletion in Catalog Service
+### Delete a dataset
 
-You can use the Catalog Service to submit requests for dataset deletion. For more information on how to delete datasets with Catalog Service, read the guide on [deleting objects using the Catalog Service API](../../catalog/api/delete-object.md). Alternatively, you can use Experience Platform UI to submit requests for dataset deletion. For more information, read the [datasets user guide](../../catalog/datasets/user-guide.md#delete-a-dataset).
+You can delete a dataset through the Experience Platform UI. For more information on how to delete datasets, read the [datasets user guide](../../catalog/datasets/user-guide.md#delete-a-dataset). Alternatively, you can submit a deletion request through the Catalog Service API. For more information, read the guide on [deleting objects using the Catalog Service API](../../catalog/api/delete-object.md).
 
 ### Dataset expirations in Data hygiene
 
 The [[!UICONTROL Data Hygiene] workspace](../../hygiene/ui/overview.md) in the Adobe Experience Platform UI allows you to schedule expirations for datasets. When a dataset reaches its expiration date, the data lake, Identity Service, and Real-Time Customer Profile begin separate processes to remove the dataset's contents from their respective services. For more information, read the guide on [managing dataset expirations using the [!UICONTROL Data Hygiene] workspace](../../hygiene/ui/dataset-expiration.md).
 
-The table below provides a breakdown of differences between dataset deletion in Catalog Service and Data hygiene:
+Dataset deletion and scheduled expiration use the same deletion process. The difference is when deletion begins: when you submit a deletion request or when the dataset reaches its expiration date.
 
-| Dataset deletion | Catalog Service | Data hygiene |
-| --- | --- | --- |
-| Accepted use cases |  Delete full datasets and their associated identity information in Experience Platform. | Management of data stored in Experience Platform. |
-| Estimated latency | Days | Days |
-| Services impacted | Dataset deletion through Catalog Service deletes data from Identity Service, Real-Time Customer Profile, and data lake. | Dataset deletion through Data hygiene deletes data from Identity Service, Real-Time Customer Profile, and data lake. |
-| Deletion pattern | Delete linked identities from Identity Service established by a particular dataset. | Delete linked identities from Identity Service established by a particular dataset, based on expiration schedule. |
+Data in the data lake and Real-Time Customer Profile is soft-deleted before it is physically removed. Identity Service removes the associated identity linkages through a daily job. For the stages and completion times of scheduled dataset expiration, see the [dataset expiration processing timelines](../../hygiene/data-lifecycle-processing-timelines.md#dataset-expiration-timelines).
 
-{style="table-layout:auto"}
+You can recreate a deleted dataset using the same name, which also retains the same SQL table name. However, the recreated dataset receives a new dataset ID. Recreate any source dataflows that need to write to the new dataset.
 
 ## Different states of identity graphs after deletion
 
