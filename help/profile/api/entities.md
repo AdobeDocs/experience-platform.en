@@ -478,6 +478,12 @@ curl -X POST https://platform.adobe.io/data/core/ups/access/entities \
 
 A successful response returns HTTP status 200 with the requested fields of entities specified in the request body.
 
+>[!NOTE]
+>
+>For unauthenticated profiles that receive Experience Events but have no profile attribute updates, `lastModifiedAt` can return the default value `1970-01-01T00:00:00Z`. This includes profiles identified by an ECID alone or by both an ECID and a custom ID. This value does not represent an actual profile modification time or the time of the latest Experience Event.
+>
+>The Profile UI can display this default value as **01/01/1970**. For more information, see [Last Modified date](../ui/user-guide.md#last-modified-date).
+
 +++ A sample response that contains the requested entities
 
 ```json
