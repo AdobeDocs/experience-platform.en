@@ -140,11 +140,7 @@ Before setting up Profile with unstructured data, complete these prerequisites i
 - Confirm that your sandbox contains at least one profile.
 - Obtain the **[!UICONTROL Manage Schemas]**, **[!UICONTROL Manage Datasets]**, and **[!UICONTROL Manage Sources]** [permissions](/help/access-control/home.md#permissions).
 
-## Set up unstructured data {#setup}
-
-Ingest unstructured data, configure and retrieve profile context, and configure signals for activation.
-
-### Ingest unstructured data {#ingest}
+## Ingest unstructured data {#ingest}
 
 Use cloud storage and database sources from the [sources catalog](/help/sources/home.md#sources-catalog) to ingest unstructured data.
 
@@ -154,8 +150,6 @@ Use cloud storage and database sources from the [sources catalog](/help/sources/
 >- Do not enable the unstructured data datasets for Identity Service.
 >- Define a primary identity without enabling these schemas or datasets for either service.
 >- Enablement for unstructured data support in Real-Time CDP is separate from the standard **[!UICONTROL Profile]** control.
-
-#### Configure ingestion {#configure-ingestion}
 
 Choose an ingestion path based on where your conversations originate.
 
@@ -173,7 +167,7 @@ Your datasets need unstructured data support enabled in Real-Time CDP to be elig
 
 Use this path for transcripts, conversations, notes, and reviews with a customer identity and text content.
 
-##### Create a schema {#raw-text-schema}
+### Create a schema {#raw-text-schema}
 
 Create an XDM ExperienceEvent schema with the standard **[!UICONTROL Unstructured Content Details]** field group. Follow the [schema creation tutorial](/help/xdm/tutorials/create-schema-ui.md), with these requirements:
 
@@ -192,7 +186,7 @@ To configure the identity field for the example in this guide:
 1. Select **[!UICONTROL Apply]**.
 1. Save the schema.
 
-##### Create a dataset {#raw-text-dataset}
+### Create a dataset {#raw-text-dataset}
 
 Use the following steps to create your dataset.
 
@@ -207,7 +201,7 @@ Do not select **[!UICONTROL Create dataset from CSV file]**. That option creates
 
 For the full procedure, read [Create a dataset with an existing schema](/help/catalog/datasets/user-guide.md#schema).
 
-##### Enable unstructured data support {#raw-text-enablement}
+### Enable unstructured data support {#raw-text-enablement}
 
 After creating your dataset, enable unstructured data support through the API before configuring source ingestion.
 
@@ -215,7 +209,7 @@ During beta onboarding, contact Adobe Customer Care for the enablement API reque
 
 Do not use the standard **[!UICONTROL Profile]** control to enable unstructured data support.
 
-##### Configure source ingestion {#raw-text-source}
+### Configure source ingestion {#raw-text-source}
 
 Use a source connector that supports your delivery format.
 
@@ -235,7 +229,7 @@ For the [!DNL Amazon S3] example, follow these steps with the linked connector p
 1. In **[!UICONTROL Scheduling]**, configure the recurrence, UTC start time, and applicable **[!UICONTROL Backfill]** setting.
 1. In **[!UICONTROL Review]**, confirm the source, dataset, mappings, and schedule, then select **[!UICONTROL Finish]**.
 
-##### Example transcript record {#raw-text-records}
+### Example transcript record {#raw-text-records}
 
 The following example maps four source columns to the required event and transcript fields.
 
@@ -291,11 +285,11 @@ Generate a synthetic test conversation and inspect the corresponding records usi
 
 >[!ENDTABS]
 
-#### Verify ingestion {#verify-semantic-enablement}
+## Verify ingestion {#verify-semantic-enablement}
 
 Check source ingestion, dataset enablement, and conversation availability separately.
 
-##### Verify source ingestion {#raw-text-verification}
+### Verify source ingestion {#raw-text-verification}
 
 For standard raw text, check the source run and stored records before considering the initial load successful.
 
@@ -307,7 +301,7 @@ For standard raw text, check the source run and stored records before considerin
 
 If no run starts, check the UTC schedule, selected source path, backfill setting, and source permissions.
 
-##### Verify dataset enablement {#verify-dataset-enablement}
+### Verify dataset enablement {#verify-dataset-enablement}
 
 Verify dataset enablement separately from source ingestion, using the same organization and sandbox throughout verification. Before making API requests, review [Getting started with Catalog Service](/help/catalog/api/getting-started.md) for authentication requirements and required headers. Then use your dataset ID in the following [dataset lookup request](/help/catalog/api/look-up-object.md).
 
@@ -353,17 +347,17 @@ Use these separate checks to assess readiness:
 
 During beta onboarding, work with Adobe after your test ingestion to verify that the conversations are available for downstream use. To support verification, provide the dataset IDs, test event or conversation identifiers, run or batch details, and customer identity namespace.
 
-#### Manage conversation ingestion {#manage-conversation-ingestion}
+## Manage conversation ingestion {#manage-conversation-ingestion}
 
 Treat source delivery and conversation processing in Real-Time CDP as separate operations when requesting changes. A stopped source dataflow does not confirm that unstructured data support is disabled or that existing conversations are deleted.
 
 Before starting or stopping conversation processing, contact Adobe Customer Care to confirm the supported procedure for your organization and sandbox. Ask how the change affects future records, existing conversations, and signal extraction before you apply it. Do not assume that changing or removing the `READY` status is a supported way to disable unstructured data support.
 
-### Use profile context {#profile-context}
+## Use profile context {#profile-context}
 
 After ingesting unstructured data, configure profile context and retrieve it for your customer conversations.
 
-#### Configure profile context {#configure-profile-context}
+### Configure profile context {#configure-profile-context}
 
 Use [!DNL Coworker] or the Experience Platform APIs to configure profile context.
 
@@ -398,7 +392,7 @@ You can set up the Profile with unstructured data context by using the Experienc
 
 Before continuing, read the [getting started guide](/help/profile/api/getting-started.md) for links to related documentation, a guide to reading the sample API calls in this section, and important information regarding required headers that are needed to successfully make calls to any [!DNL Experience Platform] API.
 
-##### Get categories {#get-categories}
+#### Get categories {#get-categories}
 
 You'll first need to get the categories for the Profile context. The categories are groupings of profile attributes that are available in your sandbox. 
 
@@ -468,7 +462,7 @@ A successful response returns HTTP status 200 with a list of the categories avai
 
 +++
 
-##### Create a configuration
+#### Create a configuration
 
 After getting the available categories for your sandbox, you can create a configuration. The configuration contains the categories and attributes of the profile data, the audiences you want to highlight, the marketing actions, the narrative precision, as well as the namespace.
 
@@ -617,11 +611,11 @@ A successful response returns HTTP status 200 with a unique request ID and the d
 
 >[!ENDTABS]
 
-#### Retrieve profile context {#retrieve-profile-context}
+### Retrieve profile context {#retrieve-profile-context}
 
 Use your configuration with [!DNL Brand Concierge] or retrieve context through the API for other agents.
 
-##### Brand Concierge context {#profile-context-brand-concierge}
+#### Brand Concierge context {#profile-context-brand-concierge}
 
 In [!DNL Brand Concierge], apply your profile configuration to the concierge you want to personalize.
 
@@ -633,11 +627,11 @@ In [!DNL Brand Concierge], apply your profile configuration to the concierge you
 
    ![The Personalization tab displays the profile configuration in Brand Concierge.](/help/profile/images/unstructured-data/select-configuration.png)
 
-##### Context for other agents {#profile-context-other}
+#### Context for other agents {#profile-context-other}
 
 Use the Experience Platform APIs to retrieve the customer's profile narrative and conversation history before starting a conversation.
 
-###### Retrieve the profile narrative {#retrieve-profile-narrative}
+##### Retrieve the profile narrative {#retrieve-profile-narrative}
 
 Make a GET request to `/semanticprofile/lookup/narrative` with the `entityIdNS`, `entityId`, and `configurationName` query parameters.
 
@@ -673,7 +667,7 @@ A successful response returns HTTP status 200 with information about the profile
 
 +++
 
-###### Retrieve conversation history {#retrieve-conversation-history}
+##### Retrieve conversation history {#retrieve-conversation-history}
 
 Make a POST request to `/semanticprofile/query/v1/profile` with the `entityIdNS` and `entityId` query parameters.
 
@@ -739,7 +733,7 @@ A sample response returns HTTP status 200 with information about the conversatio
 
 After getting both the narrative and conversations, you can feed this information to your third-party AI agents. As a result, the AI agent will have information about who the customer is as well as information about what the customer discussed.
 
-### Configure signals {#configure-signals}
+## Configure signals {#configure-signals}
 
 Once you configure the profile context, you can now configure signals to extract data from your unstructured data.
 
