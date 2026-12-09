@@ -225,7 +225,7 @@ A successful response returns HTTP status 201 (Created) and the details of the n
 
 To manage the `meta:enum` of a custom field, you can update the field's parent class, field group, or data type through a PATCH request.
 
-Once you update a field's `meta:enum` through the Schema Registry API, you can no longer edit that field's suggested values in the Schema Editor UI. Use the API for subsequent updates.
+Once you update a field's suggested values (`meta:enum`) through the Schema Registry API, you can no longer edit them in the Schema Editor UI. This is a current UI limitation. Use the API for subsequent updates.
 
 >[!WARNING]
 >
@@ -238,7 +238,7 @@ Once you update a field's `meta:enum` through the Schema Registry API, you can n
 A JSON Patch operation that targets the entire `meta:enum` object replaces its contents rather than merging entries. This also applies to an `add` operation when the object already exists. To append suggested values without losing existing entries, use either of these approaches:
 
 1. Fetch the current `meta:enum` object and merge the new entries into it. Submit a PATCH request containing the merged object, or a PUT request containing the complete updated resource.
-1. Use an `add` operation that targets the individual new property under `meta:enum`, rather than the entire object.
+1. Submit a PATCH request with an `add` operation that targets the individual new property under `meta:enum`, rather than the entire object.
 
    ```json
    [
