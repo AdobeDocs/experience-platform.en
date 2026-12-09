@@ -26,10 +26,6 @@ topic_v2:
 
 This document outlines the different types of packaging and query execution capabilities available in Query Service.
 
->[!IMPORTANT]
->
->Starting **February 28, 2027**, organizations without a Data Distiller license will lose access to SQL batch queries (CTAS and ITAS), including scheduled batch queries. Ad hoc queries (SELECT) are unaffected. Review the [Query Service entitlements](#entitlements) and contact your Adobe account team before this date to avoid disruption to your batch query workloads.
-
 Adobe Experience Platform Query Service can be divided into two capabilities based on the query patterns that can be executed:
 
 - **Ad hoc queries** are SQL queries used to explore ingested datasets for verification, validation, experimentation, and so on. These queries do not write data back into the Experience Platform data lake.
@@ -84,7 +80,7 @@ The following table outlines the effects of the [!UICONTROL Manage Queries] perm
 | Permission | Function |
 |---|---|
 | [!UICONTROL Manage Queries] (without write data permission)| Provides access to execute ad hoc queries |
-| [!UICONTROL Manage Queries] (with write data permission) | Provides access to execute batch queries with a Data Distiller license |
+| [!UICONTROL Manage Queries] (with write data permission) | Provides access to execute batch queries for organizations with a Data Distiller license |
 
 {style="table-layout:auto"}
 
