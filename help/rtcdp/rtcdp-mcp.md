@@ -26,9 +26,16 @@ level_v2:
 
 You can use the Adobe Real-Time CDP MCP integration to query audiences, destinations, and activation health using plain-language prompts — without writing API calls or navigating product screens. This integration serves both Adobe Real-Time CDP and Adobe Real-Time CDP B2B Edition customers, providing a conversational way to inspect supported Real-Time CDP data and workflows from MCP-compatible clients. Read this guide to learn how the integration works, what you can do with it, and how to get started.
 
+>[!IMPORTANT]
+>
+>The [!DNL Real-Time CDP] MCP Beta ends on January 31, 2027. After this date, you can no longer connect MCP clients to the Beta server.
+>
+>For continued work with [!DNL Real-Time CDP], use [Adobe CX Enterprise Coworker for AI Platforms](https://experienceleague.adobe.com/en/docs/coworker/content/ai-platforms){target="_blank"}.
+>Review the prerequisites and setup instructions for [!DNL Claude], [!DNL ChatGPT], or [!DNL Microsoft Copilot].
+
 >[!AVAILABILITY]
 >
->Real-Time CDP MCP is in Beta. The feature and documentation are subject to change. The Real-Time CDP MCP server is distributed as a **remote HTTP transport server** that users install and configure in supported MCP clients and app platforms (for example, [!DNL Claude], [!DNL ChatGPT], [!DNL Claude Code], [!DNL Codex], [!DNL Cursor], or [!DNL VS Code]). Authentication is handled through a **browser-based login flow** — when your client first connects to the server, it opens your default browser so you can sign in with your Adobe credentials and authorize access. Please contact your Adobe representative to access this Beta program.
+>[!DNL Real-Time CDP] MCP is in Beta until January 31, 2027. The feature and documentation are subject to change. Use these instructions only if you already have access to the Beta server. You connect through remote HTTP transport and sign in with your Adobe credentials in your browser.
 
 ## Beta, security, and legal notices {#mcp-notices}
 
@@ -58,32 +65,6 @@ The Real-Time CDP MCP server is a **read-only** monitoring and triage surface. I
 >
 >All tools in the current Beta are **read-only**. Write operations — including creating, activating, updating, or deleting audiences, destinations, or dataflows — are not supported.
 
-The Beta release includes the following 18 tools:
-
-| Tool | Description |
-| --- | --- |
-| `search_audiences` | List and look up audiences by name, entity type, lifecycle state, identity namespace, or origin. |
-| `preview_audience_membership` | Estimate the size of a PQL or SDD segment expression before saving it as an audience. |
-| `inspect_audience_evaluation_jobs` | Retrieve segment evaluation job records to diagnose why a batch audience isn't refreshing or to confirm recent evaluation history. |
-| `inspect_audience_export_jobs` | Retrieve audience export job records to confirm exports completed or to surface failure details. |
-| | |
-| `search_destination_connectors` | List the destination connector types available in the platform (e.g. [!DNL Amazon S3], [!DNL Google Ads], [!DNL Salesforce] CRM). |
-| `search_destination_accounts` | List authenticated destination accounts — configured instances of a destination connector type. |
-| `search_destination_input_connections` | Retrieve the Experience Platform-side input of a destination flow — the audience or dataset being exported. |
-| `search_destination_output_connections` | Retrieve the external endpoint of a destination flow — target path, file format, and delivery configuration. |
-| `search_destination_flows` | List and inspect configured destination activation flows including their state, mappings, and schedule. |
-| `inspect_flow_runs` | Retrieve execution history for source and destination flows — status, timing, record counts, and failure details per run. |
-| | |
-| `search_source_connectors` | List the source connector types available in the platform. |
-| `search_source_accounts` | List authenticated source accounts — configured instances of a source connector type. |
-| `search_source_input_connections` | Retrieve the data selection layer of a source flow — what is being pulled from an account. |
-| `search_source_output_connections` | Retrieve the Experience Platform dataset destination of a source flow — where ingested data lands. |
-| `search_source_flows` | List and inspect configured source ingestion pipelines including their state, mappings, and schedule. |
-| | |
-| `search_identity_namespaces` | List identity namespace definitions in your sandbox — both Adobe-standard and custom namespaces. |
-| `search_merge_policies` | List merge policy records that control how Real-Time Customer Profiles are assembled from profile fragments. |
-| `search_organizations` | List the Adobe organizations accessible to the authenticated user. |
-
 ## Use cases {#mcp-use-cases}
 
 The Real-Time CDP MCP server is designed for **monitoring and triage**. Because the server works with IDs rather than names, a typical workflow starts with a list — ask Claude to show you what's available, pick the item you want, then ask follow-up questions using the ID it returns.
@@ -112,28 +93,18 @@ The Real-Time CDP MCP server is designed for **monitoring and triage**. Because 
 | **List merge policies** | "List my merge policies and show which is the default." |
 | **Find your Organization ID** | "List the Adobe organizations I have access to." |
 
-## Access and enablement {#mcp-access}
+## Beta availability {#mcp-access}
 
->[!AVAILABILITY]
->
->The Real-Time CDP MCP server is in Beta and is not open for self-service enrollment. Access is by invitation only and requires your Adobe organization to be explicitly allowlisted before you can connect.
+The [!DNL Real-Time CDP] MCP Beta ends on January 31, 2027. These connection instructions apply to organizations that already have Beta access.
 
-To request access:
-
-1. Contact your Adobe account representative (Customer Success Manager, Technical Account Manager, or Account Executive) and express your interest in the Real-Time CDP MCP Beta program.
-2. Your Adobe representative will coordinate with the product team to evaluate eligibility and enable your Organization ID.
-3. Once enabled, your Adobe representative will confirm access and provide any additional onboarding materials.
-
->[!NOTE]
->
->Only organizations that have been explicitly enabled can connect to the Real-Time CDP MCP server. Attempting to connect before enablement will result in an authentication error.
+For continued work with [!DNL Real-Time CDP], review the [Coworker prerequisites and setup instructions](https://experienceleague.adobe.com/en/docs/coworker/content/ai-platforms){target="_blank"}.
 
 ## Prerequisites {#mcp-prerequisites}
 
 Before connecting the Real-Time CDP MCP server to your MCP client, ensure the following:
 
 * You have an active Real-Time CDP license.
-* Your Adobe organization has been enabled for the Beta program by your Adobe representative (see [Access and enablement](#mcp-access)).
+* You already have access to the [!DNL Real-Time CDP] MCP Beta (see [Beta availability](#mcp-access)).
 * You have access to a supported MCP client such as [!DNL Claude], [!DNL ChatGPT], [!DNL Claude Code], [!DNL Codex], [!DNL Cursor], or [!DNL VS Code].
 * You have your Organization ID and the name of the sandbox you want to query.
 * You have the necessary permissions in Adobe Experience Platform to view audiences, destinations, and flow service entities.
@@ -304,7 +275,7 @@ The Real-Time CDP MCP server works with any client that supports remote MCP serv
 
 +++How do I get access?
 
-Access is by invitation only during the Beta. Contact your Adobe account representative (Customer Success Manager, Technical Account Manager, or Account Executive) to request enrollment. Your Adobe representative will coordinate with the product team to enable your organization. See [Access and enablement](#mcp-access) for details.
+For continued work with [!DNL Real-Time CDP], use [Adobe CX Enterprise Coworker for AI Platforms](https://experienceleague.adobe.com/en/docs/coworker/content/ai-platforms){target="_blank"}. Review its prerequisites and setup instructions. The MCP Beta ends on January 31, 2027.
 +++
 
 +++How does authentication work?
