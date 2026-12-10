@@ -18,16 +18,15 @@ role_v2:
 ---
 # [!UICONTROL Bot Detection] field group
 
-[!UICONTROL Bot Detection] is a standard schema field group for the [[!DNL XDM ExperienceEvent] class](../../classes/experienceevent.md). The field group provides information about bot-generated traffic. 
+[!UICONTROL Bot Detection] is a standard schema field group for the [[!DNL XDM ExperienceEvent] class](../../classes/experienceevent.md). The field group provides information about bot-generated traffic. When you [configure bot detection for a datastream](/help/datastreams/bot-detection.md), the [!DNL Edge Network] uses this field group to record its bot detection results on each event.
 
 ![A diagram of the [!UICONTROL Bot Detection] field group.](../../images/field-groups/bot-detection-information.png)
 
-| Display name               | Property        | Data type | Description                                             |
-|----------------------------|-----------------|-----------|---------------------------------------------------------|
-|[!UICONTROL Bot Detection]  | `botDetection`  | object    | Provides information about bot-generated traffic.        |
-|[!UICONTROL Score]          | `score`         | number    | The bot probability score from zero through one. A score of zero means that the traffic is not a bot. |
-
-{style="table-layout:auto"}
+| Display name | Property | Data type | Description |
+| --- | --- | --- | --- |
+| [!UICONTROL Bot Detection] | `botDetection` | object | Provides information about bot-generated traffic. |
+| [!UICONTROL Score] | `score` | number | The bot probability score from zero through one. A score of zero means that the traffic is not a bot, and higher values indicate greater confidence that the traffic is from a bot. The score can be any decimal value in this range, not only zero or one. See [Bot score](/help/datastreams/bot-detection.md#bot-score) for details. |
+| [!UICONTROL Name] | `name` | string | The name of the detected bot, such as `Google Bot`. |
 
 For more details on the field group, refer to the public XDM repository:
 
