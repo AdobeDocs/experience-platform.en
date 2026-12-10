@@ -13,7 +13,7 @@ role_v2:
 
 >[!AVAILABILITY]
 >
->The limited beta has concluded. General Availability (GA) is currently planned for **2027**. Contact your Adobe account team for additional information on future availability.
+>The limited beta has concluded. Beta enrollment and access are closed, and Adobe account teams can no longer grant beta access. General availability (GA) is currently planned for 2027. Support for virtual datasets across downstream applications is currently being evaluated and may vary by application. This page will be updated with availability, supported capabilities, and limitations at GA.
 
 With the [!DNL Delta Sharing] source connector, you can securely connect to your [!DNL Databricks Delta Sharing] source and create virtual datasets in Adobe Experience Platform. This allows you to query and use external tables through Experience Platform services, while representing the shared data through relational schemas, without physically ingesting the data into Platform. By using [!DNL Delta Sharing], you can reduce duplicate data storage, lower storage costs, and simplify data management. 
 
