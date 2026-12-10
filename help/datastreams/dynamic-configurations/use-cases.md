@@ -157,7 +157,7 @@ Before configuring this rule, complete the bot detection setup described in the 
 
 1. Enable [bot detection](/help/datastreams/bot-detection.md) on the datastream.
 2. Add the **Bot Detection Information** field group to your XDM schema.
-3. Allow up to 15 minutes for bot detection rules to propagate before testing.
+3. Allow up to 15 minutes for bot detection settings to propagate before testing.
 
 ### Rule configuration {#uc4-rule-config}
 
@@ -167,7 +167,9 @@ Always start by quarantining bot events for analysis. After you validate that th
 
 | Field | Operator | Value |
 | ----- | -------- | ----- |
-| `botDetection.score` | equals | `1` |
+| `botDetection.score` | greater than or equal to | `0.8` |
+
+Without [signal-based detection](/help/datastreams/bot-detection.md#signal-based), bot scores are either `0` or `1`, so this rule matches the same events as a score that equals `1`. With signal-based detection enabled, the rule also matches events that signal-based detection scores at `0.8` or higher. Adjust the threshold based on how confident you want bot detection to be before the rule acts on an event.
 
 **Option A: Quarantine for analysis (recommended initially)**
 
@@ -181,7 +183,7 @@ Ensure this dataset is excluded from your [!DNL Customer Journey Analytics] conn
 
 - **[!DNL Adobe Experience Platform] service:** Disabled
 
-After validating the quarantine dataset and confirming the bot scoring is accurate, disable the [!DNL Adobe Experience Platform] service in the rule to stop these events from reaching [!DNL Adobe Experience Platform] altogether.
+After validating the quarantine dataset and confirming that your threshold flags the right events, disable the [!DNL Adobe Experience Platform] service in the rule to stop these events from reaching [!DNL Adobe Experience Platform] altogether.
 
 You can also disable other services for bot traffic in separate rules:
 

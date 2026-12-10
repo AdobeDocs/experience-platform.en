@@ -124,7 +124,7 @@ autotag-review: '2026-11-05T19:05:30.706Z'
     * [Advertising Details](./field-groups/event/advertising-details.md)
     * [Application Details](./field-groups/event/application-details.md)
     * [Balance Transfers](./field-groups/event/balance-transfers.md)
-    * [Bot Detection](./field-groups/event/bot-detection-information.md)
+    * [Bot Detection Information](./field-groups/event/bot-detection-information.md)
     * [Campaign Marketing Details](./field-groups/event/campaign-marketing-details.md)
     * [Card Actions](./field-groups/event/card-actions.md)
     * [Channel Details](./field-groups/event/channel-details.md)
