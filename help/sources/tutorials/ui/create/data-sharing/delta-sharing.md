@@ -19,7 +19,7 @@ role_v2:
 
 >[!AVAILABILITY]
 >
->The limited beta has concluded and is no longer available for customer enrollment or access. General availability (GA) is currently planned for 2027. Please do not contact your Adobe account team to request beta access. Support for virtual datasets across downstream applications is currently being evaluated and may vary by application. This page will be updated with availability, supported capabilities, and limitations at GA.
+>The limited beta has concluded. Beta enrollment and access are closed, and Adobe account teams can no longer grant beta access. General availability (GA) is currently planned for 2027. Support for virtual datasets across downstream applications is currently being evaluated and may vary by application. This page will be updated with availability, supported capabilities, and limitations at GA.
 
 Read this guide to learn how to use the [!DNL Databricks Delta Sharing] source connector in the Adobe Experience Platform user interface.
 
