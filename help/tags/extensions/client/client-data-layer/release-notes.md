@@ -15,6 +15,10 @@ autotag-review: '2026-11-05T22:08:57.077Z'
 ---
 # Adobe Client Data Layer extension release notes
 
+## Version 2.1.2
+
+* Fixed an issue that was causing CORS errors when bundling the ACDL inside the Tags extension.
+
 ## Version 2.1.1
 
 Version 2.1.1 updates the extension to ACDL 3.x and redesigns its settings. Existing rules, data elements, and settings keep working after you upgrade. See [Upgrade from version 2.0.x](overview.md#upgrade).
