@@ -48,23 +48,24 @@ You can use any combination of the following detection methods on each datastrea
 | Detection method | What it identifies |
 | --- | --- |
 | [IAB/ABC International Spiders and Bots List](#iab-list) | Known spiders and bots that identify themselves, such as search engine crawlers and monitoring tools. |
-| [Signal-based detection](#signal-based) [!BADGE Beta] | Automated traffic that doesn't identify itself as a bot. |
+| [Signal-based detection](#signal-based) [!BADGE Beta]{type=Informative} | Automated traffic that doesn't identify itself as a bot. |
 | [Bot detection rules](#rules) | Traffic that matches IP addresses and request headers that you specify. Each rule classifies matching traffic as either bot or not bot. |
 
 >[!IMPORTANT]
 >
 >Bot detection does not drop any requests. It only adds the bot score to the event, then forwards the event to the [services configured on your datastream](/help/datastreams/configure.md).
 
-Each Adobe solution decides how to use the bot score:
+You can act on the bot score in the following ways:
 
-* **[!DNL Adobe Analytics]** has its own [bot rules](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/bot-removal/bot-rules), and Analytics data sent through the [!DNL Edge Network] goes through both. Analytics bot rules don't use the bot score, but you can map the score to an eVar and use it in segments. See [Use the Edge Network bot score](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/bot-removal/bot-removal#edge-bot-score).
-* **[!DNL Customer Journey Analytics]** can segment on the bot score directly, including across an entire data view. See [Settings (segments)](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview#segment-settings).
+* **Quarantine or discard bot traffic at the datastream**: Use [dynamic datastream configuration](/help/datastreams/dynamic-configurations/use-cases.md#uc4) rules to route bot-scored events to a separate dataset or stop them from reaching specific services.
+* **[!DNL Adobe Analytics]**: Analytics has its own [bot rules](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/bot-removal/bot-rules), and Analytics data sent through the [!DNL Edge Network] goes through both datastream bot detection and Analytics bot rules. Analytics bot rules don't use the bot score, but you can map the score to an eVar and use it in segments. See [Use the Edge Network bot score](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/bot-removal/bot-removal#edge-bot-score).
+* **[!DNL Customer Journey Analytics]**: Segment on the bot score directly, including across an entire data view. See [Settings (segments)](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview#segment-settings).
 
 ## Prerequisites and considerations {#prerequisites}
 
-* Bot detection requires the **[!UICONTROL Bot Detection Information]** field group in your schema. See the [[!UICONTROL Bot Detection] field group](/help/xdm/field-groups/event/bot-detection-information.md) reference and learn how to [add field groups to a schema](/help/xdm/ui/resources/schemas.md#add-field-groups).
+* Bot detection requires the **[!UICONTROL Bot Detection Information]** field group in your schema. See the [[!UICONTROL Bot Detection Information] field group](/help/xdm/field-groups/event/bot-detection-information.md) reference and learn how to [add field groups to a schema](/help/xdm/ui/resources/schemas.md#add-field-groups).
 * Bot detection applies only to unauthenticated requests sent to `edge.adobedc.net`. Authenticated requests sent to `server.adobedc.net` are not evaluated, because authenticated traffic is considered trustworthy.
-* Bot detection rules can take up to 15 minutes to propagate across the [!DNL Edge Network] after you save them.
+* Changes to bot detection settings can take up to 15 minutes to propagate across the [!DNL Edge Network] after you save them.
 
 ## Configure bot detection {#configure}
 
@@ -125,6 +126,8 @@ Bot detection rules let you classify traffic based on IP addresses and request h
 * **Conditions groups**: The criteria that a request must meet. Each group evaluates either the IP address of the request or a single request header.
 * **Classification**: How to classify matching traffic. Select **[!UICONTROL Bot]** to flag matching traffic as bot traffic, or **[!UICONTROL Not Bot]** to create an exception for legitimate traffic that would otherwise be classified as bot traffic.
 
+![A bot detection rule with an IP condition group and a sec-ch-ua header condition group joined by And, followed by a Then section that classifies matching traffic as Bot.](assets/bot-detection/bot-rule.png)
+
 Bot detection rules run before the IAB/ABC list and signal-based detection. See [Evaluation order](#evaluation-order).
 
 To create a rule:
@@ -135,9 +138,6 @@ To create a rule:
     * **Request header**: Under **[!UICONTROL Header condition]**, select a [supported header](#headers). Select whether the header must match **[!UICONTROL All]** or **[!UICONTROL Any]** of the conditions in the group. Then select **[!UICONTROL Starts With]**, **[!UICONTROL Contains]**, or **[!UICONTROL Does Not Contain]**, and type the value to match. To add more conditions for the same header, select the corresponding add option, such as **[!UICONTROL Add new referer condition]**.
 3. Optionally, repeat the previous step to add more conditions groups to the rule.
 4. In the **[!UICONTROL Then]** section, set **[!UICONTROL Classify matching traffic as]** to **[!UICONTROL Bot]** or **[!UICONTROL Not Bot]**.
-5. Select **[!UICONTROL Save]**.
-
-![Bot rule image](assets/bot-detection/bot-rule.png)
 
 #### How conditions are evaluated {#logic}
 
@@ -175,15 +175,13 @@ Header conditions can evaluate the following request headers:
 
 Bot detection evaluates each request against the enabled detection methods in the following order. Evaluation stops at the first match, and that match determines the [bot score](#bot-score).
 
-1. **Bot detection rules**: If the request matches a rule, that rule's classification applies, whether **[!UICONTROL Bot]** or **[!UICONTROL Not Bot]**.
+1. **Bot detection rules**: Rules are evaluated in the order that they're listed. If the request matches a rule, that rule's classification applies, whether **[!UICONTROL Bot]** or **[!UICONTROL Not Bot]**, and no later rules are evaluated.
 2. **IAB/ABC list**: If the request matches the list, it is classified as bot traffic.
 3. **Signal-based detection**: Evaluates only requests that didn't match a rule or the IAB/ABC list.
 
 If a request doesn't match any enabled method, it receives a score of `0`.
 
 Because rules run first, a rule that classifies traffic as **[!UICONTROL Not Bot]** overrides both the IAB/ABC list and signal-based detection. For example, if a request matches the IAB/ABC list and also matches a **[!UICONTROL Not Bot]** rule, the request receives a score of `0`.
-
-<!-- TODO: Confirm how the UI determines precedence when a request matches more than one rule. The service applies the rule with the lowest order value; confirm whether that corresponds to the rule's position in the list. -->
 
 ## Rule examples {#examples}
 

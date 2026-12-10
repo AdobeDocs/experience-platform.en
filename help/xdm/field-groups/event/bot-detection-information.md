@@ -1,6 +1,6 @@
 ---
-title: Bot Detection Field Group
-description: Learn about the Bot Detection field group (XDM) schema field group.
+title: Bot Detection Information Schema Field Group
+description: Learn about the Bot Detection Information schema field group.
 exl-id: 8ade14a8-9a34-4060-95b2-812d1a21deeb
 TQID: 'https://experienceleague.adobe.com/Vz2-I-KoJ-hFWNKbazTS752eSJWhq4uIQLbzMlL-Glk'
 product_v2:
@@ -16,11 +16,11 @@ role_v2:
   - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
     internal-label: Leader
 ---
-# [!UICONTROL Bot Detection] field group
+# [!UICONTROL Bot Detection Information] schema field group
 
-[!UICONTROL Bot Detection] is a standard schema field group for the [[!DNL XDM ExperienceEvent] class](../../classes/experienceevent.md). The field group provides information about bot-generated traffic. When you [configure bot detection for a datastream](/help/datastreams/bot-detection.md), the [!DNL Edge Network] uses this field group to record its bot detection results on each event.
+[!UICONTROL Bot Detection Information] is a standard schema field group for the [[!DNL XDM ExperienceEvent] class](../../classes/experienceevent.md). The field group provides information about bot-generated traffic. When you [configure bot detection for a datastream](/help/datastreams/bot-detection.md), the [!DNL Edge Network] uses this field group to record its bot detection results on each event.
 
-![A diagram of the [!UICONTROL Bot Detection] field group.](../../images/field-groups/bot-detection-information.png)
+![A diagram of the [!UICONTROL Bot Detection Information] field group.](../../images/field-groups/bot-detection-information.png)
 
 | Display name | Property | Data type | Description |
 | --- | --- | --- | --- |
