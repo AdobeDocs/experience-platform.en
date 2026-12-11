@@ -136,17 +136,17 @@ The Schema Editor UI is made accessible by the following functionality:
 * The **End** key navigates to the bottom of the tree.
 * The schema tree also includes ARIA labels for screen readers.
 
-## Segment Builder UI
+## Audience Builder UI
 
-When using the Segment Builder UI to create, edit, and interact with segments within Experience Platform, the following features improve accessibility:
+When using the Audience Builder UI to create, edit, and interact with audiences within Experience Platform, the following features improve accessibility:
 
-* The Segment Builder UI is accessible via keyboard navigation.
+* The Audience Builder UI is accessible via keyboard navigation.
 * Screen readers should recognize markup tags for headings and can announce the heading along with its level.
 * Other assistive technologies can change the visual display of a page, using properly coded headings to display an outline or alternate view.
 
-You can now collapse or expand the left and right rails of the Segment Builder canvas to gain more screen space. This feature is particularly helpful as it offers full function capability at 200% zoom. 
+You can now collapse or expand the left rails of the Audience Builder canvas to gain more screen space. This feature is particularly helpful as it offers full function capability at 200% zoom. 
 
-![The Segment Builder canvas with the left and right rail disclosure widgets highlighted.](images/left-right-rail-expandables.png)
+![The Audience Builder canvas with the left rail expandable widget highlighted.](images/left-rail-expandable.png)
 
 ## Query Service Editor
 
