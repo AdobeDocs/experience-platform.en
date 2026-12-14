@@ -177,6 +177,14 @@ With this request, you will get a response similar to this:
 }
 ```
 
+### Why does Parquet ingestion fail with INGEST-1205-400? {#parquet-schema-mismatch}
+
+A Parquet column without a matching field in the target XDM schema causes the batch to fail with error code `INGEST-1205-400` and the following message:
+
+> `The field: <name> does not exist in the target schema. Please remove the field and try again.`
+
+This is expected schema-validation behavior. To resolve the error, add the corresponding field to the target schema or remove the column from the Parquet file, then ingest the corrected batch.
+
 ## Batch States
 
 ### What are the possible batch states?
