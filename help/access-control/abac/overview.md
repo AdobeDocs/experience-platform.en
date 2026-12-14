@@ -76,7 +76,7 @@ Attribute-based access control involves the following components:
 
 >[!IMPORTANT]
 >
->Use [!UICONTROL Permissions] in Experience Platform to manage roles, permissions, labels, and sandbox access. Use [!DNL Adobe Admin Console] to grant users access to Experience Platform.
+>Use [!UICONTROL Permissions] in Experience Platform to manage roles, permissions, labels, and sandbox access. Use [!DNL Adobe Admin Console] to grant users product access to Experience Platform. Product access alone does not grant resource permissions or sandbox access. Users must also be assigned to a role in [Permissions](ui/browse.md).
 
 Permissions is the area of CX Enterprise where administrators can define user roles and access policies to manage access permissions for features and objects within a product application.
 
