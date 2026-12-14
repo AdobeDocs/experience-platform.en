@@ -142,20 +142,29 @@ Before setting up Profile with unstructured data, complete these prerequisites i
 
 ## Ingest unstructured data {#ingest}
 
-Use cloud storage and database sources from the [sources catalog](/help/sources/home.md#sources-catalog) to ingest unstructured data.
+Choose the instructions for the data you want to ingest. Use the [sources catalog](/help/sources/home.md#sources-catalog) to find applicable source connectors.
 
 >[!IMPORTANT]
 >
->- For all three ingestion paths, do not enable unstructured data schemas or datasets for standard Real-Time Customer Profile.
+>- Do not enable any unstructured data schemas or datasets for standard Real-Time Customer Profile.
 >- Do not enable the unstructured data datasets for Identity Service.
 >- Define a primary identity without enabling these schemas or datasets for either service.
 >- Enablement for unstructured data support in Real-Time CDP is separate from the standard **[!UICONTROL Profile]** control.
 
-Choose an ingestion path based on where your conversations originate.
+Distinguish the type of unstructured data from its source category and source connector. Source categories correspond to categories in the **[!UICONTROL Sources]** workspace.
+
+| Unstructured data type | Typical source category | Source connector or application | Instructions |
+| --- | --- | --- | --- |
+| Conversations with a brand's agent | Adobe applications | [!DNL Brand Concierge] | [Brand Concierge conversations](#brand-concierge-ingestion) |
+| Messaging conversations | Marketing automation | [!DNL WhatsApp Business] | [WhatsApp Business](#whatsapp-ingestion) |
+| Surveys, completed call transcripts, and other freeform text | Cloud storage or database | A connector compatible with your delivery format, such as [!DNL Amazon S3] | [Standard raw text](#raw-text-ingestion) |
+| Site search queries | Confirm the applicable source category with Adobe | Confirm the supported delivery method with Adobe | [Site search](#site-search-ingestion) |
+
+For completed conversations exported from an external chat agent, follow the standard raw text instructions. These instructions do not describe ingestion of individual conversation turns from external agents.
 
 Your datasets need unstructured data support enabled in Real-Time CDP to be eligible for conversation storage and signal extraction. Dataset enablement alone does not confirm that your conversations have been processed.
 
-| Source | Resources you configure | Resources created by the system | Enablement for unstructured data support in Real-Time CDP |
+| Configuration | Resources you configure | Resources created by the system | Enablement for unstructured data support in Real-Time CDP |
 | --- | --- | --- | --- |
 | Standard raw text | Schema, dataset, source connection, and field mappings | Resources provisioned by your selected source connector | Enable your dataset through the API. Contact Adobe Customer Care for the beta procedure. |
 | [!DNL WhatsApp Business] | Source account, dataflow, and webhook configuration | Schema, dataset, and field mappings | The system sets `semanticProfile.enablement.status` to `READY`. |
@@ -165,7 +174,9 @@ Your datasets need unstructured data support enabled in Real-Time CDP to be elig
 
 >[!TAB Standard raw text]
 
-Use this path for transcripts, conversations, notes, and reviews with a customer identity and text content.
+### Ingest standard raw text {#raw-text-ingestion}
+
+Use these instructions for surveys, completed call transcripts, exported conversations, and other freeform text with a customer identity. Provide each completed transcript as a string. This format does not separately capture agent responses, customer responses, or feedback as conversation events.
 
 ### Create a schema {#raw-text-schema}
 
@@ -208,6 +219,8 @@ After creating your dataset, enable unstructured data support through the API be
 During beta onboarding, contact Adobe Customer Care for the enablement API request and parameters for your organization and sandbox. You can optionally provide channel information as part of the enablement request.
 
 Do not use the standard **[!UICONTROL Profile]** control to enable unstructured data support.
+
+After enabling your dataset, [verify dataset enablement](#verify-dataset-enablement) before configuring source ingestion.
 
 ### Configure source ingestion {#raw-text-source}
 
@@ -253,7 +266,25 @@ This synthetic record contains one exchange for readability. The `rawText` value
 }
 ```
 
+### Verify source ingestion {#raw-text-verification}
+
+Check the source run and stored records before considering the initial load successful.
+
+1. After the scheduled start, inspect the run status and diagnostics using [dataflow monitoring](/help/sources/tutorials/ui/monitor.md).
+1. Open your dataset's **[!UICONTROL Dataset activity]** and inspect the batch result.
+1. After successful ingestion, select **[!UICONTROL Preview dataset]** and inspect the mapped records.
+1. Confirm the expected record count, distinct event IDs, observation timestamps, customer identities, and complete transcript strings.
+1. Resolve failed records before continuing delivery.
+
+If no run starts, check the UTC schedule, selected source path, backfill setting, and source permissions.
+
+After verifying source ingestion, separately check [conversation availability](#verify-conversation-availability).
+
 >[!TAB WhatsApp Business]
+
+### Ingest WhatsApp messages {#whatsapp-ingestion}
+
+Use the [!DNL WhatsApp Business] source connector to ingest messaging conversations.
 
 >[!AVAILABILITY]
 >
@@ -267,11 +298,21 @@ The system applies channel metadata and sets `extensions.adobe_unifiedProfile.se
 
 Do not enable the schema or dataset for standard Real-Time Customer Profile. Do not enable the dataset for Identity Service.
 
+After the system creates your dataset, [verify dataset enablement](#verify-dataset-enablement). Automatic enablement does not confirm that messages have been ingested or processed.
+
+### Verify WhatsApp ingestion {#whatsapp-verification}
+
+Check message delivery separately from dataset enablement.
+
 After completing the webhook setup, send a synthetic test message. Use [streaming dataflow monitoring](/help/sources/tutorials/ui/monitor-streaming.md) and dataset preview to confirm that the message reached Experience Platform. If no records arrive, follow the [WhatsApp troubleshooting guidance](/help/sources/connectors/marketing-automation/whatsapp.md#troubleshooting).
 
-Contact Adobe Customer Care to confirm conversation processing and the applicable processing mode for unstructured data support in Real-Time CDP. Provide your organization ID, sandbox, and assigned dataset ID. Even though dataset enablement is automatic, you must separately verify [conversation availability](#verify-semantic-enablement).
+Contact Adobe Customer Care to confirm conversation processing and the applicable processing mode for unstructured data support in Real-Time CDP. Provide your organization ID, sandbox, and assigned dataset ID. Even though dataset enablement is automatic, you must separately verify [conversation availability](#verify-conversation-availability).
 
 >[!TAB Brand Concierge conversations]
+
+### Ingest Brand Concierge conversations {#brand-concierge-ingestion}
+
+Use these instructions for conversations with [!DNL Brand Concierge]. They do not describe integration with other conversational agents.
 
 [!DNL Brand Concierge] provisioning creates the schemas and three datasets for user prompts, agent responses, and feedback. Use these resources rather than creating replacements or applying the standard raw text mappings.
 
@@ -281,25 +322,39 @@ Do not enable the schemas or datasets for standard Real-Time Customer Profile. D
 
 Identify all three datasets in your organization and sandbox, and record their dataset IDs. If a dataset is missing, contact Adobe Customer Care rather than creating a replacement.
 
-Generate a synthetic test conversation and inspect the corresponding records using [dataset activity and preview](/help/catalog/datasets/user-guide.md#view-datasets). Check each dataset's enablement metadata, then separately verify [conversation availability](#verify-semantic-enablement).
+After provisioning, [verify dataset enablement](#verify-dataset-enablement) for all three datasets before testing conversation ingestion.
+
+### Verify Brand Concierge ingestion {#brand-concierge-verification}
+
+Check conversation records separately from dataset enablement.
+
+Generate a synthetic test conversation and inspect the corresponding records using [dataset activity and preview](/help/catalog/datasets/user-guide.md#view-datasets). Then separately verify [conversation availability](#verify-conversation-availability).
+
+>[!TAB Site search]
+
+### Ingest site search queries {#site-search-ingestion}
+
+Prepare to ingest queries that customers enter when searching your website.
+
+>[!NOTE]
+>
+>Before configuring site search ingestion, contact Adobe Customer Care to confirm the required field group, mappings, and supported delivery method. Also confirm the dataset enablement procedure. Do not assume that the standard raw text configuration applies to site search queries.
+
+Do not enable the unstructured data schema or dataset for standard Real-Time Customer Profile or the dataset for Identity Service.
+
+### Verify site search ingestion {#site-search-verification}
+
+After following the confirmed ingestion procedure, inspect the target dataset using [dataset activity and preview](/help/catalog/datasets/user-guide.md#view-datasets). Check that your test query and its customer identity reached the dataset. Verify [dataset enablement](#verify-dataset-enablement) separately, using the metadata confirmed for your site search configuration.
+
+Work with Adobe to confirm that the ingested queries are available for downstream use. Successful source ingestion alone does not prove that processing is complete.
 
 >[!ENDTABS]
 
-## Verify ingestion {#verify-semantic-enablement}
+## Enable unstructured data support {#verify-semantic-enablement}
 
-Check source ingestion, dataset enablement, and conversation availability separately.
+For standard raw text, obtain the enablement API procedure from Adobe Customer Care as described in [Enable unstructured data support](#raw-text-enablement). For [!DNL WhatsApp Business] and [!DNL Brand Concierge], the system enables the datasets during setup. Confirm the enablement procedure for site search with Adobe before configuring ingestion.
 
-### Verify source ingestion {#raw-text-verification}
-
-For standard raw text, check the source run and stored records before considering the initial load successful.
-
-1. After the scheduled start, inspect the run status and diagnostics using [dataflow monitoring](/help/sources/tutorials/ui/monitor.md).
-1. Open your dataset's **[!UICONTROL Dataset activity]** and inspect the batch result.
-1. After successful ingestion, select **[!UICONTROL Preview dataset]** and inspect the mapped records.
-1. Confirm the expected record count, distinct event IDs, observation timestamps, customer identities, and complete transcript strings.
-1. Resolve failed records before continuing delivery.
-
-If no run starts, check the UTC schedule, selected source path, backfill setting, and source permissions.
+After enablement, check the dataset status using the following request. Keep this check separate from source ingestion and downstream processing.
 
 ### Verify dataset enablement {#verify-dataset-enablement}
 
@@ -336,6 +391,10 @@ The following illustrative response shows the enablement status for unstructured
 ```
 
 Confirm that `extensions.adobe_unifiedProfile.semanticProfile.enablement.status` is `READY` for your dataset, checking all three datasets if you use [!DNL Brand Concierge]. If the field is missing or has a different value, contact Adobe Customer Care with the dataset ID. Include the returned status, or indicate that the field is missing. Do not modify system metadata to bypass an enablement issue.
+
+## Verify conversation availability {#verify-conversation-availability}
+
+After verifying dataset enablement and source ingestion, check that your conversations are available for downstream use.
 
 Use these separate checks to assess readiness:
 
