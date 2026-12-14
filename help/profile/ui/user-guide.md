@@ -129,6 +129,14 @@ Additionally, you can toggle whether the AI-generated insights are displayed, sh
 
 ![The toggles listed above (AI-generated insights, Hub or Edge data, and Card or Graph view) are highlighted.](../images/user-guide/profile-toggles.png)
 
+#### Last Modified date {#last-modified-date}
+
+For unauthenticated profiles that receive Experience Events but have no profile attribute updates, **[!UICONTROL Last Modified]** can display **01/01/1970**. This includes profiles identified by an ECID alone or by both an ECID and a custom ID. The Profile API can also return this default timestamp in the `lastModifiedAt` field. In this scenario, the value does not represent an actual profile modification time or the time of the latest Experience Event.
+
+There is currently no supported workaround to change the displayed default value.
+
+Do not use this default date to determine when the profile's latest Experience Event occurred. To inspect event activity, view the timestamps of individual events in the [Events tab](#events).
+
 #### Customer profile insights {#customer-profile-insights}
 
 The **[!UICONTROL Customer profile insights]** section displays a brief introduction to the profile's attributes. This includes the profile ID, email, phone number, gender, date of birth, as well as the identities and audience memberships of the profile.
