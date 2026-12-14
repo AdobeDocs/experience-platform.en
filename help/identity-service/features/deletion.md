@@ -62,9 +62,13 @@ The table below provides a breakdown of single identity deletion in Privacy Serv
 
 {style="table-layout:auto"}
 
+### Single identity deletion through record deletes
+
+When a Data Lifecycle record-delete work order specifies a single identity, only that identity and its associated links are removed from the identity graph. If the graph contains only two identities, the graph is removed because Identity Service does not support single-node graphs.
+
 ## Identity deletion through dataset deletion
 
-WHen you delete a dataset, its identity linkages are removed. Identities can remain in a graph if other datasets still provide links between them.
+When you delete a dataset, its identity linkages are removed. Identities can remain in a graph if other datasets still provide links between them.
 
 ### Delete a dataset
 

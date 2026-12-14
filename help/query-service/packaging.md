@@ -34,13 +34,13 @@ Adobe Experience Platform Query Service can be divided into two capabilities bas
 Query Service capabilities are packaged with the following products and add-ons:  
 
 - **Experience Platform-based applications** (Adobe Real-Time Customer Data Platform, Adobe Customer Journey Analytics, and Adobe Journey Optimizer): Query Service access to execute ad hoc queries is provided from the outset with every variation and tier of Experience Platform-based applications. 
-- **[!DNL Data Distiller]** (add-on package that can be purchased with Adobe Real-Time CDP, Customer Journey Analytics and Adobe Journey Optimizer): Query Service access to execute batch queries is provided with [!DNL Data Distiller].
+- **Data Distiller** (add-on package that can be purchased with Adobe Real-Time CDP, Customer Journey Analytics and Adobe Journey Optimizer): Query Service access to execute batch queries is provided with Data Distiller.
 
 ## Entitlements {#entitlements}
 
 The following table outlines the key Query Service entitlements based on how they are packaged:
 
-| Query Service Entitlement | Packaged with Experience Platform-based applications | Packaged with [!DNL Data Distiller] |
+| Query Service Entitlement | Packaged with Experience Platform-based applications | Packaged with Data Distiller |
 |---|---|---|
 | Query Pattern Supported | Ad hoc queries only | Batch query |
 | Use Case Supported | <ul><li>Exploration​</li><li>Data Discovery​</li><li>Data Validation</li><li>Experimentation</li></ul> | <ul><li>Cleaning</li><li>Shaping</li><li>Manipulating</li><li>Enriching</li></ul> |
@@ -73,14 +73,14 @@ See the [Manage permissions for a product profile](../access-control/ui/permissi
 
 ### Relevant Query Service permissions {#query-service-permissions}
 
-To use Query Service, the **[!DNL Manage Queries]** permission must be enabled within Admin Console. This permission allows users to execute ad hoc and batch queries. 
+To use Query Service, the **[!UICONTROL Manage Queries]** permission must be enabled within Admin Console. Access to execute batch queries also requires a Data Distiller license and write data permission.
 
-The following table outlines the effects of the [!DNL Manage Queries] permission:
+The following table outlines the effects of the [!UICONTROL Manage Queries] permission:
 
 | Permission | Function |
 |---|---|
-| [!DNL Manage Queries] (without write data permission)| Provides access to execute ad hoc queries |
-| [!DNL Manage Queries] (with write data permission) | Provides access to execute batch queries |
+| [!UICONTROL Manage Queries] (without write data permission)| Provides access to execute ad hoc queries |
+| [!UICONTROL Manage Queries] (with write data permission) | Provides access to execute batch queries for organizations with a Data Distiller license |
 
 {style="table-layout:auto"}
 
