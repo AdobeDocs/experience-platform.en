@@ -25,6 +25,10 @@ topic_v2:
 
 [!DNL Data Landing Zone] supports SAS-based authentication and its data is protected with standard [!DNL Azure Blob] storage security mechanisms at rest and in transit. SAS-based authentication allows you to securely access your [!DNL Data Landing Zone] container through a public internet connection. There are no network changes required for you to access your [!DNL Data Landing Zone] container, which means you do not need to configure any allowlists or cross-region setups for your network. Experience Platform enforces a strict seven-day expiration time on all files and folders uploaded to a [!DNL Data Landing Zone] container. All files and folders are deleted after seven days.
 
+>[!NOTE]
+>
+>Parquet files must contain only columns present in the target XDM schema. For details and remediation, see [Parquet schema-mismatch errors](../../../ingestion/batch-ingestion/troubleshooting.md#parquet-schema-mismatch).
+
 ## Set up your [!DNL Data Landing Zone] source for Experience Platform on Azure {#azure}
 
 Follow the steps below to learn how you can set up your [!DNL Data Landing Zone] account for Experience Platform on Azure.
