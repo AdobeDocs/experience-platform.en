@@ -62,7 +62,7 @@ Tradeoffs to using FPIDs include:
 
 The FPID passed to Adobe CX Enterprise is converted to an ECID using a deterministic algorithm. Each time the same FPID is sent to the Edge Network, the same ECID is seeded from the FPID. Once the FPID has been used to seed an ECID, it is dropped from the `identityMap` and replaced with the generated ECID. The FPID is not stored in Adobe Experience Platform or CX Enterprise solutions.
 
-When both an ECID and FPID exist, the ECID is always used to identify the user first. This prioritization ensures that when an existing ECID is present in the browser cookie store, it remains the primary identifier and existing visitor counts do not risk inflation. For existing users, the FPID does not become the primary identity until the ECID expires or is deleted as a result of browser policy or manual action.
+When both an ECID and FPID exist, the ECID is always used to identify the user first. This prioritization ensures that when an existing ECID is present in the browser cookie store, it remains the primary identifier and existing visitor counts do not risk inflation. For existing users, the FPID is not used to seed the ECID until the existing ECID expires or is deleted as a result of browser policy or manual action.
 
 Identities are prioritized in the following order:
 
@@ -98,7 +98,7 @@ Note that `A` or `AAAA` records are only supported for setting and tracking cook
 
 ### When to set the cookie {#when-to-set-cookie}
 
-The FPID cookie is ideally set before sending data to the Edge Network. If your implementation requires consent before collecting data, see [Consent with first-party device IDs](./consent.md#consent-with-fpids) for guidance on coordinating the FPID cookie with your consent flow. Visitor inflation is reduced when you ensure that the FPID is available to seed the ECID from the first request. In scenarios where that is not possible, an ECID is still generated using existing methods and acts as the primary identifier as long as the cookie exists. The generated FPID does not become the primary identifier until the ECID is no longer present. Assuming the ECID is eventually impacted by a browser deletion policy, but the FPID is not, the FPID becomes the primary identifier on the next visit and is used to seed the ECID on each subsequent visit.
+The FPID cookie is ideally set before sending data to the Edge Network. If your implementation requires consent before collecting data, see [Consent with first-party device IDs](./consent.md#consent-with-fpids) for guidance on coordinating the FPID cookie with your consent flow. Visitor inflation is reduced when you ensure that the FPID is available to seed the ECID from the first request. In scenarios where that is not possible, an ECID is still generated using existing methods and acts as the primary identifier as long as the cookie exists. The FPID is not used to seed the ECID until the existing ECID is no longer present. Assuming the ECID is eventually impacted by a browser deletion policy, but the FPID is not, the FPID is used to seed the ECID on the next visit and on each subsequent visit.
 
 ### Setting the expiration {#set-expiration}
 
@@ -187,14 +187,14 @@ If the FPID is contained in a cookie being read by the Edge Network when first-p
 }
 ```
 
-The following `identityMap` results in an error response from the Edge Network because it is missing the `primary` indicator for the FPID. At least one of the IDs present in `identityMap` must be marked as `primary`.
+The Edge Network does not use the FPID itself as the primary identity. It derives an ECID from the FPID and, if no other identity in `identityMap` is marked as primary, uses that ECID as the primary identity. This behavior applies whether or not you mark the FPID as `primary`. For example, the Edge Network accepts the following `identityMap`, which has no identity marked as primary, and anchors the event to the ECID derived from the FPID rather than to the email address:
 
 ```json
 {
   "identityMap": {
     "FPID": [
       {
-        "id": "123e4567-e89b-12d3-a456-426614174000",
+        "id": "123e4567-e89b-42d3-9456-426614174000",
         "authenticatedState": "ambiguous"
       }
     ],
@@ -208,6 +208,8 @@ The following `identityMap` results in an error response from the Edge Network b
 }
 ```
 
+To anchor the event to the person instead, mark the person-level identity as primary, as shown in the earlier example that marks `EMAIL` as primary.
+
 ## Migrating to FPIDs {#migrating-to-fpid}
 
 If you are migrating to first-party device IDs from a previous implementation, it can be difficult to visualize what the transition might look like at a low level. To help illustrate this process, consider a scenario that involves a customer who has previously visited your site and what impact an FPID migration would have on how that customer is identified in Adobe solutions.
@@ -218,6 +220,6 @@ If you are migrating to first-party device IDs from a previous implementation, i
 | --- | --- |
 | First visit | Assume you have not yet started setting the FPID cookie. The ECID contained in the [AMCV cookie](https://experienceleague.adobe.com/docs/id-service/using/intro/cookies.html#section-c55af54828dc4cce89f6118655d694c8) is the identifier used to identify the visitor. |
 | Second visit | Rollout of the FPID solution has started. The existing ECID is still present and remains the primary identifier for visitor identification. |
-| Third visit | Between the second and third visit, enough time has elapsed that the ECID has been deleted due to browser policy. However, because the FPID was set using a DNS `A` record, the FPID persists. The FPID is now considered the primary ID and is used to seed the ECID, which is written to the end-user device. The user is now considered a new visitor in Adobe Experience Platform and CX Enterprise solutions. |
+| Third visit | Between the second and third visit, enough time has elapsed that the ECID has been deleted due to browser policy. However, because the FPID was set using a DNS `A` record, the FPID persists. The FPID is now used to seed the ECID, which is written to the end-user device. The user is now considered a new visitor in Adobe Experience Platform and CX Enterprise solutions. |
 | Fourth visit | Between the third and fourth visits, enough time has elapsed that the ECID has been deleted due to browser policy. Like the previous visit, the FPID remains due to the manner in which it was set. This time, the same ECID is generated as the previous visit. The user is seen throughout Adobe Experience Platform and CX Enterprise solutions as the same user as the previous visit. |
 | Fifth visit | Between the fourth and fifth visits, the end user cleared all the cookies in the browser. A new FPID is generated and used to seed the creation of a new ECID. The user is now considered a new visitor in Adobe Experience Platform and CX Enterprise solutions. |
