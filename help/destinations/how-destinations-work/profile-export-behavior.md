@@ -85,6 +85,8 @@ Regarding the data that is exported for a given profile, it is important to unde
 >
 >Enterprise destinations stream backfill data when activating profiles to a destination. This means that the first data export after configuring an activation workflow to a destination will include profiles who qualified for the activated audience prior to the audience being mapped to the destination. 
 
+Audience reactivation to the same destination does not repeat this backfill, as explained in the [audience reactivation FAQ](/help/destinations/destinations-faq.md#low-match-rates-reactivation).
+
 >[!BEGINSHADEBOX]
 
 For example, consider this dataflow to an HTTP destination where three audiences are selected in the dataflow, and four attributes are mapped to the destination.  
