@@ -239,6 +239,8 @@ Use the Pseudonymous profiles data expiration capability to automatically remove
 
 Configure dataset expiration and retention settings to enforce a fixed retention period for your data in data lake and Profile store. Once the retention period ends, data is deleted. Experience Event data expiration only removes events and does not remove profile class data, which will reduce [total data volume](total-data-volume.md) in license usage metrics. For more information, read the guide on [setting data retention policy](../../catalog/datasets/user-guide.md#data-retention-policy).
 
+Total Data Volume can decrease less than your profile count because it includes storage from all Profile-enabled datasets, including system-generated datasets. See [why Total Data Volume can decrease less than profile count](/help/landing/license-usage-and-guardrails/total-data-volume.md#volume-profile-count).
+
 ### Profile Experience Event expirations {#event-expirations}
 
 Configure expiration times to automatically remove behavioral data from your Profile-enabled dataset once they are no longer valuable for your use cases. Read the overview on [Experience Event expirations](../../profile/event-expirations.md) for more information.
@@ -308,7 +310,7 @@ For more information, read the documentation on [using the license usage dashboa
 
 **Analyze dataset-level storage usage**
 
-Use the **Dataset browse view** to review your dataset usage metrics for both data lake and Real-Time Customer Profile. Select the column headers for either **[!UICONTROL Data Lake Storage]** or **[!UICONTROL Profile Storage]**, then select **[!UICONTROL Sort Descending]** from the pop up panel.
+Use the dataset browse view to review your dataset usage metrics for both data lake and Real-Time Customer Profile. System-generated datasets are hidden by default. In **[!UICONTROL Show system datasets]**, select **[!UICONTROL Yes]** to include system-generated datasets before sorting. Select the column header for either **[!UICONTROL Data Lake Storage]** or **[!UICONTROL Profile Storage]**, then select **[!UICONTROL Sort Descending]**.
 
 >[!BEGINTABS]
 
