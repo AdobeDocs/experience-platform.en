@@ -138,7 +138,7 @@ Before setting up Profile with unstructured data, complete these prerequisites i
 
 - Enable [Identity Graph Linking Rules](/help/identity-service/identity-graph-linking-rules/overview.md).
 - Confirm that your sandbox contains at least one profile.
-- Obtain the **[!UICONTROL Manage Schemas]**, **[!UICONTROL Manage Datasets]**, and **[!UICONTROL Manage Sources]** [permissions](/help/access-control/home.md#permissions).
+- For ingestion setup, obtain the **[!UICONTROL Manage Schemas]**, **[!UICONTROL Manage Datasets]**, and **[!UICONTROL Manage Sources]** [permissions](/help/access-control/home.md#permissions).
 
 ## Ingest unstructured data {#ingest}
 
@@ -419,6 +419,17 @@ After ingesting unstructured data, configure profile context and retrieve it for
 ### Configure profile context {#configure-profile-context}
 
 Use [!DNL Coworker] or the Experience Platform APIs to configure profile context.
+
+To create or retrieve a profile context configuration, obtain the following [permissions](/help/access-control/home.md#permissions). Use the organization and sandbox intended for your configuration.
+
+| Resource | Required permission |
+| --- | --- |
+| [!UICONTROL Data Modeling] | [!UICONTROL View Schemas] |
+| [!UICONTROL Profile Management] | [!UICONTROL View Segments] |
+| [!UICONTROL Sandbox Administration] | [!UICONTROL View Sandboxes] |
+| [!UICONTROL Profile Management] | [!UICONTROL View Profiles] |
+
+Without **[!UICONTROL View Sandboxes]**, configuration API requests can fail.
 
 >[!BEGINTABS]
 
