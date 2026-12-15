@@ -206,13 +206,17 @@ For example, in the export setting illustrated below, where an audience is expor
 
 Based on the information in the section above, the profile export behavior to file-based destinations can be summarized as described below:
 
+The export schema is inferred from the data in each batch. If a selected attribute has no non-null values in the batch, the exported file omits that column, including its header. Files from different export runs can therefore contain different columns. There is no setting to include empty columns.
+
+If your downstream system requires a fixed schema, add any missing columns during post-processing.
+
 **Full file exports**
 
 The full active population of the audience is exported every day.
 
 |What determines a destination export | What is included in the exported file |
 |---------|----------|
-|<ul><li>The export schedule set in the UI or API and user action (selecting [Export file now](/help/destinations/ui/export-file-now.md) in the UI or using the [ad-hoc activation API](/help/destinations/api/ad-hoc-activation-api.md)) determine the start of a destination export.</li></ul> | In full file exports, the entire active profile population of a segment, based on the latest audience evaluation, is included with each file export. The latest values for each XDM attribute selected for export are also included as columns in each file. Note that profiles in exited status are not included in the file export. |
+|<ul><li>The export schedule set in the UI or API and user action (selecting [Export file now](/help/destinations/ui/export-file-now.md) in the UI or using the [ad-hoc activation API](/help/destinations/api/ad-hoc-activation-api.md)) determine the start of a destination export.</li></ul> | In full file exports, the entire active profile population of a segment definition, based on the latest audience evaluation, is included with each file export. The file includes the latest values for each selected XDM attribute that has at least one non-null value in the batch. Profiles in exited status are not included in the file export. |
 
 {style="table-layout:fixed"}
 
@@ -222,7 +226,7 @@ In the first file export after setting up the activation workflow, the entire po
 
 |What determines a destination export | What is included in the exported file |
 |---------|----------|
-|<ul><li>The export schedule set in the UI or API determines the start of a destination export.</li><li>Any changes in audience membership of a profile, whether it qualifies or disqualifies from the segment, or changes in identity maps, qualify a profile to be included in incremental exports. Changes in attributes for a profile *do not* qualify a profile to be included in incremental exports.</li></ul> | <p>The profiles for which the audience membership has changed, along with the latest information for each XDM attribute selected for export.</p><p>Profiles with the exited status are included in destination exports, if the `segmentMembership.status` XDM field is selected in the mapping step.</p> |
+|<ul><li>The export schedule set in the UI or API determines the start of a destination export.</li><li>Any changes in audience membership of a profile, whether it qualifies or disqualifies from the segment, or changes in identity maps, qualify a profile to be included in incremental exports. Changes in attributes for a profile *do not* qualify a profile to be included in incremental exports.</li></ul> | <p>The profiles for which the audience membership has changed, along with the latest values for each selected XDM attribute that has at least one non-null value in the batch.</p><p>Profiles with the exited status are included in destination exports, if the `segmentMembership.status` XDM field is selected in the mapping step.</p> |
 
 {style="table-layout:fixed"}
 
