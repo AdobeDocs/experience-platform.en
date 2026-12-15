@@ -50,7 +50,7 @@ To send audiences to cloud storage destinations for your campaigns, Experience P
 
 >[!NOTE]
 >
-> The functionality described in this section is available for all cloud storage destinations. However, the [Amazon S3](amazon-s3.md) destination currently only supports the `%SEGMENT_ID%` and `%SEGMENT_NAME%` macros.
+> [!DNL Amazon S3] folder paths support only the `%SEGMENT_ID%` and `%SEGMENT_NAME%` macros. For [!DNL Amazon S3], date and time macros are supported in file names only. For details, read [Amazon S3 destination details](/help/destinations/catalog/cloud-storage/amazon-s3.md#destination-details).
 
 To create a custom folder per audience file in your storage location, you can use macros in the folder path input field. Insert the macros at the end of the input field, as shown below.
 
@@ -75,10 +75,10 @@ Folder path in your storage location: `acme/campaigns/2021/Luxury Audience/25768
 
 **Further macros**
 
-Similar to the examples above, you can use further macros to create a custom folder structure in your folder location:
+For cloud storage destinations other than [!DNL Amazon S3], use the following additional macros to create a custom folder structure:
 
-* `%DATETIME%` or `%TIMESTAMP%` to add a custom folder name based on the export time of the files. The format for the first macro is `MMDDYYYY_HHMMSS` and a UNIX 10-digit format for the second macro.
-* `%DESTINATION_NAME%` to add a custom folder based on the name of the destination dataflow.  
+* `%DATETIME%` or `%TIMESTAMP%`: Add a folder name based on the file export time. Use `MMDDYYYY_HHMMSS` for `%DATETIME%` or a 10-digit Unix timestamp for `%TIMESTAMP%`. Neither macro is supported in [!DNL Amazon S3] folder paths.
+* `%DESTINATION_NAME%`: Add a folder based on the destination dataflow name. This macro is not supported in [!DNL Amazon S3] folder paths.
 
 ## Data export type {#export-type}
 
