@@ -39,6 +39,8 @@ In the [!DNL Experience Platform] UI, select **[!UICONTROL Queries]** in the lef
 
 ![The Queries workspace overview tab with Create query highlighted.](../images/ui/query-editor/create-query.png)
 
+To start with a plain-language request instead of writing SQL yourself, see [Generate SQL with Coworker](./overview.md#generate-sql-with-coworker).
+
 ### Connecting to Query Service {#connecting-to-query-service}
 
 The Query Editor takes a few seconds to initialize and connect to Query Service when it is opened. The console tells you when it is connected, as shown below. If you attempt to run a query before the editor has connected, it delays execution until the connection is complete. 

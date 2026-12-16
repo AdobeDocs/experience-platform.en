@@ -70,6 +70,8 @@ The [!UICONTROL Scheduled Queries] view offers various inline actions to manage 
 
 ![The Scheduled Queries tab with the inline action ellipses and popup menu highlighted](../images/ui/monitor-queries/inline-actions.png)
 
+To assess the SQL for performance improvements, see how to [optimize a scheduled query with Coworker](./overview.md#optimize-sql-with-coworker).
+
 ### Disable or enable a scheduled query {#disable}
 
 To disable a scheduled query, select the ellipsis for the scheduled query you want to manage, then select **[!UICONTROL Disable schedule]** from the options in the pop-up menu. A dialog appears to confirm your action. Select **[!UICONTROL Disable]** to confirm your setting.

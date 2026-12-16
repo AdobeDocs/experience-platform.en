@@ -121,6 +121,42 @@ The [!UICONTROL Data exploratory queries] chart displays the number of SELECT qu
 
 ![The Data exploratory queries chart.](../images/ui/overview/data-exploratory-queries.png)
 
+## Use Coworker from Queries {#use-coworker}
+
+Use Adobe CX Enterprise Coworker to generate Data Distiller SQL or optimize an existing query. Coworker opens in a new browser tab and starts a conversation with the request from Queries.
+
+Before you begin, confirm that your organization has a Data Distiller entitlement and that you have access to Coworker. You also need access to the datasets, queries, or templates you want to work with.
+
+### Generate SQL {#generate-sql-with-coworker}
+
+Open **[!UICONTROL Queries]** in Experience Platform and choose a starting point:
+
+- From **[!UICONTROL Overview]**, find the **[!UICONTROL Generate SQL with Coworker]** card and select **[!UICONTROL Generate Query]**.
+
+  ![Generate Query button on the Generate SQL with Coworker card.](../images/ui/overview/coworker-generate-sql-card.png)
+
+- To start from a blank Query Editor, select **[!UICONTROL Create query]**. In the **[!UICONTROL Generate SQL with Coworker]** panel, select **[!UICONTROL Try it]**.
+
+  ![Dismiss and Try it buttons in the Generate SQL with Coworker panel.](../images/ui/overview/coworker-generate-sql-editor.png)
+
+Coworker starts with the request “Help me write a Data Distiller SQL query.” If Coworker asks follow-up questions, describe your goal, identify the datasets, and specify any filters or time ranges. You can also select **[!UICONTROL Skip questionnaire]** and describe what you need in the conversation.
+
+Review the SQL that Coworker generates. You can ask Coworker to preview the results or refine the query.
+
+### Optimize SQL {#optimize-sql-with-coworker}
+
+Open **[!UICONTROL Queries]** in Experience Platform and find the query you want to optimize:
+
+- From **[!UICONTROL Scheduled Queries]**, select **[!UICONTROL More actions]** in the query row, then select **[!UICONTROL Optimize with Coworker]**. Coworker starts with a request that includes the query ID.
+
+  ![Optimize with Coworker command in the More actions menu for a scheduled query.](../images/ui/overview/coworker-optimize-query-menu.png)
+
+- From **[!UICONTROL Templates]**, select the template name to open it in the Query Editor. Select **[!UICONTROL Optimize with Coworker]** in the side panel. Coworker starts with a request that includes the template SQL.
+
+Review Coworker's assessment before deciding whether to change your query. You can ask Coworker to explain its recommendations or compare the original and suggested SQL.
+
+For more ways to work with SQL in the conversation, see [Prepare and manage data with SQL](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-management/sql-data-prep). To run a read-only query or build an audience from SQL, see [Execute Query in Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/sql-execution) or [Create an audience with SQL in Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/audiences/create-audience).
+
 ## Query Editor
 
 Use the Query Editor to write and execute queries without using an external client. Select **[!UICONTROL Create Query]** to open the Query Editor and create a new query. You can also access the Query Editor by selecting a query from the **[!UICONTROL Log]** or **[!UICONTROL Templates]** tabs. If you select a previously executed or saved query, the Query Editor opens and displays the SQL for your selected query.
