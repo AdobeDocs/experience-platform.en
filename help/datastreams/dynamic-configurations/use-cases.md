@@ -12,6 +12,10 @@ This page covers six common use cases for [!DNL Dynamic Datastream Configuration
 
 Each use case is independent. Implement only the ones that apply to your implementation.
 
+>[!IMPORTANT]
+>
+>[!DNL Dynamic Datastream Configuration] should not be used for consent data handling across solutions.
+
 Before configuring rules, complete the [prerequisites and planning checklist](/help/datastreams/dynamic-configurations/prerequisites.md) and review the [configuration patterns](/help/datastreams/dynamic-configurations/configuration-patterns.md) to choose the right primary dataset strategy for your implementation.
 
 ## Use case 1: Separate Actionable from Analytical events {#uc1}
