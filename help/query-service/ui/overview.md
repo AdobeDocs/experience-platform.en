@@ -122,7 +122,7 @@ The [!UICONTROL Data exploratory queries] chart displays the number of SELECT qu
 
 ![The Data exploratory queries chart.](../images/ui/overview/data-exploratory-queries.png)
 
-## Use Coworker from Queries {#use-coworker}
+## Use Coworker from the Queries workspace {#use-coworker}
 
 To generate SQL, optimize an existing query, or diagnose a failed query, open Adobe CX Enterprise Coworker from the **[!UICONTROL Queries]** workspace. Each action opens a Coworker conversation in a new browser tab.
 
