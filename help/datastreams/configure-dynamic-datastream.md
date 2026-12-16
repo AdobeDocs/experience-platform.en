@@ -39,6 +39,10 @@ By default, the [!DNL Adobe Experience Platform Edge Network] sends all events t
 
 Dynamic datastream configurations address this through sets of rules that you define for each service enabled for your datastream, which control what [!DNL CX Enterprise] solution receives each type of data.
 
+>[!IMPORTANT]
+>
+>[!DNL Dynamic Datastream Configuration] should not be used for consent data handling across solutions.
+
 ## [!DNL Dynamic Datastream Configurations] guide {#guide}
 
 If you are new to [!DNL Dynamic Datastream Configurations] or are planning a production implementation, read the full guide before configuring rules. The guide covers the event taxonomy, dataset strategies, use cases, best practices, and testing approach.

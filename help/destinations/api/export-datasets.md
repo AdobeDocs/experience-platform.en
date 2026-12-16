@@ -938,7 +938,7 @@ curl --location --request POST 'https://platform.adobe.io/data/foundation/flowse
 
 >[!TIP]
 >
->For information on how to obtain the required authentication credentials, see the [authenticate to destination](/help/destinations/catalog/cloud-storage/adls-gen2.md#authenticate) section of the Azure Data Lake Gen 2(ADLS Gen2) destination documentation page.
+>Before creating the base connection, review the [service principal role, ACL requirements, and authentication credentials](/help/destinations/catalog/cloud-storage/adls-gen2.md#authenticate) for the [!DNL Azure Data Lake Storage Gen2] destination.
 
 Note the highlighted lines with inline comments in the request example, which provide additional information. Remove the inline comments in the request when copy-pasting the request into your terminal of choice. 
 

@@ -181,3 +181,9 @@ If you are satisfied with your selection and no policy violations have been dete
 
 Check the [destination monitoring documentation](../../dataflows/ui/monitor-destinations.md) for detailed information on how to monitor the flow of data to your destinations.
 
+>[!NOTE]
+>
+>If you deactivate an audience and reactivate it to the same streaming destination, already-qualified profiles are not resent. Only incremental changes are exported. This is intended behavior.
+>
+>To export all qualified profiles, create a new audience with the desired configuration and activate it to the destination. Read the [audience reactivation FAQ](/help/destinations/destinations-faq.md#low-match-rates-reactivation) for details and an example.
+

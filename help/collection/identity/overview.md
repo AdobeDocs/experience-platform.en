@@ -37,6 +37,21 @@ Beyond the default ECID, Data Collection supports additional identity signals de
 
 If you are upgrading from the Visitor ID Service or reconciling older identity behavior, see [`idMigrationEnabled`](/help/collection/js/commands/configure/idmigrationenabled.md) to migrate existing AMCV cookies.
 
+## Server-to-server collection {#server-to-server}
+
+The automatic ECID generation and cookie behavior described above applies to browser-based collection. When your server sends events to the authenticated [Edge Network Server API](https://developer.adobe.com/data-collection-apis/docs/getting-started/authentication), the Edge Network does not read the visitor's cookies and does not generate an ECID. Each event must include an identity in `xdm.identityMap` that the Edge Network can use as the primary identity:
+
+* Set `primary: true` on one identity, such as a CRM ID or a hashed email address.
+* Include an ECID or an [FPID](./fpid.md). When no identity is marked as primary, the Edge Network uses the ECID as the primary identity. If you send an FPID, the Edge Network derives an ECID from it and uses that ECID instead.
+
+If an event does not have a primary identity, the Edge Network rejects it with error code `EXEG-0306-400`.
+
+Generating an ECID, retrieving it, and persisting it are separate concerns. Retrieving a visitor's ECID does not add it to your server events; each event must still include an identity in `xdm.identityMap`. An ECID also stays consistent across requests only if your implementation stores it and sends it on later requests. For example, each API request to the non-authenticated `interact` endpoint that does not include an identity receives a new ECID.
+
+FPIDs give you a device identifier that you generate and manage. The Edge Network always derives the same ECID from the same FPID, which makes FPIDs a good fit for anonymous device identity in server-side implementations. FPIDs are not required. You can use any supported identity as the primary identity.
+
+For endpoint-specific requirements, see the identity requirements for the [`interact`](https://developer.adobe.com/data-collection-apis/docs/endpoints/interact/#identity-requirements) and [`collect`](https://developer.adobe.com/data-collection-apis/docs/endpoints/collect/#identity-requirements) endpoints. If you use the Server SDK, see [Include a primary identity in events](/help/collection/server-js/authentication.md#primary-identity).
+
 ## First-party and third-party collection {#first-party-and-third-party-collection}
 
 The Web SDK always sets identity [cookies](https://experienceleague.adobe.com/en/docs/core-services/interface/data-collection/cookies/web-sdk) (such as `kndctr_` cookies) as first-party cookies on your domain, regardless of which endpoint receives the data collection request. The collection endpoint (the domain that your implementation sends data to) is a separate choice that affects how browsers and network policies treat the request itself.

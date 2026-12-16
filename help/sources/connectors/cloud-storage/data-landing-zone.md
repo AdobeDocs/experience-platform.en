@@ -50,6 +50,10 @@ The following is a list of constraints that you must account for when naming you
 
 ### Manage the contents of your Data Landing Zone{#manage-the-contents-of-your-data-landing-zone}
 
+>[!NOTE]
+>
+>For an Azure-provisioned [!DNL Data Landing Zone], Adobe does not provide storage account access keys or connection strings. Only shared access signature (SAS) authentication is supported. Authenticate with the `SASUri` or `SASToken` returned by the [credentials API](/help/sources/tutorials/api/create/cloud-storage/data-landing-zone.md). Access is scoped to your container.
+
 You can use [[!DNL Azure Storage Explorer]](https://azure.microsoft.com/en-us/features/storage-explorer/) to manage the contents of your [!DNL Data Landing Zone] container. 
 
 In the [!DNL Azure Storage Explorer] UI, select the connection icon in the left-navigation. The **Select Resource** window appears, providing you with options to connect to. Select **[!DNL Blob container]** to connect to [!DNL Data Landing Zone].

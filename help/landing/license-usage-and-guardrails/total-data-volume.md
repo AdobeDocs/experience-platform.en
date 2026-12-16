@@ -61,6 +61,12 @@ This metric reflects the total amount of data stored in the Profile Store that i
 
 Previously, some legacy offers used a "total storage" metric that combined both Profile Store and Data Lake usage. However, Total Data Volume is limited to Profile Store only, providing a more focused view of data relevant to profile-based engagement.
 
+### Why does volume decrease less? {#volume-profile-count}
+
+Total Data Volume counts Profile Store storage across all Profile-enabled datasets, including system-generated datasets. It equals Addressable Audience multiplied by Average Profile Richness. After data expiration or profile deletions, the remaining profiles can hold more data on average. Total Data Volume can therefore decrease less than your profile count, or remain unchanged.
+
+To identify storage contributors, [review dataset-level storage usage](/help/landing/license-usage-and-guardrails/data-management-best-practices.md) and include system-generated datasets before sorting by **[!UICONTROL Profile Storage]**.
+
 ### Do I need to recreate my changes to continue managing my Average Profile Richness?
 
 No. Any actions, such as filtering, disabling profile for datasets, as well as setting up Experience event expirations and Pseudonymous Profile data expirations will continue to play a role in managing the Total Data Volume.
