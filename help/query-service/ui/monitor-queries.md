@@ -39,7 +39,7 @@ The table below describes each available column.
 | **[!UICONTROL Created by]** | The name of the user who created the query. |
 | **[!UICONTROL Created]** | The timestamp when the query was created, in UTC format.  |
 | **[!UICONTROL Last run timestamp]** | The most recent timestamp when the query was run. This column highlights whether a query has been executed according to its current schedule.  |
-| **[!UICONTROL Last run status]** | The status of the most recent query execution. The status values are: `Success`, `Failed`, `In progress`, and `No runs`. |
+| **[!UICONTROL Last run status]** | The status of the most recent query execution. The status values are: `Success`, `Failed`, `In progress`, and `No runs`. If the status is **[!UICONTROL Failed]**, [use Coworker to diagnose the failure](./overview.md#diagnose-query-with-coworker). |
 | **[!UICONTROL Schedule Status]** | The current status of the scheduled query. There are six potential values, [!UICONTROL Registering], [!UICONTROL Active], [!UICONTROL Inactive], [!UICONTROL Deleted], a hyphen, and [!UICONTROL Quarantined].<ul><li>The **[!UICONTROL Registering]** status indicates that the system is still processing the creation of the new schedule for the query. Note, you cannot disable or delete a scheduled query while it is registering.</li><li>The **[!UICONTROL Active]** status indicates that the scheduled query has **not yet passed** its completion date and time.</li><li>The **[!UICONTROL Inactive]** status indicates that the scheduled query has **passed** its completion date and time or has been marked by a user to be in a inactive state.</li><li>The **[!UICONTROL Deleted]** status indicates that the query schedule has been deleted.</li><li>The hyphen indicates the scheduled query is a one-time, non-recurring query.</li><li>The **[!UICONTROL Quarantined]** status indicates that the query has failed ten consecutive runs and requires your intervention before any further executions can take place.</li></ul> |
 
 >[!TIP]
@@ -161,6 +161,8 @@ To choose a threshold duration that triggers the notification, either enter a nu
 ![The Alerts dialog on the scheduled queries tab with the query run delay input field highlighted.](../images/ui/monitor-queries/query-run-delay-input.png)
 
 See the subscribe to alerts section to learn how to [subscribe to [!UICONTROL Query Run Delay] alerts](#alert-subscription).
+
+If the same query regularly triggers delay alerts, [ask Coworker to assess its SQL for performance improvements](./overview.md#optimize-sql-with-coworker).
 
 ## Filter queries {#filter}
 
