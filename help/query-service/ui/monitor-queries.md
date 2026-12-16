@@ -70,7 +70,7 @@ The [!UICONTROL Scheduled Queries] view offers various inline actions to manage 
 
 ![The Scheduled Queries tab with the inline action ellipses and popup menu highlighted](../images/ui/monitor-queries/inline-actions.png)
 
-To assess the SQL for performance improvements, see how to [optimize a scheduled query with Coworker](./overview.md#optimize-sql-with-coworker).
+If a scheduled query regularly takes longer than expected, [ask Coworker to assess its SQL](./overview.md#optimize-sql-with-coworker). Coworker can identify opportunities to improve performance and explain its recommendations. Compare any suggested SQL with the original before you update the query.
 
 ### Disable or enable a scheduled query {#disable}
 
@@ -196,7 +196,7 @@ This information is provided in a five-column table. Each row denotes a query ex
 
 Details of the query being scheduled can be seen in the [!UICONTROL Properties] panel. This panel includes the initial query ID, client type, template name, query SQL, and cadence of the schedule.
 
-If the latest run failed, you can [diagnose the error with Coworker](./overview.md#diagnose-query-with-coworker) from the failure alert in the **[!UICONTROL Properties]** panel.
+If the latest run failed, [diagnose the error with Coworker](./overview.md#diagnose-query-with-coworker) from the failure alert in the **[!UICONTROL Properties]** panel. Coworker can explain what caused the failure and suggest a fix. Use that explanation to decide what to change before you rerun the query.
 
 ![The schedule details page with the properties panel highlighted.](../images/ui/monitor-queries/properties-panel.png)
 
