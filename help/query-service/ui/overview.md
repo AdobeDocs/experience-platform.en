@@ -140,7 +140,7 @@ Open **[!UICONTROL Queries]** in Experience Platform and choose a starting point
 
   ![Dismiss and Try it buttons in the Generate SQL with Coworker panel.](../images/ui/overview/coworker-generate-sql-editor.png)
 
-Describe what the query should return. Coworker can ask follow-up questions about your goal, datasets, filters, or time ranges before it generates SQL.
+Describe what the query should return. Coworker can ask follow-up questions about your goal, datasets, filters, or time ranges before it generates SQL. If Coworker presents a questionnaire, [provide your query requirements](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-management/sql-data-prep#sql-questionnaire) or continue the conversation without completing it.
 
 Review the generated SQL. You can ask Coworker to preview the results or refine the query.
 
