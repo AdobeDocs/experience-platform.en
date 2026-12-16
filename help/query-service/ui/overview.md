@@ -41,7 +41,7 @@ The [!UICONTROL Overview] tab provides a streamlined entry point for working wit
 Choose an action on the **[!UICONTROL Overview]** tab based on what you want to do:
 
 - **Write SQL yourself:** Select **[!UICONTROL Create query]** to open the Query Editor.
-- **Start from a plain-language request:** Use the **[!UICONTROL Generate SQL with Coworker]** card to start a conversation about the results you need. See [Generate SQL](#generate-sql-with-coworker).
+- **Start from a plain-language request:** Select **[!UICONTROL Generate Query]** in the **[!UICONTROL Generate SQL with Coworker]** card. See [Generate SQL](#generate-sql-with-coworker).
 - **Learn how to write queries:** Select **[!UICONTROL Learn more]** in the **[!UICONTROL Write queries]** card.
 - **Explore advanced query capabilities:** Select **[!UICONTROL Get started]** in the **[!UICONTROL Discover Data Distiller]** card.
 
@@ -124,9 +124,9 @@ The [!UICONTROL Data exploratory queries] chart displays the number of SELECT qu
 
 ## Use Coworker from Queries {#use-coworker}
 
-Use [!DNL Adobe CX Enterprise Coworker] to generate [!DNL Data Distiller] SQL, optimize an existing query, or diagnose a failed query. Each action opens a [!DNL Coworker] conversation in a new browser tab.
+To generate SQL, optimize an existing query, or diagnose a failed query, open Adobe CX Enterprise Coworker from the **[!UICONTROL Queries]** workspace. Each action opens a Coworker conversation in a new browser tab.
 
-Before you begin, confirm that your organization has a [!DNL Data Distiller] entitlement and that you have access to [!DNL Coworker]. You also need access to the datasets, queries, or templates you want to work with.
+Before you begin, confirm that your organization has a Data Distiller entitlement and that you have access to Coworker. To open the **[!UICONTROL Queries]** workspace, you need the **[!UICONTROL Manage Queries]** permission. See [Query Service permissions](../packaging.md#query-service-permissions). Use datasets, queries, or templates that you already have permission to access.
 
 ### Generate SQL {#generate-sql-with-coworker}
 
@@ -140,44 +140,45 @@ Open **[!UICONTROL Queries]** in Experience Platform and choose a starting point
 
   ![Dismiss and Try it buttons in the Generate SQL with Coworker panel.](../images/ui/overview/coworker-generate-sql-editor.png)
 
-Describe what the query should return. [!DNL Coworker] can ask follow-up questions about your goal, datasets, filters, or time ranges before it generates SQL.
+Describe what the query should return. Coworker can ask follow-up questions about your goal, datasets, filters, or time ranges before it generates SQL.
 
-Review the generated SQL. You can ask [!DNL Coworker] to preview the results or refine the query.
+Review the generated SQL. You can ask Coworker to preview the results or refine the query.
 
 ### Optimize SQL {#optimize-sql-with-coworker}
 
 Open **[!UICONTROL Queries]** in Experience Platform and find the query you want to optimize:
 
-- From the **[!UICONTROL Scheduled Queries]** list, select **[!UICONTROL More actions]** in the query row, then select **[!UICONTROL Optimize with Coworker]**.
+- From the **[!UICONTROL Scheduled Queries]** list, select the ellipsis (**[!UICONTROL More actions]**) in the query row. Then select **[!UICONTROL Optimize with Coworker]**. Coworker receives the query ID automatically.
 
   ![Optimize with Coworker command in the More actions menu for a scheduled query.](../images/ui/overview/coworker-optimize-query-menu.png)
 
 - In **[!UICONTROL Scheduled Queries]**, select the query name to open the schedule details page. In the **[!UICONTROL Properties]** panel, select **[!UICONTROL Optimize with Coworker]**.
+
+  ![Properties panel on the schedule details page with Optimize with Coworker below the Diagnose error button.](../images/ui/overview/coworker-schedule-properties.png)
+
 - From the **[!UICONTROL Templates]** list, select the checkbox for the template. In the template details panel, select **[!UICONTROL Optimize with Coworker]**.
 
   ![A selected template checkbox and the Optimize with Coworker action in the template details panel.](../images/ui/overview/coworker-optimize-template-list.png)
 
-- From **[!UICONTROL Templates]**, select the template name to open it in the Query Editor. In the editor's side panel, select **[!UICONTROL Optimize with Coworker]**.
+- From **[!UICONTROL Templates]**, select the template name to open it in the Query Editor. In the editor's side panel, select **[!UICONTROL Optimize with Coworker]**. Coworker receives the template SQL automatically.
 
   ![A saved query open on the Edit tab with Optimize with Coworker in the Query Editor side panel.](../images/ui/overview/coworker-optimize-template-editor.png)
 
-[!DNL Coworker] assesses your SQL for performance improvements. Review its recommendations and compare any suggested SQL with the original before you make changes.
+Coworker assesses your SQL for performance improvements. Review its recommendations and verify that the optimized SQL produces the intended results before updating your query.
 
 ### Diagnose a failed query {#diagnose-query-with-coworker}
 
 In Experience Platform, open **[!UICONTROL Queries]** and select **[!UICONTROL Scheduled Queries]**. Use either of these paths:
 
-- In the **[!UICONTROL Last run status]** column, select the [!DNL Coworker] icon (![Coworker symbol.](../images/ui/overview/coworker-icon.png)) next to **[!UICONTROL Failed]** for the query you want to troubleshoot.
+- In the **[!UICONTROL Last run status]** column, select the Coworker icon (![Coworker symbol.](../images/ui/overview/coworker-icon.png)) next to **[!UICONTROL Failed]** for the query you want to troubleshoot.
 
   ![Coworker icon beside the Failed status in a Scheduled Queries row.](../images/ui/overview/coworker-diagnose-query-list.png)
 
 - Select the query name to open the schedule details page. If the latest run failed, select **[!UICONTROL Diagnose error]** in the **[!UICONTROL Query failed on the last run]** alert in the **[!UICONTROL Properties]** panel.
 
-  ![Properties panel on the schedule details page with Diagnose error in the failure alert and Optimize with Coworker below it.](../images/ui/overview/coworker-schedule-properties.png)
+Coworker can explain why the query failed and suggest a fix. Review the explanation and any suggested SQL before you change or rerun the query.
 
-[!DNL Coworker] can explain why the query failed and suggest a fix. Review the explanation and any suggested SQL before you change or rerun the query.
-
-For more ways to work with SQL in the conversation, see [Prepare and manage data with SQL](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-management/sql-data-prep). To run a read-only query or build an audience from SQL, see [Execute Query in Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/sql-execution) or [Create an audience with SQL in Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/audiences/create-audience).
+For more ways to work with SQL in Coworker, see [Prepare and manage data with SQL](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-management/sql-data-prep).
 
 ## Query Editor
 

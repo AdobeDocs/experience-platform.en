@@ -39,7 +39,7 @@ In the [!DNL Experience Platform] UI, select **[!UICONTROL Queries]** in the lef
 
 ![The Queries workspace overview tab with Create query highlighted.](../images/ui/query-editor/create-query.png)
 
-To start with a plain-language request instead of writing SQL yourself, see [Generate SQL with Coworker](./overview.md#generate-sql-with-coworker).
+To generate SQL from a plain-language request, select **[!UICONTROL Try it]** in the **[!UICONTROL Generate SQL with Coworker]** panel. See [Generate SQL with Coworker](./overview.md#generate-sql-with-coworker) for detailed instructions.
 
 ### Connecting to Query Service {#connecting-to-query-service}
 
@@ -162,6 +162,8 @@ To view a query in the Query Editor, select any saved template from the [!UICONT
 ![The Query Editor with the query details panel highlighted.](../images/ui/query-editor/query-details.png)
 
 From the details panel you can generate an output dataset directly from the UI, delete or name the displayed query, view the query run schedule, and add the query to a schedule.  
+
+For a saved template, select **[!UICONTROL Optimize with Coworker]** to assess its SQL for performance improvements. See [Optimize SQL](./overview.md#optimize-sql-with-coworker) for detailed instructions.
 
 To generate an output dataset, select **[!UICONTROL Run as CTAS]**. The **[!UICONTROL Enter output dataset details]** dialog appears. Enter a name and description, then select **[!UICONTROL Run as CTAS]**. The new dataset is displayed in the **[!UICONTROL Datasets]** Browse tab. See [the view datasets documentation](../../catalog/datasets/user-guide.md#view-datasets) to learn more about available datasets for your organization.
 
