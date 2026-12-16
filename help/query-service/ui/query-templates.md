@@ -60,7 +60,7 @@ From the details panel you can execute the following actions:
 * Select **[!UICONTROL Delete query]** to delete the template.
 * Select the template name to navigate to the Query Editor where the SQL is pre-populated for editing. 
 
-After you open a template in the Query Editor, you can [optimize the template SQL with Coworker](./overview.md#optimize-sql-with-coworker).
+You can [optimize the template SQL with Coworker](./overview.md#optimize-sql-with-coworker) from the template details panel or the Query Editor.
 
 ### Use the Query Service API to create a template
 

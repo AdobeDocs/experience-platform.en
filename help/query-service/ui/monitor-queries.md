@@ -196,6 +196,8 @@ This information is provided in a five-column table. Each row denotes a query ex
 
 Details of the query being scheduled can be seen in the [!UICONTROL Properties] panel. This panel includes the initial query ID, client type, template name, query SQL, and cadence of the schedule.
 
+If the latest run failed, you can [diagnose the error with Coworker](./overview.md#diagnose-query-with-coworker) from the failure alert in the **[!UICONTROL Properties]** panel.
+
 ![The schedule details page with the properties panel highlighted.](../images/ui/monitor-queries/properties-panel.png)
 
 Select a query run ID to navigate to the run details page and view query information. 

@@ -123,7 +123,7 @@ The [!UICONTROL Data exploratory queries] chart displays the number of SELECT qu
 
 ## Use Coworker from Queries {#use-coworker}
 
-Use Adobe CX Enterprise Coworker to generate Data Distiller SQL or optimize an existing query. Coworker opens in a new browser tab and starts a conversation with the request from Queries.
+Use Adobe CX Enterprise Coworker to generate Data Distiller SQL, optimize an existing query, or diagnose a failed query. Each action opens a Coworker conversation in a new browser tab.
 
 Before you begin, confirm that your organization has a Data Distiller entitlement and that you have access to Coworker. You also need access to the datasets, queries, or templates you want to work with.
 
@@ -139,7 +139,7 @@ Open **[!UICONTROL Queries]** in Experience Platform and choose a starting point
 
   ![Dismiss and Try it buttons in the Generate SQL with Coworker panel.](../images/ui/overview/coworker-generate-sql-editor.png)
 
-Coworker starts with the request “Help me write a Data Distiller SQL query.” If Coworker asks follow-up questions, describe your goal, identify the datasets, and specify any filters or time ranges. You can also select **[!UICONTROL Skip questionnaire]** and describe what you need in the conversation.
+Describe what the query should return. Coworker can ask follow-up questions about your goal, datasets, filters, or time ranges before it generates SQL.
 
 Review the SQL that Coworker generates. You can ask Coworker to preview the results or refine the query.
 
@@ -147,13 +147,34 @@ Review the SQL that Coworker generates. You can ask Coworker to preview the resu
 
 Open **[!UICONTROL Queries]** in Experience Platform and find the query you want to optimize:
 
-- From **[!UICONTROL Scheduled Queries]**, select **[!UICONTROL More actions]** in the query row, then select **[!UICONTROL Optimize with Coworker]**. Coworker starts with a request that includes the query ID.
+- From the **[!UICONTROL Scheduled Queries]** list, select **[!UICONTROL More actions]** in the query row, then select **[!UICONTROL Optimize with Coworker]**.
 
   ![Optimize with Coworker command in the More actions menu for a scheduled query.](../images/ui/overview/coworker-optimize-query-menu.png)
 
-- From **[!UICONTROL Templates]**, select the template name to open it in the Query Editor. Select **[!UICONTROL Optimize with Coworker]** in the side panel. Coworker starts with a request that includes the template SQL.
+- In **[!UICONTROL Scheduled Queries]**, select the query name to open the schedule details page. In the **[!UICONTROL Properties]** panel, select **[!UICONTROL Optimize with Coworker]**.
+- From the **[!UICONTROL Templates]** list, select the checkbox for the template. In the template details panel, select **[!UICONTROL Optimize with Coworker]**.
 
-Review Coworker's assessment before deciding whether to change your query. You can ask Coworker to explain its recommendations or compare the original and suggested SQL.
+  ![A selected template checkbox and the Optimize with Coworker action in the template details panel.](../images/ui/overview/coworker-optimize-template-list.png)
+
+- From **[!UICONTROL Templates]**, select the template name to open it in the Query Editor. In the editor's side panel, select **[!UICONTROL Optimize with Coworker]**.
+
+  ![A saved query open on the Edit tab with Optimize with Coworker in the Query Editor side panel.](../images/ui/overview/coworker-optimize-template-editor.png)
+
+Coworker assesses your SQL for performance improvements. Review its recommendations and compare any suggested SQL with the original before you make changes.
+
+### Diagnose a failed query {#diagnose-query-with-coworker}
+
+In Experience Platform, open **[!UICONTROL Queries]** and select **[!UICONTROL Scheduled Queries]**. Use either of these paths:
+
+- In the **[!UICONTROL Last run status]** column, select the Coworker icon next to **[!UICONTROL Failed]** for the query you want to troubleshoot.
+
+  ![Coworker icon beside the Failed status in a Scheduled Queries row.](../images/ui/overview/coworker-diagnose-query-list.png)
+
+- Select the query name to open the schedule details page. If the latest run failed, select **[!UICONTROL Diagnose error]** in the **[!UICONTROL Query failed on the last run]** alert in the **[!UICONTROL Properties]** panel.
+
+  ![Properties panel on the schedule details page with Diagnose error in the failure alert and Optimize with Coworker below it.](../images/ui/overview/coworker-schedule-properties.png)
+
+Coworker can explain why the query failed and suggest a fix. Review the explanation and any suggested SQL before you change or rerun the query.
 
 For more ways to work with SQL in the conversation, see [Prepare and manage data with SQL](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-management/sql-data-prep). To run a read-only query or build an audience from SQL, see [Execute Query in Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/sql-execution) or [Create an audience with SQL in Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/audiences/create-audience).
 
