@@ -57,6 +57,10 @@ To learn more about XDM and its role in Experience Platform, please see the [XDM
 
 ## Field mapping from [!DNL Marketo Engage] to XDM
 
+>[!NOTE]
+>
+>You can select custom objects to map with Marketo Engage data fields.
+
 To establish a source connection between [!DNL Marketo Engage] and Experience Platform, the Marketo source data fields must be mapped to their appropriate target XDM fields prior to being ingested into Experience Platform.
 
 See the following for detailed information on the field mapping rules between [!DNL Marketo Engage] datasets and Experience Platform:
