@@ -21,13 +21,21 @@ topic_v2:
 
 This document provides answers to frequently asked questions about access control in Adobe Experience Platform. For questions and troubleshooting related to other [!DNL Experience Platform] services, please refer to the [Experience Platform troubleshooting guide](../landing/troubleshooting.md).
 
-[!DNL Experience Platform] leverages product profiles in the [Adobe Admin Console](https://adminconsole.adobe.com) to provide role-based access control, linking users with permissions and sandboxes.  See the [access control overview](home.md) for more information.
+For organizations that use **[!UICONTROL Permissions]** in Experience Platform, roles determine users' resource permissions and sandbox access. For organizations that do not use Permissions, access is managed through product profiles in [Adobe Admin Console](https://adminconsole.adobe.com). See the [access control overview](home.md) for more information.
+
+## Why does the Permissions tab of an Experience Platform product profile show "Something went wrong"? {#product-profile-permissions-error}
+
+For organizations that use **[!UICONTROL Permissions]** in Experience Platform, the product profile's **[!UICONTROL Permissions]** tab in Adobe Admin Console is no longer used. The message is expected behavior and does not indicate a configuration error.
+
+Manage roles, resource permissions, and sandbox access through **[!UICONTROL Permissions]** under **[!UICONTROL Administration]** in Experience Platform. Use Admin Console to add users to the Experience Platform product. For instructions, see the [Permissions UI guide](./abac/ui/browse.md).
 
 ## Where can I find my current access permissions?
 
 If you are a system administrator, product administrator, or product-profile administrator for your organization, you can view your assigned product profile and the permissions it provides within the Adobe Admin Console. See the [access control user guide](./ui/overview.md) for instructions on how to navigate the [!DNL Admin Console] to view a product profile's permissions.
 
-If you are not an administrator, you can still view your current access permissions by sending a request to the `/acl/effective-policies` endpoint in the Access Control API. See the "View effective policies" section in [access control developer guide](./api/effective-policies.md) for more information.
+If your organization uses **[!UICONTROL Permissions]** in Experience Platform, administrators can review your assigned roles, resource permissions, and sandbox access in the [Permissions UI](./abac/ui/browse.md).
+
+If your organization does not use Permissions and you are a system administrator, product administrator, or product profile administrator, you can view your assigned product profile and its permissions in Adobe Admin Console. See the [access control user guide](./ui/overview.md) for instructions.
 
 ## Some features in the [!DNL Experience Platform] UI are not available. How is access to these features controlled by permissions?
 

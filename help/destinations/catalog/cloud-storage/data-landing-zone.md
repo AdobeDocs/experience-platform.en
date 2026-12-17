@@ -123,6 +123,10 @@ You can read and write files to your container through [!DNL Azure Storage Explo
 
 [!DNL Data Landing Zone] supports SAS-based authentication. Standard [!DNL Azure Blob] storage security mechanisms protect its data at rest and in transit. SAS stands for [shared access signature](https://learn.microsoft.com/en-us/azure/ai-services/translator/document-translation/how-to-guides/create-sas-tokens?tabs=Containers).
 
+>[!NOTE]
+>
+>For an Azure-provisioned [!DNL Data Landing Zone], Adobe does not provide storage account access keys or connection strings. Only SAS authentication is supported. Authenticate with the `SASUri` or `SASToken` returned by the [credentials API](#retrieve-dlz-credentials). Access is scoped to your container. Tools that require a storage account key or connection string cannot connect to this [!DNL Data Landing Zone].
+
 To protect your data over a public internet connection, use SAS-based authentication to securely access your [!DNL Data Landing Zone] container. You do not need to make any network changes to access your [!DNL Data Landing Zone] container. This means you do not need to configure any allowlists or cross-region setups for your network.
 
 ### Connect your [!DNL Data Landing Zone] container to [!DNL Azure Storage Explorer] {#connect-container-to-storage-explorer}

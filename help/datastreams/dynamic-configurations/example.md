@@ -41,7 +41,7 @@ The following table shows the complete rule set for the [!DNL Adobe Experience P
 
 | Rule | Name | Conditions | [!DNL Adobe Experience Platform] | Dataset override | [!UICONTROL Edge Segmentation] | [!DNL Adobe Journey Optimizer] | Use case |
 |------|------|-----------|------------|-----------------|-------------------|-------------------------------|----------|
-| 1 | Bot traffic | `botDetection.score` equals `1` | Enabled | `Bot Traffic - Quarantine` | Disabled | Disabled | [UC 4](/help/datastreams/dynamic-configurations/use-cases.md#uc4) |
+| 1 | Bot traffic | `botDetection.score` greater than or equal to `0.8` | Enabled | `Bot Traffic - Quarantine` | Disabled | Disabled | [UC 4](/help/datastreams/dynamic-configurations/use-cases.md#uc4) |
 | 2 | System events | `eventType` equals `decisioning.propositionFetch` [!DNL OR] `eventType` equals `personalization.request` | Enabled | `System Events - Quarantine` | Disabled | Disabled | [UC 3](/help/datastreams/dynamic-configurations/use-cases.md#uc3) |
 | 3 | Purchases | `eventType` equals `commerce.purchases` | Enabled | `Purchases` | Enabled | Enabled | [UC 1](/help/datastreams/dynamic-configurations/use-cases.md#uc1), [UC 2](/help/datastreams/dynamic-configurations/use-cases.md#uc2) |
 | 4 | Product interactions | `eventType` equals `commerce.productViews` [!DNL OR] `eventType` equals `commerce.productListAdds` | Enabled | `Product Interactions` | Enabled | Disabled | [UC 1](/help/datastreams/dynamic-configurations/use-cases.md#uc1), [UC 2](/help/datastreams/dynamic-configurations/use-cases.md#uc2) |
@@ -73,9 +73,9 @@ The Experience Platform service rules in the previous section are independent of
 
 | Service | Rule | Condition | Action |
 |---------|------|-----------|--------|
-| [!DNL Adobe Analytics] | Bot bypass | `botDetection.score` equals `1` | [!DNL Adobe Analytics]: Disabled |
+| [!DNL Adobe Analytics] | Bot bypass | `botDetection.score` greater than or equal to `0.8` | [!DNL Adobe Analytics]: Disabled |
 | [!DNL Adobe Analytics] | Commerce report suite | `eventType` starts with `commerce.` | Report suite override: `rsid-commerce` |
-| [!DNL Adobe Target] | Bot bypass | `botDetection.score` equals `1` | [!DNL Adobe Target]: Disabled |
+| [!DNL Adobe Target] | Bot bypass | `botDetection.score` greater than or equal to `0.8` | [!DNL Adobe Target]: Disabled |
 
 ## Assurance validation {#assurance-validation}
 
