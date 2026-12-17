@@ -68,19 +68,21 @@ See the [Segmentation Service documentation](../segmentation/home.md) for more d
 
 +++Answer
 
-The de-activation and of an audience from a streaming destination does not trigger a backfill upon audience re-activation to the same streaming destination.
+If you deactivate an audience and reactivate it to the same streaming destination, no backfill occurs. Already-qualified profiles are not resent. Only incremental changes are exported.
+
+This is intended behavior. This behavior applies to streaming destinations such as [!DNL Adobe Marketo Engage] and [!DNL Meta].
 
 **Example**
 
-You activated an audience consisting of 10 profiles to a streaming destination.
+You activate an audience with 10 profiles to a streaming destination.
 
-After activating the audience, you realize you want to change the audience configuration, so you de-activate the audience and change its population criteria, leading to an audience population of 100 profiles.
+You deactivate the audience and update its population criteria. The updated audience contains 100 profiles.
 
-You re-activate the updated audience to the same destination, but since there is no backfill triggered, your destination does not receive the additional 90 profiles.
+When you reactivate the audience to the same destination, no backfill occurs. The destination does not receive the additional 90 profiles as a backfill.
 
 **Solution**
 
-To ensure all the profiles are sent to your destination, you must create a new audience with the new configuration, and then activate it to your destination.
+To export all qualified profiles, create a new audience with the desired configuration and activate it to the destination.
 
 +++
 

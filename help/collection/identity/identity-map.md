@@ -55,7 +55,7 @@ The `identityMap` is a JSON object where each top-level key is a namespace and t
 | --- | --- | --- | --- |
 | `id` | String | Yes | The identifier value (for example, `user@example.com` or `ABC123`). |
 | `authenticatedState` | String | Yes | How confidently you know this identity belongs to the visitor. Valid values include `ambiguous`, `authenticated`, and `loggedOut`. |
-| `primary` | Boolean | Yes | Whether this identity should be the primary identifier for the event. Exactly one identity across all namespaces must be marked `primary: true`. |
+| `primary` | Boolean | No | Whether this identity should be the primary identifier for the event. Mark no more than one identity across all namespaces as `primary: true`. If no identity is marked as primary, the Edge Network uses the ECID. See [`primary`](#primary-identity). |
 
 The sections below cover each part of the payload in detail.
 
@@ -113,12 +113,12 @@ The `authenticatedState` field tells downstream services how much trust to place
 
 ### `primary` {#primary-identity}
 
-Every `identityMap` payload must have exactly one identity marked as `primary: true`. The primary identity determines which identity is used as the anchor for the event in Experience Platform.
+Each event must have a primary identity, which determines the identity used as the anchor for the event in Experience Platform. Mark one identity as `primary: true`, and do not mark more than one. If no identity is marked as primary, the Edge Network uses the event's ECID as the primary identity. That ECID can be one that you send in `identityMap`, one that the Edge Network adds automatically in browser implementations, or one that the Edge Network derives from a [first-party device ID](./fpid.md). If an event has neither an identity marked as primary nor an ECID, the Edge Network rejects it with error code `EXEG-0306-400`.
 
 Follow these guidelines when setting the primary identity:
 
 * **When a person-level identity is available** (the visitor is signed in), mark the person-level namespace as primary and the ECID as non-primary. This tells Experience Platform to anchor the event to the person rather than the device.
-* **When only device-level identities are available** (the visitor is anonymous), the ECID is automatically used as the primary identity. You do not need to include the ECID in your `identityMap` — the Edge Network adds it automatically.
+* **When only device-level identities are available** (the visitor is anonymous), the ECID is automatically used as the primary identity. In browser implementations, you do not need to include the ECID in your `identityMap` — the Edge Network adds it automatically. Authenticated server-to-server requests are different: the Edge Network does not generate an ECID, so each event must include an identity that it can use as the primary identity, such as an FPID or an ECID. See [Server-to-server collection](./overview.md#server-to-server).
 
 ```json
 {
@@ -265,7 +265,7 @@ You can send multiple identity namespaces in the same event. This scenario is co
 
 +++**Anonymous visitors**
 
-For anonymous visitors, you typically do not need to send any `identityMap` at all. The Edge Network automatically assigns an ECID and uses it as the primary identity. If you use [first-party device IDs](./fpid.md), the FPID is the only identity you need to include for anonymous visitors.
+In browser implementations, you typically do not need to send any `identityMap` for anonymous visitors. The Edge Network automatically assigns an ECID and uses it as the primary identity. If you use [first-party device IDs](./fpid.md), the FPID is the only identity you need to include for anonymous visitors. For authenticated server-to-server requests, the Edge Network does not assign an ECID, so include an FPID, an ECID, or an identity marked as primary on each event. See [Server-to-server collection](./overview.md#server-to-server).
 
 +++
 
