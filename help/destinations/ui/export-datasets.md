@@ -332,6 +332,7 @@ Keep in mind the following limitations for the general availability release of d
 * Monitoring metrics for dataset exports are currently mixed with numbers for profile exports so they do not reflect the true export numbers.
 * Data with a timestamp older than 365 days is excluded from dataset exports. For more information, view the [guardrails for scheduled dataset exports](/help/destinations/guardrails.md#scheduled-dataset-exports).
 * Incremental dataset exports include only records that were added or updated since the previous export. Records deleted from the dataset are not included in incremental exports, so deletions are not reflected in your storage location.
+* Parquet and JSON dataset exports infer the schema from the data in each batch. A column with no non-null values in the batch is omitted from the file, including its header where applicable. Files from different export runs can therefore contain different columns. There is no setting to include empty columns. If your downstream system requires a fixed schema, add any missing columns during post-processing.
 
 ## Frequently Asked Questions {#faq}
 

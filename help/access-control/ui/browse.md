@@ -14,6 +14,10 @@ role_v2:
 ---
 # Select a product profile to manage its access control permissions
 
+>[!IMPORTANT]
+>
+>For organizations that use **[!UICONTROL Permissions]** in Experience Platform, the **[!UICONTROL Permissions]** tab of an Experience Platform product profile in Adobe Admin Console is no longer used and can display "Something went wrong." This is expected behavior and does not indicate a configuration error. Manage roles, resource permissions, and sandbox access in [Permissions in Experience Platform](../abac/ui/browse.md). Use Admin Console to grant users product access.
+
 In order to configure access control for [!DNL Experience Platform] through the Adobe Admin Console, you must be an administrator for an organization that has a subscription to [!DNL Experience Platform]. While Adobe supports flexible administrator hierarchies for organizations, you must have system administrator, product administrator, or product profile administrator privileges to configure access control. See the Adobe Help Center article on [administrative roles](https://helpx.adobe.com/enterprise/using/admin-roles.html) for more information.
 
 If you do not have admin privileges, contact your system administrator to gain access.

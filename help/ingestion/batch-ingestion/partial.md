@@ -23,6 +23,10 @@ Partial batch ingestion is the ability to ingest data containing errors, up to a
 
 This document provides a tutorial for managing partial batch ingestion. 
 
+>[!NOTE]
+>
+>Partial ingestion applies to batch ingestion only. Streaming datasets, including those populated through Web SDK or HTTP API sources, do not support partial ingestion or an error threshold. For information about failed streaming batches, see the [error diagnostics guide](../quality/error-diagnostics.md).
+
 ## Getting started
 
 This tutorial requires a working knowledge of the various Adobe Experience Platform services involved with partial batch ingestion. Before beginning this tutorial, please review the documentation for the following services:
@@ -107,6 +111,10 @@ The **[!UICONTROL Partial ingestion]** toggle allows you to enable or disable th
 
 The **[!UICONTROL Error diagnostics]** toggle only appears when the **[!UICONTROL Partial ingestion]** toggle is off. This feature allows [!DNL Experience Platform] to generate detailed error messages about your ingested batches. If the **[!UICONTROL Partial ingestion]** toggle is turned on, enhanced error diagnostics are automatically enforced.
 
+>[!NOTE]
+>
+>The **[!UICONTROL Partial ingestion]** and **[!UICONTROL Error diagnostics]** toggles apply only to the next batch uploaded from this dataset page. These settings do not persist after you refresh the page. This is expected behavior. To configure persistent settings for an existing dataflow, see [Enable partial ingestion and error diagnostics for an existing dataflow](#enable-existing-dataflow).
+
 ![](../images/batch-ingestion/partial-ingestion/monitor-dataset-partial-ingestion-focus.png)
 
 The **[!UICONTROL Error threshold]** allows you to set the percentage of acceptable errors before the entire batch will fail. By default, this value is set to 5%.
@@ -127,7 +135,7 @@ The **[!UICONTROL Error diagnostics]** toggle only appears when the **[!UICONTRO
 
 **[!UICONTROL Error threshold]** allows you to set the percentage of acceptable errors before the entire batch will fail. By default, this value is set to 5%.
 
-## Enable partial ingestion and error diagnostics for an existing dataflow
+## Enable partial ingestion and error diagnostics for an existing dataflow {#enable-existing-dataflow}
 
 If a dataflow in Experience Platform was created without enabling partial ingestion or error diagnostics, you can still enable these features without recreating the flow. By enabling partial ingestion and robust error diagnostics, you can greatly enhance the reliability and ease of troubleshooting in your data ingestion workflows. Read the sections below to learn how to enable partial ingestion and error diagnostics for an existing dataflow using the [!DNL Flow Service] API.
 

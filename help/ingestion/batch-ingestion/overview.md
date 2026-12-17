@@ -32,7 +32,7 @@ Before uploading batch data, ensure that you meet the following prerequisites:
 
 - Data to upload must be either in Parquet or JSON formats.
 - A dataset created in the [[!DNL Catalog services]](../../catalog/home.md).
-- Contents of the Parquet file must match a subset of the schema of the dataset being uploaded into.
+- Contents of the Parquet file must match a subset of the target dataset's schema. Columns without matching schema fields cause the batch to fail. For details and remediation, see [Parquet schema-mismatch errors](./troubleshooting.md#parquet-schema-mismatch).
 - Have your unique Access Token after authentication.
 
 ### Batch ingestion best practices
