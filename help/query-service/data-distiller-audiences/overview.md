@@ -2,20 +2,10 @@
 title: Build Audiences using SQL
 description: Learn how to use the SQL audience extension in Adobe Experience Platform's Data Distiller to create, manage, and publish audiences using SQL commands. This guide covers all aspects of the audience lifecycle, including creation, updating and deleting profiles, and using data-driven audience definitions to target file-based destinations.
 exl-id: c35757c1-898e-4d65-aeca-4f7113173473
-TQID: https://experienceleague.adobe.com/ayllPzdQ3X6WL0xkYYQXzTKBy9l8Zbfwqi-WJiGjvVE
+TQID: 'https://experienceleague.adobe.com/ayllPzdQ3X6WL0xkYYQXzTKBy9l8Zbfwqi-WJiGjvVE'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -123,7 +113,7 @@ Use the `INSERT OVERWRITE INTO` command to replace all existing profiles in an a
 
 >[!AVAILABILITY]
 >
->The `INSERT OVERWRITE INTO` command is only available to Data Distiller customers. To learn more about the Data Distiller add-on, contact your Adobe representative.
+>The `INSERT OVERWRITE INTO` command is only available to Data Distiller customers and is supported only for audience datasets in the data lake. To learn more about the Data Distiller add-on, contact your Adobe representative.
 
 Unlike [`INSERT INTO`](#add-profiles-to-audience), which adds to the current audience, `INSERT OVERWRITE INTO` removes all existing audience members and inserts only those returned by the query. This provides greater control and flexibility when managing audiences that require frequent or complete updates.
 

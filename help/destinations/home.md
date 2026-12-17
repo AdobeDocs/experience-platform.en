@@ -2,27 +2,25 @@
 title: Destinations overview
 description: Destinations are pre-built integrations with destination platforms that allow for the seamless activation of data from Adobe Experience Platform. You can use Destinations in the Adobe Experience Platform to activate your known and unknown data for cross-channel marketing campaigns, email campaigns, targeted advertising, and many other use cases.
 exl-id: afd07ddc-652e-4e22-b298-feba27332462
-TQID: https://experienceleague.adobe.com/8SrY16bMqdWbGh1KDivFWche2Ldi8SgakawwbZABhB4
+TQID: 'https://experienceleague.adobe.com/8SrY16bMqdWbGh1KDivFWche2Ldi8SgakawwbZABhB4'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
@@ -31,7 +29,7 @@ topic_v2:
 ---
 # [!DNL Destinations] overview {#overview}
 
-![Destinations overview banner.](./assets/overview/destinations-overview-banner.png)
+![Destinations overview banner.](./assets/overview/destinations-overview-banner.png){width="750" zoomable="yes"}
 
 **[!DNL Destinations]** are pre-built integrations with destination platforms that allow for the seamless activation of data from [!DNL Adobe Experience Platform]. You can use destinations to activate your known and unknown data for cross-channel marketing campaigns, email campaigns, targeted advertising, and many other use cases.
 
@@ -92,7 +90,7 @@ The following table outlines the permissions and permission combinations require
 
 The diagram below visually displays which permissions you need depending on the operations that you want to perform on destinations.
 
-![Diagram showing the required permissions to perform certain actions on destinations.](/help/destinations/assets/overview/permissions-diagram.png)
+![Diagram showing the required permissions to perform certain actions on destinations.](/help/destinations/assets/overview/permissions-diagram.png){width="750" zoomable="yes"}
 
 For more information about access controls, see the [Access control user guide](../access-control/ui/overview.md).
 
@@ -116,7 +114,7 @@ The actual speed at which profile removal takes effect in the destination platfo
 
 After establishing a connection to a destination and completing the activation workflow, you can monitor the data exports to your reception system. Read the [guide on monitoring dataflows to destinations in the UI](/help/dataflows/ui/monitor-destinations.md) for more information.
 
-![Destinations monitoring page example.](./assets/overview/monitoring-page-example.png)
+![Destinations monitoring page example.](./assets/overview/monitoring-page-example.png){width="750" zoomable="yes"}
 
 You can also validate if data is coming through successfully to your destination. Most destination documentation pages in the catalog have a *Validate data export section*, which indicates how you can check in the destination platform that data is being successfully brought in from Experience Platform. View an example of this section for the [Amazon Ads destination](/help/destinations/catalog/advertising/amazon-ads.md#exported-data).
 

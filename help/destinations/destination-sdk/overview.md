@@ -2,13 +2,14 @@
 description: Learn how to use Destination SDK to build, test, and submit productized and private custom destination integrations with Adobe Experience Platform.
 title: Adobe Experience Platform Destination SDK
 exl-id: 7aca9f40-98c8-47c2-ba88-4308fc2b1798
-TQID: https://experienceleague.adobe.com/prlSQ3-eQS9ETlrUaTEKq5wWX20c0Hf4ZA2nxRG-HVg
+TQID: 'https://experienceleague.adobe.com/prlSQ3-eQS9ETlrUaTEKq5wWX20c0Hf4ZA2nxRG-HVg'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
 role_v2:
@@ -16,6 +17,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
@@ -29,7 +34,7 @@ Use [!DNL Adobe Experience Platform] Destination SDK to build destination integr
 
 Follow this documentation to configure, test, and release a productized destination integration with [!DNL Adobe Experience Platform] and list it in the [destinations catalog](/help/destinations/catalog/overview.md). You can also use Destination SDK to build a private custom destination to export data tailored to your needs.
 
-![The Experience Platform destinations catalog, showing a grid of available destination integration cards.](assets/destinations-catalog-overview.png)
+![The Experience Platform destinations catalog, showing a grid of available destination integration cards.](assets/destinations-catalog-overview.png){width="750" zoomable="yes"}
 
 ## Quick start {#quick-start}
 
@@ -56,6 +61,7 @@ Use these resources to configure and submit your destination via Destination SDK
                 <li><a href="/help/destinations/destination-sdk/guides/configure-destination-instructions.md">Configure a streaming destination</a></li>
                 <li><a href="/help/destinations/destination-sdk/guides/configure-file-based-destination-instructions.md">Configure a file-based destination</a></li>
                 <li><a href="/help/destinations/destination-sdk/guides/batch/configure-prospect-audience-destination.md">Configure a destination to export prospect profiles</a></li>
+                <li><a href="/help/destinations/destination-sdk/guides/batch/configure-dataset-export-destination.md">Configure a dataset export destination</a></li>
                 <li><a href="/help/destinations/destination-sdk/guides/submit-destination.md">Submit destination for publishing</a></li>
             </ul>
         </td>
@@ -93,6 +99,7 @@ Use these resources to configure and submit your destination via Destination SDK
                 <li><a href="/help/destinations/destination-sdk/guides/batch/configure-file-formatting-options.md">Configure file formats for the exported files</a></li>
                 <li><a href="/help/destinations/destination-sdk/guides/batch/configure-amazon-s3-destination-with-predefined-file-formatting.md">Live configuration example for an Amazon S3 destination</a></li>
                 <li><a href="/help/destinations/destination-sdk/functionality/destination-configuration/batch-configuration.md">Batch configuration</a> for file export schedule and file naming</li>
+                <li><a href="/help/destinations/destination-sdk/guides/batch/configure-dataset-export-destination.md">Configure a dataset export destination</a></li>
                 <li><a href="/help/destinations/destination-sdk/testing-api/batch-destinations/file-based-destination-testing-overview.md">Test your file-based destination</a></li>
             </ul>
         </td>
@@ -126,7 +133,7 @@ As a Destination SDK partner, you can add your productized destination to the [E
 
 As an Experience Platform customer, you can also build a private custom destination to fit your activation needs.
 
-![Overview diagram showing how destination developers interact with Destination SDK and how [!DNL Real-Time CDP] customers benefit from productized and private destinations.](assets/destination-sdk-visual.png)
+![Overview diagram showing how destination developers interact with Destination SDK and how [!DNL Real-Time CDP] customers benefit from productized and private destinations.](assets/destination-sdk-visual.png){width="750" zoomable="yes"}
 
 ## Supported integration types {#supported-integration-types}
 

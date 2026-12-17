@@ -2,13 +2,14 @@
 description: This page lists and describes the steps to configure a streaming destination using Destination SDK.
 title: Use Destination SDK to configure a streaming destination
 exl-id: d8aa7353-ba55-4a0d-81c4-ea2762387638
-TQID: https://experienceleague.adobe.com/Dy3LryNaOeT1RsoLeBT-X7eZokLrN2dkrMQCkJMXajw
+TQID: 'https://experienceleague.adobe.com/Dy3LryNaOeT1RsoLeBT-X7eZokLrN2dkrMQCkJMXajw'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
 role_v2:
@@ -16,6 +17,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
@@ -34,7 +39,7 @@ Before advancing to the steps illustrated below, read the [Destination SDK getti
 
 ## Steps to use the configuration options in Destination SDK to set up your destination {#steps}
 
-![Illustrated steps of using Destination SDK endpoints](../assets/guides/destination-sdk-steps.png)
+![Illustrated steps of using Destination SDK endpoints](../assets/guides/destination-sdk-steps.png){width="750" zoomable="yes"}
 
 ## Step 1: Create a server and template configuration {#create-server-template-configuration}
 
@@ -163,7 +168,7 @@ POST platform.adobe.io/data/core/activation/authoring/destinations
 }
 ```
 
-## Step 3: Create message transformation template - use templating language to specify the message output format {#create-transformation-template}
+## Step 3: Create a message transformation template {#create-transformation-template}
 
 Based on the payloads that your destination supports, you must create a template that transforms the format of the exported data from Adobe XDM format into a format supported by your destination. See template examples in the section [Using a templating language for the identity, attributes, and audience membership transformations](../functionality/destination-server/message-format.md#using-templating) and use the [template authoring tool](../testing-api/streaming-destinations/create-template.md) provided by Adobe.
 
@@ -315,7 +320,7 @@ After configuring and testing your destination, use the [destination publishing 
 
 If you are an Independent Software Vendor (ISV) or System Integrator (SI) creating a [productized integration](../overview.md#productized-custom-integrations), use the [self-service documentation process](../docs-framework/documentation-instructions.md) to create a product documentation page for your destination in the [Experience Platform destinations catalog](/help/destinations/catalog/overview.md).
 
-## Step 9: Submit destination for Adobe's review {#submit-for-review}
+## Step 9: Submit destination for review {#submit-for-review}
 
 >[!NOTE]
 >

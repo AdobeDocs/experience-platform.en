@@ -3,27 +3,19 @@ keywords: facebook connection;facebook connection;facebook destinations;facebook
 title: Facebook connection
 description: Activate profiles for your Facebook campaigns for audience targeting, personalization, and suppression based on hashed emails.
 exl-id: 51e8c8f0-5e79-45b9-afbc-110bae127f76
-TQID: https://experienceleague.adobe.com/fea1ca8WC5WxSsp2Tj0eZP1fRS8BG5O5YOmIk1bKTOg
+TQID: 'https://experienceleague.adobe.com/fea1ca8WC5WxSsp2Tj0eZP1fRS8BG5O5YOmIk1bKTOg'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -50,7 +42,7 @@ Activate profiles for your [!DNL Facebook] campaigns for audience targeting, per
 
 You can use this destination for audience targeting across [!DNL Facebook's] family of apps that are supported by [!DNL Custom Audiences], including [!DNL Facebook], [!DNL Instagram], [!DNL Audience Network], and [!DNL Messenger]. Selection of the app that you want to run campaign against is indicated at the placement level in [!DNL Facebook Ads Manager].
 
-![Facebook destination in the Adobe Experience Platform UI.](../../assets/catalog/social/facebook/catalog.png)
+![Facebook destination in the Adobe Experience Platform UI.](../../assets/catalog/social/facebook/catalog.png){width="750" zoomable="yes"}
 
 ## Use cases {#use-cases}
 
@@ -195,7 +187,7 @@ If you select to hash the email addresses yourself, make sure to comply with the
 > Attribute source data is not automatically hashed. When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option, to have [!DNL Experience Platform] automatically hash the data on activation.
 > The **[!UICONTROL Apply transformation]** option is only displayed when you select attributes as source fields. It is not displayed when you choose namespaces.
 
-![Apply transformation control highlighted in the mapping step.](../../assets/ui/activate-destinations/identity-mapping-transformation.png)
+![Apply transformation control highlighted in the mapping step.](../../assets/ui/activate-destinations/identity-mapping-transformation.png){width="750" zoomable="yes"}
 
 ## Using custom namespaces {#custom-namespaces}
 
@@ -221,32 +213,12 @@ The video below also demonstrates the steps to configure a [!DNL Facebook] desti
 
 1. Find the Facebook destination in the destination catalog and select **[!UICONTROL Set Up]**.
 2. Select **[!UICONTROL Connect to destination]**. 
-  ![Authenticate to Facebook step shown in the activation workflow.](/help/destinations/assets/catalog/social/facebook/authenticate-facebook-destination.png)
+  ![Authenticate to Facebook step shown in the activation workflow.](/help/destinations/assets/catalog/social/facebook/authenticate-facebook-destination.png){width="750" zoomable="yes"}
 3. Enter your Facebook credentials and select **Log In**.
 
 ### Refresh authentication credentials {#refresh-authentication-credentials}
 
-Facebook authentication tokens expire every 60 days. Once the token is expired, data exports to the destination stop working.
-
-You can monitor your token expiration dates from the **[!UICONTROL Account expiration date]** column in either the **[[!UICONTROL Accounts]](../../ui/destinations-workspace.md#accounts)** or the **[[!UICONTROL Browse]](../../ui/destinations-workspace.md#browse)** tabs. 
-
-![Facebook account token expiration date column in the Browse tab](../../assets/catalog/social/facebook/account-expiration-browse.png)
-
-![Facebook account token expiration date column in the Accounts tab](../../assets/catalog/social/facebook/account-expiration-accounts.png)
-
-To prevent token expiration causing interruptions in your activation dataflows, reauthenticate by performing the following steps:
-
-1. Navigate to **[!UICONTROL Destinations]** > **[!UICONTROL Accounts]**
-2. (Optional) Use the available filters on the page to display Facebook accounts only.
-    ![Filter to show Facebook accounts only](/help/destinations/assets/catalog/social/facebook/refresh-oauth-filters.png)
-3. Select the account that you want to refresh, select the ellipsis and select **[!UICONTROL Edit details]**. 
-    ![Select Edit details control](/help/destinations/assets/catalog/social/facebook/refresh-oauth-edit-details.png)
-4. In the modal window, select **[!UICONTROL Reconnect OAuth]** and reauthenticate with your Facebook credentials.
-    ![Modal window with Reconnect OAuth option](/help/destinations/assets/catalog/social/facebook/reconnect-oauth-control.png)
-
->[!SUCCESS]
->
->Your authentication credentials are refreshed and their expiration time is reset to 60 days.
+Facebook authentication credentials do not expire. [!DNL Experience Platform] automatically refreshes the OAuth token, so data exports to the destination continue without interruption.
 
 ### Fill in destination details {#destination-details}
 
@@ -298,7 +270,7 @@ See [Activate audience data to streaming audience export destinations](../../ui/
 
 In the **[!UICONTROL Segment schedule]** step, you must provide the [!UICONTROL Origin of audience] when sending audiences to [!DNL Facebook Custom Audiences].
 
-![Origin of Audience dropdown shown in the Facebook activation step.](../../assets/catalog/social/facebook/facebook-origin-audience.png)
+![Origin of Audience dropdown shown in the Facebook activation step.](../../assets/catalog/social/facebook/facebook-origin-audience.png){width="750" zoomable="yes"}
 
 ### Mapping example: activating audience data in [!DNL Facebook Custom Audience] {#example-facebook}
 
@@ -327,7 +299,7 @@ Selecting target fields:
 > 
 >Attribute source data is not automatically hashed. When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option, to have [!DNL Experience Platform] automatically hash the data on activation.
 
-![Apply transformation control highlighted in the mapping step.](../../assets/ui/activate-segment-streaming-destinations/mapping-summary.png)
+![Apply transformation control highlighted in the mapping step.](../../assets/ui/activate-segment-streaming-destinations/mapping-summary.png){width="750" zoomable="yes"}
 
 ## Exported data {#exported-data}
 

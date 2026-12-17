@@ -3,25 +3,19 @@ title: Index Exchange
 description: Connect to Index Exchange (Index) and activate your data so your audiences can be targeted by deals created in the Index UI.
 last-substantial-update: 2026-01-27T00:00:00.000Z
 exl-id: 6d2a8553-5e8c-4eeb-ac25-5e4c2bdc5758
-TQID: https://experienceleague.adobe.com/PcCWbPpK-WfhbfGIkB7s93rJR-nvPcyJ71OogVOKMFw
+TQID: 'https://experienceleague.adobe.com/PcCWbPpK-WfhbfGIkB7s93rJR-nvPcyJ71OogVOKMFw'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -123,7 +117,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 To configure details for the destination, fill in the fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Destination details](../../assets/catalog/advertising/index-exchange/destination-details.png)
+![Destination details](../../assets/catalog/advertising/index-exchange/destination-details.png){zoomable="yes"}
 
 * [!UICONTROL Name]: Enter a name to help you recognize this destination later.
 * [!UICONTROL Description]: Enter a description to help you identify this destination later.
@@ -168,7 +162,7 @@ Selecting target fields:
 
 * Names of target fields are ignored and are not important. The destination only cares about the type of identifier being sent, which is determined by the Identifier Type selected when configuring the destination.
 
-![Map attributes and identities](../../assets/catalog/advertising/index-exchange/identity-mapping.png)
+![Map attributes and identities](../../assets/catalog/advertising/index-exchange/identity-mapping.png){width="750" zoomable="yes"}
 
 ### Register audiences with [!DNL Index] {#register-segments}
 

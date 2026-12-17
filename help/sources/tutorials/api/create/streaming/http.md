@@ -3,13 +3,10 @@ keywords: Experience Platform;home;popular topics;streaming connection;create st
 title: Create an HTTP API Streaming Connection Using The Flow Service API
 description: This tutorial provides steps on how to create a streaming connection using the HTTP API source for both raw and XDM data using the Flow Service API
 exl-id: 9f7fbda9-4cd3-4db5-92ff-6598702adc34
-TQID: https://experienceleague.adobe.com/ZbdJ2H8j5XRcJTtz0WOyX-SWsd7u-d98XrgsIZ0bJhM
+TQID: 'https://experienceleague.adobe.com/ZbdJ2H8j5XRcJTtz0WOyX-SWsd7u-d98XrgsIZ0bJhM'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
@@ -577,12 +574,12 @@ Now that you've created your flow, you can send your JSON message to the streami
 **API format**
 
 ```http
-POST /collection/{INLET_URL}
+POST /collection/{INLET_ID}
 ```
 
 | Parameter | Description |
 | --------- | ----------- |
-| `{INLET_URL}` | Your streaming endpoint URL. You can retrieve this URL by making a GET request to the `/connections` endpoint while providing your base connection ID. |
+| `{INLET_ID}` | Your streaming endpoint URL. You can retrieve this URL by making a GET request to the `/connections` endpoint while providing your base connection ID. |
 | `{FLOW_ID}` | The ID of your HTTP API streaming dataflow. This ID is required for both XDM and RAW data. |
 
 **Request**

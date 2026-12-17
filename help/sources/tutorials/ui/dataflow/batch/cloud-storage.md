@@ -3,13 +3,10 @@ keywords: Experience Platform;home;popular topics;dataflow;Dataflow
 title: Configure a Dataflow to Ingest Batch Data from a Cloud Storage Source in the UI
 description: This tutorial provides steps on how to configure a new dataflow to ingest batch data from a cloud storage source in the UI
 exl-id: b327bbea-039d-4c04-afd3-f1d6a5f902a6
-TQID: https://experienceleague.adobe.com/w4qX8u-hPYQd7UCjAIa3jqjJGTpZRaH0ZVi40aR-PuM
+TQID: 'https://experienceleague.adobe.com/w4qX8u-hPYQd7UCjAIa3jqjJGTpZRaH0ZVi40aR-PuM'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
@@ -170,6 +167,10 @@ See the table below for more information on scheduling configurations.
 | Interval |  Once you select a frequency, you can then configure the interval setting to establish the time frame between every ingestion. For example, if you set your frequency to day and configure the interval to 15, then your dataflow will run every 15 days. You cannot set the interval to zero. The minimum accepted interval value for each frequency is as follows:<ul><li>**Once**: n/a</li><li>**Minute**: 15</li><li>**Hour**: 1</li><li>**Day**: 1</li><li>**Week**: 1</li></ul> |
 | Start Time | The timestamp for the projected run, presented in UTC time zone. |
 | Backfill | Backfill determines what data is initially ingested. If backfill is enabled, all current files in the specified path will be ingested during the first scheduled ingestion. If backfill is disabled, only the files that are loaded in between the first run of ingestion and the start time will be ingested. Files loaded prior to the start time will not be ingested. |
+
+>[!IMPORTANT]
+>
+>Select the root folder in the [[!UICONTROL Add data] step](#add-data) when you enable backfill. Selecting a subfolder can cause files outside that subfolder to be skipped during the first scheduled ingestion.
 
 >[!NOTE]
 >

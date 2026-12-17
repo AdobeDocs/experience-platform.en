@@ -5,13 +5,14 @@ type: Documentation
 description: Adobe Experience Platform enables you to access Real-Time Customer Profile data using RESTful APIs or the user interface. This guide outlines how to access entities, more commonly known as "profiles", using the Profile API.
 role: Developer
 exl-id: 06a1a920-4dc4-4468-ac15-bf4a6dc885d4
-TQID: https://experienceleague.adobe.com/fI05Qed9BZKYm3ZMDYHg8tX29-1eR6lm5YzpceoimuY
+TQID: 'https://experienceleague.adobe.com/fI05Qed9BZKYm3ZMDYHg8tX29-1eR6lm5YzpceoimuY'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
 role_v2:
@@ -476,6 +477,12 @@ curl -X POST https://platform.adobe.io/data/core/ups/access/entities \
 **Response**
 
 A successful response returns HTTP status 200 with the requested fields of entities specified in the request body.
+
+>[!NOTE]
+>
+>For unauthenticated profiles that receive Experience Events but have no profile attribute updates, `lastModifiedAt` can return the default value `1970-01-01T00:00:00Z`. This includes profiles identified by an ECID alone or by both an ECID and a custom ID. This value does not represent an actual profile modification time or the time of the latest Experience Event.
+>
+>The Profile UI can display this default value as **01/01/1970**. For more information, see [Last Modified date](../ui/user-guide.md#last-modified-date).
 
 +++ A sample response that contains the requested entities
 

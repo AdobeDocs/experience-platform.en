@@ -2,27 +2,19 @@
 title: Amazon S3 connection
 description: Create a live outbound connection to your Amazon Web Services (AWS) S3 storage to periodically export CSV data files from Adobe Experience Platform into your own S3 buckets.
 exl-id: 6a2a2756-4bbf-4f82-88e4-62d211cbbb38
-TQID: https://experienceleague.adobe.com/-h6BFd9aG7cQhkkWhrfuUD249bNLrCyur4XGoMrVDSI
+TQID: 'https://experienceleague.adobe.com/-h6BFd9aG7cQhkkWhrfuUD249bNLrCyur4XGoMrVDSI'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # [!DNL Amazon S3] connection {#s3-connection}
 
@@ -98,7 +90,7 @@ See the table below for information about the destination export type and freque
 
 {style="table-layout:auto"}
 
-![Amazon S3 profile-based export type highlighted in the UU.](../../assets/catalog/cloud-storage/amazon-s3/catalog.png)
+![Amazon S3 profile-based export type highlighted in the UU.](../../assets/catalog/cloud-storage/amazon-s3/catalog.png){width="750" zoomable="yes"}
 
 ## Export datasets {#export-datasets}
 
@@ -112,6 +104,38 @@ This destination supports dataset exports. For complete information on how to se
 When exporting *audience data*, Experience Platform creates a `.csv`, `parquet`, or `.json` file in the storage location that you provided. For more information about the files, see the [supported file formats for export](../../ui/activate-batch-profile-destinations.md#supported-file-formats-export) section in the audience activation tutorial.
 
 When exporting *datasets*, Experience Platform creates a `.parquet` or `.json` file in the storage location that you provided. For more information about the files, see the [verify successful dataset export](../../ui/export-datasets.md#verify) section in the export datasets tutorial.
+
+## File encryption {#file-encryption}
+
+### Encryption standard
+
+When you provide an **[!UICONTROL Encryption key]**, Experience Platform encrypts each exported file with standard OpenPGP, as defined by [RFC 4880](https://www.rfc-editor.org/rfc/rfc4880). The encrypted file is a binary OpenPGP message with a `.gpg` extension. You can decrypt the file with any standard OpenPGP client, including GnuPG with the `gpg --decrypt` command.
+
+The implementation uses standard OpenPGP without a proprietary variant.
+
+### Key handling
+
+Amazon S3 uses hybrid encryption:
+
+* A random AES-128 session key encrypts the file content.
+* The session key is encrypted with your RSA public key. RSA does not encrypt the file content directly.
+* A new session key is generated for each file. Each encrypted file starts with a random 16-byte prefix that randomizes the cipher state, so no key material is reused across an export.
+
+### Encryption process
+
+The encryption process uses AES-128 in OpenPGP CFB mode. The payload is ZLIB-compressed before encryption. GCM and CBC modes are not supported. No RSA key size restriction is enforced. You can use 2048-bit, 3072-bit, or 4096-bit RSA keys. Provide the public key as a Base64-encoded key or a raw ASCII-armored PGP public key block.
+
+### Key custody
+
+Adobe stores only your public key. Adobe does not request, transmit, or store your private key. Experience Platform encrypts outbound files but does not decrypt them.
+
+### Integrity protection
+
+Files are encrypted but not digitally signed. Integrity is protected by the OpenPGP Modification Detection Code (MDC), which uses SHA-1 for this packet type. The MDC detects tampering and is not a digital signature. This protection does not rely on SHA-1 collision resistance.
+
+### Transport encryption
+
+File encryption applies to all destinations. Encryption is applied as a stream while each file is written to the destination, so no unencrypted object is ever placed in your Amazon S3 bucket. File encryption is separate from transport encryption. Amazon S3 delivery uses HTTPS and TLS.
 
 ## Connect to the destination {#connect}
 
@@ -137,12 +161,12 @@ To authenticate to the destination, fill in the required fields and select **[!U
 
 Use this authentication method when you want to input your Amazon S3 access key and secret key to allow Experience Platform to export data to your Amazon S3 properties.
 
-![Image of the required fields when selecting access key and secret key authentication.](/help/destinations/assets/catalog/cloud-storage/amazon-s3/access-key-secret-key-authentication.png)
+![Image of the required fields when selecting access key and secret key authentication.](/help/destinations/assets/catalog/cloud-storage/amazon-s3/access-key-secret-key-authentication.png){width="500" zoomable="yes"}
 
 * **[!DNL Amazon S3] access key** and **[!DNL Amazon S3] secret key**: In [!DNL Amazon S3], generate an `access key - secret access key` pair to grant Experience Platform access to your [!DNL Amazon S3] account. Learn more in the [Amazon Web Services documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html).
 * **[!UICONTROL Encryption key]**: Optionally, you can attach your RSA-formatted public key to add encryption to your exported files. View an example of a correctly formatted encryption key in the image below.
 
-    ![Image showing an example of a correctly formatted PGP key in the UI.](../../assets/catalog/cloud-storage/sftp/pgp-key.png)
+    ![Image showing an example of a correctly formatted PGP key in the UI.](../../assets/catalog/cloud-storage/sftp/pgp-key.png){zoomable="yes"}
 
 #### Authentication with S3 assumed role {#assumed-role-authentication}
 
@@ -153,7 +177,7 @@ Use this authentication method when you want to input your Amazon S3 access key 
 
 Use this authentication type if you prefer not to share account keys and secret keys with Adobe. Instead, Experience Platform connects to your Amazon S3 location using role-based access. 
 
-![Image of the required fields when selecting assumed role authentication.](/help/destinations/assets/catalog/cloud-storage/amazon-s3/assumed-role-authentication.png)
+![Image of the required fields when selecting assumed role authentication.](/help/destinations/assets/catalog/cloud-storage/amazon-s3/assumed-role-authentication.png){width="500" zoomable="yes"}
 
 * **[!DNL Role]**: Paste the ARN of the role that you created in AWS for the Adobe user. The pattern is similar to `arn:aws:iam::800873819705:role/destinations-role-customer`. See the steps below for detailed guidance on how to configure S3 access correctly.
 * **[!UICONTROL Encryption key]**: Optionally, you can attach your RSA-formatted public key to add encryption to your exported files. View an example of a correctly formatted encryption key in the image below.
@@ -294,7 +318,7 @@ To configure details for the destination, fill in the required and optional fiel
 * **[!UICONTROL Name]**: Enter a name that will help you identify this destination.
 * **[!UICONTROL Description]**: Enter a description of this destination.
 * **[!UICONTROL Bucket name]**: Enter the name of the [!DNL Amazon S3] bucket to be used by this destination.
-* **[!UICONTROL Folder path]**: Enter the path to the destination folder that will host the exported files.
+* **[!UICONTROL Folder path]**: Enter the path to the destination folder that will host the exported files. Folder paths support only the `%SEGMENT_ID%` and `%SEGMENT_NAME%` macros. Date and time macros (`%DATETIME%` and `%TIMESTAMP%`) are supported in file names only, not in folder paths. To organize exports into dated folders, move the files after delivery.
 * **[!UICONTROL File type]**: Select the format Experience Platform should use for the exported files. When selecting the [!UICONTROL CSV] option, you can also [configure the file formatting options](../../ui/batch-destinations-file-formatting-options.md).
 * **[!UICONTROL Compression format]**: Select the compression type that Experience Platform should use for the exported files.
 * **[!UICONTROL Include manifest file]**: Toggle this option on if you'd like the exports to include a manifest JSON file that contains information about the export location, export size, and more. The manifest is named using the format `manifest-<<destinationId>>-<<dataflowRunId>>.json`. View a [sample manifest file](/help/destinations/assets/common/manifest-d0420d72-756c-4159-9e7f-7d3e2f8b501e-0ac8f3c0-29bd-40aa-82c1-f1b7e0657b19.json). The manifest file includes the following fields:
@@ -306,7 +330,7 @@ To configure details for the destination, fill in the required and optional fiel
 
 >[!TIP]
 >
->In the connect destination workflow, you can create a custom folder in your Amazon S3 storage per exported audience file. Read [Use macros to create a folder in your storage location](overview.md#use-macros) for instructions.
+>Use `%SEGMENT_ID%` and `%SEGMENT_NAME%` to create a custom folder in your [!DNL Amazon S3] storage for each exported audience file. For examples, read [Use macros to create a folder in your storage location](/help/destinations/catalog/cloud-storage/overview.md#use-macros). To add dates and times to exported file names, read [Configure file names](/help/destinations/ui/activate-batch-profile-destinations.md#configure-file-names).
 
 ### Enable alerts {#enable-alerts}
 

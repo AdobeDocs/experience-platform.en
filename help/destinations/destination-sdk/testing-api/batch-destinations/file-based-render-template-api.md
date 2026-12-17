@@ -1,8 +1,8 @@
 ---
-description: This page explains how to use the /authoring/testing/template/render endpoint to visualize how the templatized customer data fields defined in your destination configuration would look like.
+description: Learn how to use the template render endpoint to preview how your templatized customer data fields will look.
 title: Validate templatized customer fields
 exl-id: 8ed93f0c-3439-4d11-bb2f-d417a1e0b6a8
-TQID: https://experienceleague.adobe.com/MseDqPbeFaRQVcbAYBcbGi-JHdTYMvinQAGWUSEsF34
+TQID: 'https://experienceleague.adobe.com/MseDqPbeFaRQVcbAYBcbGi-JHdTYMvinQAGWUSEsF34'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
@@ -11,6 +11,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -25,7 +29,7 @@ The endpoint generates random values for your customer data fields, and returns 
 
 ## Getting started {#getting-started}
 
-Before continuing, please review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
+Before continuing, review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
 
 ## Prerequisites {#prerequisites}
 
@@ -34,7 +38,7 @@ Before you can use the `/template/render` endpoint, make sure you meet the follo
 * You have an existing file-based destination created through the Destination SDK and you can see it in your [destinations catalog](../../../ui/destinations-workspace.md).
 * To successfully make the API request, you need the destination instance ID corresponding to the destination instance that you will be testing. Get the destination instance ID that you should use in the API call, from the URL, when browsing a connection with your destination in the Experience Platform UI.
 
-   ![UI image showing how to get destination instance ID from the URL.](../../assets/testing-api/get-destination-instance-id.png)
+   ![UI image showing how to get destination instance ID from the URL.](../../assets/testing-api/get-destination-instance-id.png){width="750" zoomable="yes"}
 
 ## Render templatized customer fields {#render-customer-fields}
 
@@ -44,7 +48,7 @@ Before you can use the `/template/render` endpoint, make sure you meet the follo
 POST /authoring/testing/template/render/destination
 ```
 
-To illustrate the behavior of this API endpoint, let's consider a file-based destination with the following customer data fields configuration:
+To illustrate the behavior of this API endpoint, consider a file-based destination with the following customer data fields configuration:
 
 ```json
 "fileBasedS3Destination":{

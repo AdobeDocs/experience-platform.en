@@ -5,25 +5,19 @@ title: Data Mirror overview
 description: Learn how Data Mirror enables row-level change ingestion from external databases into Adobe Experience Platform using relational schemas with enforced uniqueness, relationships, and versioning.
 badge: Limited Availability
 exl-id: bb92c77a-6c7a-47df-885a-794cf55811dd
-TQID: https://experienceleague.adobe.com/ZfyfTkCI-wzmyReaplVYGnKXfHgohwAJyV1dSnW2u80
+TQID: 'https://experienceleague.adobe.com/ZfyfTkCI-wzmyReaplVYGnKXfHgohwAJyV1dSnW2u80'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-  - id: daec7ead-f475-492a-a3b3-02ae08565d6f
-    internal-label: Implementation
-subfeature_v2:
-  - id: cdd3e38b-fec2-4f39-8b10-83ddaab1ac16
-    internal-label: B2B
-  - id: e0c8953a-a203-4291-bef3-3560160d3041
-    internal-label: Get started
-  - id: ee602049-8a18-43df-9299-a689a025a371
-    internal-label: Use cases
 role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
@@ -44,7 +38,7 @@ topic_v2:
 
 >[!AVAILABILITY]
 >
->Data Mirror and relational schemas are available to Adobe Journey Optimizer **Orchestrated campaigns** license holders. They are also available as a **limited release** for Customer Journey Analytics users, depending on your license and feature enablement. Contact your Adobe representative for access.
+>Data Mirror is available as a limited release for Customer Journey Analytics users, depending on your license and feature enablement. Contact your Adobe representative for access.
 
 Data Mirror is an Adobe Experience Platform capability that enables row-level change ingestion from external databases into the data lake using relational schemas. It preserves data relationships, enforces uniqueness, and supports versioning without requiring upstream extract, transform, load (ETL) processes.
 
@@ -60,7 +54,7 @@ Data Mirror provides the following essential capabilities for database synchroni
 * **Out-of-order event handling**: Processes change events using version and timestamp descriptors, even when they arrive out of sequence.
 * **Direct warehouse integration**: Connects with supported cloud data warehouses for near real-time change synchronization.
 
-Use Data Mirror to ingest changes directly from your source systems, enforce schema integrity, and make the data available for analytics, journey orchestration, and compliance workflows. Data Mirror eliminates complex upstream ETL processes and accelerates implementation by enabling direct mirroring of existing database models.
+Use Data Mirror to ingest changes directly from your source systems, enforce schema integrity, and make the data available for analysis in Customer Journey Analytics. Data Mirror eliminates complex upstream ETL processes and accelerates implementation by enabling direct mirroring of existing database models.
 
 Plan for deletion and data hygiene requirements when implementing relational schemas with Data Mirror. All applications must consider how deletions affect related datasets, compliance workflows, and downstream processes before deployment.
 
@@ -118,7 +112,7 @@ Set up change data capture connections with supported cloud data warehouses. Ing
 
 ## Common use cases {#use-cases}
 
-Review the common use cases listed below where Data Mirror supports precise data synchronization and relationship preservation. Each scenario shows how Data Mirror supports common business needs across analytics, orchestration, and compliance.
+Review the common use cases listed below where Data Mirror supports precise data synchronization and relationship preservation. Each scenario shows how Data Mirror supports common business needs across analytics and compliance.
 
 ### Relational data modeling 
 
@@ -126,7 +120,7 @@ Use [relational schemas](../schema/relational.md) in Data Mirror to represent en
 
 ### Warehouse-to-lake synchronization
 
-Mirror event data, customer interaction logs, campaign events, and auxiliary data from supported cloud data warehouses into Experience Platform. This supports campaign eligibility, targeting precision, and message sequencing. Journey Optimizer and Real-Time CDP B2B rely on this for near-real-time orchestration logic.
+Mirror event data, customer interaction logs, campaign events, and auxiliary data from supported cloud data warehouses into Experience Platform for analysis in Customer Journey Analytics.
 
 ### Customer Journey Analytics integration
 

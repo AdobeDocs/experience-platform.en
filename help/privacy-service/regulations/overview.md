@@ -2,25 +2,31 @@
 keywords: Experience Platform;home;popular topics;GDPR;gdpr;CCPA;ccpa;PDPA;pdpa;LGPD;lgpd;overview;Overview;regulation;Regulation;regulations;Regulations;privacy;Privacy;
 solution: Experience Platform
 title: Privacy Regulations overview
-description: This document provides an overview of the different privacy regulations supported by Adobe Experience Cloud.
+description: This document provides an overview of the different privacy regulations supported by Adobe CX Enterprise.
 exl-id: 2ca946cf-94f8-4fd8-bb1a-7f06a5ab1256
-TQID: https://experienceleague.adobe.com/26CQJvd74dLBVtlaB9xbBTIoYHIctKdv2UxQUuU47Ec
+TQID: 'https://experienceleague.adobe.com/26CQJvd74dLBVtlaB9xbBTIoYHIctKdv2UxQUuU47Ec'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
   - id: e08599ea-8888-4294-ba74-3ba0a7762a46
-    internal-label: Data collection
-  - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
-    internal-label: Integrations
-subfeature_v2:
+    internal-label: Data collection tags
   - id: abc02dd6-664f-446a-9aaa-675bc0f2fe4a
     internal-label: Sources
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
+  - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
+    internal-label: Integrations
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
@@ -37,9 +43,9 @@ topic_v2:
 >
 >Update your integrations before this deadline to avoid request failures.
 
-This document provides an overview of the different privacy regulations supported by Adobe Experience Cloud.
+This document provides an overview of the different privacy regulations supported by Adobe CX Enterprise.
 
-Through the use of [Adobe Experience Platform Privacy Service](../home.md), Experience Cloud supports access and delete requests based on the following regulations:
+Through the use of [Adobe Experience Platform Privacy Service](../home.md), CX Enterprise supports access and delete requests based on the following regulations:
 
 | Regulation | `regulation_type` | Description |
 |-----------|-------------------|-------------|
@@ -49,6 +55,7 @@ Through the use of [Adobe Experience Platform Privacy Service](../home.md), Expe
 | CPRA (California) | `cpra_ca_usa` | The [[!DNL California Consumer Privacy Rights Act (CPRA)]](https://cppa.ca.gov/regulations/consumer_privacy_act.html) expands and amends portions of the California Consumer Privacy Act (CCPA). The CPRA establishes a new baseline for consumer data privacy in California by increasing consumer rights and expanding the type of data covered through a broader definition of sensitive personal information. In addition, the CPRA established the California Privacy Protection Agency, a new agency dedicated to implementing and enforcing data privacy rules. |
 | CTDPA (Connecticut) | `ctdpa_ct_usa` | The [[!DNL Connecticut Data Privacy Act]](https://portal.ct.gov/AG/Sections/Privacy/The-Connecticut-Data-Privacy-Act) is a comprehensive consumer privacy law for Connecticut residents and grants them certain rights over their personal data. It also establishes responsibilities and privacy protection standards for data controllers that process their personal data. The CTDPA protects a Connecticut resident acting as an individual or in a household context. The CTDPA grants them the following rights: to access, correct, delete, obtain a copy, or opt-out of the sale; processing; or profiling of their personal data. |
 | DPDPA (Delaware) | `dpdpa_de_usa` | The [[!DNL Delaware Personal Data Privacy Act]](https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocument?legislationId=140388&legislationTypeId=1&docTypeId=2&legislationName=HB154) (DPDPA) grants Delaware residents rights to access, correct, delete, and the right to opt out of personal data sales and targeted advertising. It applies to businesses processing data for at least 35,000 consumers or earning over 20% of their revenue from data sales affecting more than 10,000 consumers. The Act mandates consumer data protection practices, timely responses to consumer requests, and a 60-day cure period for violations, and is enforced by the Department of Justice. |
+| DPDPA (India) | `dpdpa_ind` | The [[!DNL India Digital Personal Data Protection Act]](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf) (DPDPA) governs the processing of digital personal data of individuals (known as Data Principals) in India. It grants individuals the right to access information about their personal data, to correct, complete, update, and erase their data, to grievance redressal, and to nominate another individual to exercise their rights in the event of death or incapacity. The Act applies to the processing of digital personal data within India, as well as to processing carried out outside India in connection with offering goods or services to individuals in India. Data Fiduciaries must erase personal data once consent is withdrawn or the specified purpose is served. |
 | FDBR (Florida) | `fdbr_fl_usa` | The [[!DNL Florida Digital Bill of Rights]](https://flsenate.gov/Session/Bill/2023/262/BillText/er/HTML) (FDBR) provides comprehensive data privacy rights to Florida residents. This legislation ensures that individuals have the right to access, correct, delete, and obtain a copy of their personal data. It also prohibits certain conduct by online platforms, such as surveillance without consumer consent, and requires transparency in data practices, including clear privacy notices and the ability to opt out of the sale or processing of personal data for targeted advertising. The FDBR authorizes the Florida Department of Legal Affairs to enforce these rights and impose civil penalties for violations. Under the Law, data controllers are obligated to respond to the data subject requests within 45 days of receiving the request. |
 | GDPR (European Union) | `gdpr` | The [[!DNL General Data Protection Regulation (GDPR)]](https://gdpr-info.eu) introduced several new data privacy rights for members of the European Economic Area (EEA), including the Right to Access and the Right to be Forgotten. These rights mean that any person living in the EEA whose personal data has been collected by your business can request to access or delete their data at any time.<br><br>The United Kingdom (post-Brexit) has its own version of the regulation, UK-GDPR, which provides its citizens with the same rights as the EEA version. |
 | HIPAA (United States of America) | `hipaa_usa` | The [[!DNL Health Insurance Portability and Accountability Act (HIPAA)]](https://www.hhs.gov/hipaa/index.html) is a United States federal law created to improve healthcare efficiency, improve health insurance portability, and to protect the privacy of patients and health plan members. Under HIPAA, individuals have the right to access and amend their information and obtain copies of their medical records or health information. Covered entities and business associates of covered entities must follow the HIPAA regulations. |
@@ -82,4 +89,4 @@ For more information on supported regulations, refer to the following documents:
 * [Privacy regulation FAQ](./faq.md)
 * [Privacy regulation terminology](./terminology.md)
 
-To learn how to support customer access and delete requests for data stored on your Experience Cloud applications, refer to the guide on [Privacy Service and Experience Cloud applications](../experience-cloud-apps.md).
+To learn how to support customer access and delete requests for data stored on your CX Enterprise applications, refer to the guide on [Privacy Service and CX Enterprise applications](../experience-cloud-apps.md).

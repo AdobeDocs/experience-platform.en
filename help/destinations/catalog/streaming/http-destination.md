@@ -4,25 +4,19 @@ title: HTTP API connection
 description: Use the HTTP API destination in Adobe Experience Platform to send profile data to a third-party HTTP endpoint to run your own analytics or perform any other operations you may need on profile data exported out of Experience Platform.
 badgeUltimate: label="Ultimate" type="Positive"
 exl-id: 165a8085-c8e6-4c9f-8033-f203522bb288
-TQID: https://experienceleague.adobe.com/adO-naS0tMmJDJ-C8SIGYQ02GXNKeUhDVYQfkOmW7Zk
+TQID: 'https://experienceleague.adobe.com/adO-naS0tMmJDJ-C8SIGYQ02GXNKeUhDVYQfkOmW7Zk'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -171,7 +165,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 If you select the **[!UICONTROL Bearer token]** authentication type to connect to your HTTP endpoint, enter the information below and select **[!UICONTROL Connect to destination]**:
 
-![The HTTP API authentication screen with the [!UICONTROL Bearer token] field.](../../assets/catalog/http/http-api-authentication-bearer.png)
+![The HTTP API authentication screen with the [!UICONTROL Bearer token] field.](../../assets/catalog/http/http-api-authentication-bearer.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Bearer token]**: Enter the bearer token to authenticate to your HTTP location.
 
@@ -179,7 +173,7 @@ If you select the **[!UICONTROL Bearer token]** authentication type to connect t
 
 If you select the **[!UICONTROL None]** authentication type to connect to your HTTP endpoint:
 
-![The HTTP API authentication screen with the [!UICONTROL None] authentication type selected.](../../assets/catalog/http/http-api-authentication-none.png)
+![The HTTP API authentication screen with the [!UICONTROL None] authentication type selected.](../../assets/catalog/http/http-api-authentication-none.png){width="750" zoomable="yes"}
 
 When you select this authentication option, you only need to select **[!UICONTROL Connect to destination]** and the connection to your endpoint is established.
 
@@ -187,7 +181,7 @@ When you select this authentication option, you only need to select **[!UICONTRO
 
 If you select the **[!UICONTROL OAuth 2 Password]** authentication type to connect to your HTTP endpoint, enter the information below and select **[!UICONTROL Connect to destination]**:
 
-![The HTTP API authentication screen with [!UICONTROL OAuth 2 Password] fields.](../../assets/catalog/http/http-api-authentication-oauth2-password.png)
+![The HTTP API authentication screen with [!UICONTROL OAuth 2 Password] fields.](../../assets/catalog/http/http-api-authentication-oauth2-password.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Access Token URL]**: The URL on your side which issues access tokens and, optionally, refresh tokens.
 * **[!UICONTROL Client ID]**: The `client ID` that your system assigns to Adobe Experience Platform.
@@ -199,7 +193,7 @@ If you select the **[!UICONTROL OAuth 2 Password]** authentication type to conne
 
 If you select the **[!UICONTROL OAuth 2 Client Credentials]** authentication type to connect to your HTTP endpoint, enter the information below and select **[!UICONTROL Connect to destination]**:
 
-![The HTTP API authentication screen with [!UICONTROL OAuth 2 Client Credentials] fields.](../../assets/catalog/http/http-api-authentication-oauth2-client-credentials.png)
+![The HTTP API authentication screen with [!UICONTROL OAuth 2 Client Credentials] fields.](../../assets/catalog/http/http-api-authentication-oauth2-client-credentials.png){width="750" zoomable="yes"}
 
 >[!WARNING]
 >
@@ -247,7 +241,7 @@ If you select the **[!UICONTROL OAuth 2 Client Credentials]** authentication typ
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![The HTTP API destination details screen with completed fields.](../../assets/catalog/http/http-api-destination-details.png)
+![The HTTP API destination details screen with completed fields.](../../assets/catalog/http/http-api-destination-details.png){zoomable="yes"}
 
 * **[!UICONTROL Name]**: Enter a name by which you will recognize this destination in the future.
 * **[!UICONTROL Description]**: Enter a description that will help you identify this destination in the future.
@@ -303,7 +297,7 @@ Regarding the data that is exported for a given profile, it is important to unde
 
 For example, consider this dataflow to an HTTP destination where three audiences are selected in the dataflow, and four attributes are mapped to the destination.
 
-![An example of an HTTP API destination dataflow.](/help/destinations/assets/catalog/http/profile-export-example-dataflow.png)
+![An example of an HTTP API destination dataflow.](/help/destinations/assets/catalog/http/profile-export-example-dataflow.png){width="750" zoomable="yes"}
 
 A profile export to the destination is triggered when a profile qualifies for or exits one of the *three mapped audiences*. When the **[!UICONTROL Include mapped audiences only]** option is turned on, the `segmentMembership` object (see [Exported Data](#exported-data) below) includes only the three mapped audiences. When this option is turned off, the `segmentMembership` object can also include unmapped audiences, if that profile is a member of them and they share the same merge policy as the audience that triggered the export. For example, if a profile qualifies for the **Customer with DeLorean Cars** audience but is also a member of the **Watched "Back to the Future"** movie and **Science fiction fans** audiences, those two audiences also appear in the `segmentMembership` object when **[!UICONTROL Include mapped audiences only]** is turned off, provided they share the same merge policy with the **Customer with DeLorean Cars** audience.
 

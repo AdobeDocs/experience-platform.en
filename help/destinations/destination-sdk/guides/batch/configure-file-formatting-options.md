@@ -1,19 +1,20 @@
 ---
-description: Configure file formatting options for file-based destinations
-title: Learn how to use Destination SDK to configure file formatting options for file-based destinations.
+description: Learn how to use Destination SDK to configure file formatting options for file-based destinations.
+title: Configure File Formatting Options
 exl-id: e61c7989-1123-4b3b-9781-a6097cd0e2b4
-TQID: https://experienceleague.adobe.com/7kG5Slg0-FP68gZzYwHvALutSlsn3eVe0DjBABn-B5I
+TQID: 'https://experienceleague.adobe.com/7kG5Slg0-FP68gZzYwHvALutSlsn3eVe0DjBABn-B5I'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # Configure file formatting options for file-based destinations
 
@@ -118,13 +119,13 @@ After adding the desired file formatting options to the destination server and f
 
 Within this step, you can group the displayed options in any order you desire, you can create custom groupings, dropdown fields, and conditional groupings based on the selected file types. All these settings are shown in the recording and in the sections further below.
 
-![Screen recording showing various file formatting options for batch files.](../../assets/guides/batch/file-formatting-options.gif)
+![Screen recording showing various file formatting options for batch files.](../../assets/guides/batch/file-formatting-options.gif){width="500" zoomable="yes"}
 
 ### Order the file formatting options {#ordering}
 
 The order in which you add the file formatting options as customer data fields in the destination configuration is reflected in the UI. For example, the configuration below is reflected accordingly in the UI, with the options showing up in the order **[!UICONTROL Delimiter]**, **[!UICONTROL Quote Character]**, **[!UICONTROL Escape Character]**, **[!UICONTROL Empty Value]**, **[!UICONTROL Null Value]**.
 
-![Image showing the order of file formatting options in the Experience Platform UI.](../../assets/guides/batch/file-formatting-order.png)
+![Image showing the order of file formatting options in the Experience Platform UI.](../../assets/guides/batch/file-formatting-order.png){width="500" zoomable="yes"}
 
 ```json
 
@@ -287,7 +288,7 @@ To do this, use `"type": "object"` to create the group, and collect the desired 
 ]
 ```
 
-![Image showing the CSV options grouping in the UI.](../../assets/guides/batch/file-formatting-grouping.png)
+![Image showing the CSV options grouping in the UI.](../../assets/guides/batch/file-formatting-grouping.png){width="500" zoomable="yes"}
 
 ### Create dropdown selectors for the file formatting options {#dropdown-selectors}
 
@@ -332,7 +333,7 @@ To do this, use the `namedEnum` object as shown below and configure a `default` 
 ]
 ```
 
-![Screen recording showing an example of dropdown selectors created with the configuration shown above.](../../assets/guides/batch/dropdown-options-file-formatting.gif)
+![Screen recording showing an example of dropdown selectors created with the configuration shown above.](../../assets/guides/batch/dropdown-options-file-formatting.gif){width="500" zoomable="yes"}
 
 ### Create conditional file formatting options {#conditional-options}
 
@@ -495,7 +496,7 @@ In a wider context, you can see the `conditional` field being used in the destin
 
 Below, you can see the resulting UI screen, based on the configuration above. When the user selects the file type CSV, additional file formatting options referring to the CSV file type are displayed in the UI.
 
-![Screen recording showing the conditional file formatting option for CSV files.](../../assets/guides/batch/conditional-file-formatting.gif)
+![Screen recording showing the conditional file formatting option for CSV files.](../../assets/guides/batch/conditional-file-formatting.gif){width="500" zoomable="yes"}
 
 ### Complete API request which includes all options shown above {#complete-api-request}
 
@@ -674,7 +675,7 @@ curl -X POST https://platform.adobe.io/data/core/activation/authoring/destinatio
     "allowMandatoryFieldSelection": true,
     "allowDedupeKeyFieldSelection": true,
     "defaultExportMode": "DAILY_FULL_EXPORT",
-    "allowedExportMode": [
+    "allowedExportModes": [
       "DAILY_FULL_EXPORT",
       "FIRST_FULL_THEN_INCREMENTAL"
     ],

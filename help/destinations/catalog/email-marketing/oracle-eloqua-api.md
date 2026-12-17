@@ -3,29 +3,24 @@ title: (API) Oracle Eloqua connection
 description: Use the (API) Oracle Eloqua destination to export your account data and activate it within Oracle Eloqua for your business needs.
 last-substantial-update: 2023-03-14T00:00:00.000Z
 exl-id: 97ff41a2-2edd-4608-9557-6b28e74c4480
-TQID: https://experienceleague.adobe.com/7Cffuml8Slh4ubKJ1m-mGji0WpLj62nCMIWdlp0Lk6I
+TQID: 'https://experienceleague.adobe.com/7Cffuml8Slh4ubKJ1m-mGji0WpLj62nCMIWdlp0Lk6I'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: adf04a6a-050f-44bc-a52c-db79ccb22ebf
-    internal-label: Administration
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: a16ec9c0-4484-4842-b9a0-5504cde38e6a
-    internal-label: Access control
   - id: a7150a74-b8a9-4042-b066-147c5f0ca505
     internal-label: Alerts
   - id: a9eb38d5-9d89-492f-af4e-b968a07f2d91
     internal-label: Permissions
-  - id: e5ae22e3-a3b0-46ed-804f-9abf1bbe3e74
-    internal-label: Guardrails
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
@@ -160,7 +155,7 @@ Fill in the required fields below. Refer to the [Gather [!DNL Oracle Eloqua] cre
 * **[!UICONTROL Username]**: A concatenated string composed of your [!DNL Oracle Eloqua] Company Name and the [!DNL Oracle Eloqua] Username.<br>The concatenated value takes the form of `{COMPANY_NAME}\{USERNAME}`.<br> Note, do not use any braces or spaces and preserve the `\`. <br>For example if your [!DNL Oracle Eloqua] Company Name is `MyCompany` and [!DNL Oracle Eloqua] Username is `Username`, the concatenated value you will use in the **[!UICONTROL Username]** field is `MyCompany\Username`.
 
 To authenticate to the destination, select **[!UICONTROL Connect to destination]**.
-![Experience Platform UI screenshot showing how to authenticate.](../../assets/catalog/email-marketing/oracle-eloqua-api/authenticate-destination.png)
+![Experience Platform UI screenshot showing how to authenticate.](../../assets/catalog/email-marketing/oracle-eloqua-api/authenticate-destination.png){width="750" zoomable="yes"}
 
 If the details provided are valid, the UI displays a **[!UICONTROL Connected]** status with a green check mark. You can then proceed to the next step.
 
@@ -172,7 +167,7 @@ If the details provided are valid, the UI displays a **[!UICONTROL Connected]** 
 >abstract="To find your pod number, log into Oracle Eloqua. Note the URL in your browser after you have logged in successfully. "
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
-![Experience Platform UI screenshot showing the destination details.](../../assets/catalog/email-marketing/oracle-eloqua-api/destination-details.png)
+![Experience Platform UI screenshot showing the destination details.](../../assets/catalog/email-marketing/oracle-eloqua-api/destination-details.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 * **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
@@ -219,7 +214,7 @@ To map your XDM fields to the [!DNL Oracle Eloqua] destination fields, follow th
         |`xdm: workAddress.city`|`Attribute: city`| |
 
     * An example with the above mappings is shown below:
-    ![Experience Platform UI screenshot example with attribute mappings.](../../assets/catalog/email-marketing/oracle-eloqua-api/mappings.png)
+    ![Experience Platform UI screenshot example with attribute mappings.](../../assets/catalog/email-marketing/oracle-eloqua-api/mappings.png){width="500" zoomable="yes"}
 
 >[!IMPORTANT]
 >
@@ -255,14 +250,14 @@ To validate that you have correctly set up the destination, follow the steps bel
 
 1. Select **[!UICONTROL Destinations]** > **[!UICONTROL Browse]** and navigate to the list of destinations.
 1. Next, select the destination and switch to the **[!UICONTROL Activation data]** tab, then select an audience name.
-![Experience Platform UI screenshot example showing Destinations Activation Data.](../../assets/catalog/email-marketing/oracle-eloqua-api/destinations-activation-data.png)
+![Experience Platform UI screenshot example showing Destinations Activation Data.](../../assets/catalog/email-marketing/oracle-eloqua-api/destinations-activation-data.png){width="750" zoomable="yes"}
 
 1. Monitor the audience summary and ensure that the count of profiles corresponds to the count within the segment.
-![Experience Platform UI screenshot example showing Segment.](../../assets/catalog/email-marketing/oracle-eloqua-api/segment.png)
+![Experience Platform UI screenshot example showing Segment.](../../assets/catalog/email-marketing/oracle-eloqua-api/segment.png){width="750" zoomable="yes"}
 
 1. Go to the [!DNL Oracle Eloqua] website, then navigate to the **[!UICONTROL Contacts Overview]** page to check if the profiles from the audience have been added. To see the audience status, drill down into a **[!UICONTROL Contact Detail]** page and check if the contact field with the selected audience name as its prefix has been created.
 
-![Oracle Eloqua UI screenshot showing the Contact Details page with custom contact field created with the audience name.](../../assets/catalog/email-marketing/oracle-eloqua-api/contact.png)
+![Oracle Eloqua UI screenshot showing the Contact Details page with custom contact field created with the audience name.](../../assets/catalog/email-marketing/oracle-eloqua-api/contact.png){width="500" zoomable="yes"}
 
 ## Data usage and governance {#data-usage-governance}
 
@@ -271,7 +266,7 @@ All [!DNL Adobe Experience Platform] destinations are compliant with data usage 
 ## Errors and troubleshooting {#errors-and-troubleshooting}
 
 When creating the destination, you might receive one of the following error messages: `400: There was a validation error` or `400 BAD_REQUEST`. This happens when you exceed the 250 custom contact fields limit, as described in the [guardrails](#guardrails) section. To fix this error, make sure you are not exceeding the custom contact field limit in [!DNL Oracle Eloqua].
-![Experience Platform UI screenshot showing error.](../../assets/catalog/email-marketing/oracle-eloqua-api/error.png)
+![Experience Platform UI screenshot showing error.](../../assets/catalog/email-marketing/oracle-eloqua-api/error.png){width="750" zoomable="yes"}
 
 Refer to the [[!DNL Oracle Eloqua] HTTP status codes](https://docs.oracle.com/en/cloud/saas/marketing/eloqua-rest-api/APIRequests_HTTPStatusCodes.html) and [[!DNL Oracle Eloqua] Validation errors](https://docs.oracle.com/en/cloud/saas/marketing/eloqua-rest-api/APIRequests_HTTPValidationErrors.html) pages for a comprehensive list of status and error codes with explanations.
 

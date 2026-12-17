@@ -4,13 +4,18 @@ description: Learn how to retrieve audit events in Experience Platform using the
 role: Developer
 feature: Audits, API
 exl-id: c365b6d8-0432-41a5-9a07-44a995f69b7d
-TQID: https://experienceleague.adobe.com/Hbz-W8NmDQYyeJXcIfwLoJHLYcHQx18-vy3qIxH3klw
+TQID: 'https://experienceleague.adobe.com/Hbz-W8NmDQYyeJXcIfwLoJHLYcHQx18-vy3qIxH3klw'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: face57a7-855c-40fe-be2c-28bd0ce4a311
+    internal-label: Audits
+  - id: a9eb38d5-9d89-492f-af4e-b968a07f2d91
+    internal-label: Permissions
+subfeature_v2:
+  - id: 01a3139f-2204-4e1b-bd65-5437f7d5a5bd
+    internal-label: API credentials
 role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
@@ -31,6 +36,9 @@ Audit logs are used to provide details of user activity for various services and
 ## Getting started
 
 The API endpoint used in this guide is part of the [[!DNL Audit Query] API](https://developer.adobe.com/experience-platform-apis/references/audit-query/). Before continuing, please review the [getting started guide](./getting-started.md) for links to related documentation, a guide to reading the sample API calls in this document, and important information regarding required headers that are needed to successfully make calls to any [!DNL Experience Platform] API.
+
+>[!NOTE]
+>OAuth Server-to-Server access tokens expire after 24 hours. You cannot extend their lifetime through Adobe Developer Console. For scheduled or long-running integrations, generate new access tokens automatically. For instructions, see [Generating access tokens programmatically](https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/implementation#generating-access-tokens-programmatically).
 
 ## List audit events
 
@@ -141,7 +149,36 @@ A successful response returns the resulting datapoints for the metrics and filte
 | `assetType` | The type of Experience Platform resource that the action was performed on. |
 | `assetId` | A unique identifier for the Experience Platform resource that the action was performed on. |
 | `assetName` | The name of the Experience Platform resource that the action was performed on. |
+| `assets` | Present when a single request acts on multiple assets (batch operations; currently [!DNL Profile] events). When present, the event's top-level `assetId` and `assetName` are empty. Each object describes one asset: <ul><li>`assetId`</li><li>`assetName`</li><li>`status`: `Success` or `Failure`</li><li>`failureCode`: present only when `status` is `Failure`</li></ul> |
 | `action` | The type of action that was recorded for the event. An action can be any of the following: <ul><li>`Add` </li><li>`Create` </li><li>`Dataset activate` </li><li>`Dataset remove` </li><li>`Delete` </li><li>`Disable for profile` </li><li>`Enable` </li><li>`Enable for profile` </li><li>`Profile activate` </li><li>`Profile remove` </li><li>`remove` </li><li>`reset` </li><li>`segment activate` </li><li>`segment remove` </li><li>`update` </li></ul> |
 | `status` | The status of the action. A status can be any of the following: </li><li>`Allow` </li><li>`Deny` </li><li>`Failure` </li><li>`Success` </li></ul> |
+| `failureCode` | The error code for a failed action; empty when the action succeeded. |
 
 {style="table-layout:auto"}
+
+## Multi-asset events {#multi-asset-events}
+
+For batch operations, a single request can act on multiple assets. The event then returns an `assets` array in place of `assetId`/`assetName` (which are empty). The event-level `status`/`failureCode` describe the overall request; each object in `assets` carries its own per-asset `status`/`failureCode`. `assets` can appear on core or enhanced events, though today it is mainly enhanced (execution) events that carry it, currently for [!DNL Profile] events.
+
+```json
+{
+  "assetType": "Profile",
+  "action": "Browse",
+  "status": "Allow",
+  "assetId": "",
+  "assetName": "",
+  "enhancedEvents": [
+    {
+      "action": "Browse",
+      "status": "Success",
+      "failureCode": "",
+      "assetId": "",
+      "assetName": "",
+      "assets": [
+        { "assetId": "id-1", "assetName": "name-1", "status": "Success" },
+        { "assetId": "id-2", "assetName": "name-2", "status": "Failure", "failureCode": "SMS-2010-403" }
+      ]
+    }
+  ]
+}
+```

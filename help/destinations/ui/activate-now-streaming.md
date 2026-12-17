@@ -6,21 +6,15 @@ description: Learn how to trigger an on-demand full-membership refresh of an aud
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 
 # Activate now for streaming destinations
@@ -53,7 +47,7 @@ Use the **[!UICONTROL Activate now]** control to resend every currently qualifie
 The **[!UICONTROL Activate now]** feature:
 
 * Resends full audience membership regardless of qualification state, rather than a differential or changes-only refresh. This behavior may change in future updates.
-* Is available at first for [The Trade Desk](/help/destinations/catalog/advertising/tradedesk.md) and [Google Customer Match](/help/destinations/catalog/advertising/google-customer-match.md).
+* Is available at first for [The Trade Desk](/help/destinations/catalog/advertising/tradedesk.md), [Google Customer Match](/help/destinations/catalog/advertising/google-customer-match.md), and [Facebook](/help/destinations/catalog/social/facebook.md) (Facebook Custom Audiences).
 * You cannot use **[!UICONTROL Activate now]** on an audience within 24 hours after you map it to a dataflow.
 * There is currently no feedback mechanism in the form of a triggered dataflow run after you use **[!UICONTROL Activate now]** on an audience, apart from the in-product confirmation toast.
 
@@ -81,7 +75,7 @@ Follow these steps to trigger an on-demand refresh of an audience to a streaming
 
 1. Select one or more audiences that you want to refresh, then select the **[!UICONTROL Activate now]** control. This control is available for both a single audience row and a bulk selection of audiences.
 
-   ![The Activation data tab of a streaming destination, with an audience selected and the Activate now control highlighted in the right panel](../assets/ui/activate-now-streaming/activate-now-streaming.png)
+   ![The Activation data tab of a streaming destination, with an audience selected and the Activate now control highlighted in the right panel](../assets/ui/activate-now-streaming/activate-now-streaming.png){width="750" zoomable="yes"}
 
 1. In the confirmation dialog, select **[!UICONTROL Yes]** to confirm and trigger the refresh.
 

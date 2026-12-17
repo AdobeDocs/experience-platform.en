@@ -5,18 +5,19 @@ title: Connect to streaming destinations and activate data using the Flow Servic
 description: This document covers the creation of streaming destinations by using the Adobe Experience Platform API
 type: Tutorial
 exl-id: 3e8d2745-8b83-4332-9179-a84d8c0b4400
-TQID: https://experienceleague.adobe.com/ggi4Jebs6PEwz6T-mWe6sIa9h48krK85CdosyI8DBCg
+TQID: 'https://experienceleague.adobe.com/ggi4Jebs6PEwz6T-mWe6sIa9h48krK85CdosyI8DBCg'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
@@ -39,7 +40,7 @@ This tutorial demonstrates how to use API calls to connect to your [!DNL Adobe E
 
 This tutorial uses the [!DNL Amazon Kinesis] destination in all examples, but the steps are identical for [!DNL Azure Event Hubs].
 
-![Overview - the steps to create a streaming destination and activate audiences](../assets/api/streaming-destination/overview.png)
+![Overview - the steps to create a streaming destination and activate audiences](../assets/api/streaming-destination/overview.png){width="750" zoomable="yes"}
 
 If you prefer to use the user interface in Experience Platform to connect to a destination and activate data, see the [Connect a destination](../ui/connect-destination.md) and [Activate audience data to streaming audience export destinations](../ui/activate-segment-streaming-destinations.md) tutorials.
 
@@ -90,7 +91,7 @@ You can find accompanying reference documentation for all the API calls in this 
 
 ## Get the list of available streaming destinations {#get-the-list-of-available-streaming-destinations}
 
-![Destination steps overview step 1](../assets/api/streaming-destination/step1.png)
+![Destination steps overview step 1](../assets/api/streaming-destination/step1.png){width="750" zoomable="yes"}
 
 As a first step, you should decide which streaming destination to activate data to. To begin with, perform a call to request a list of available destinations that you can connect and activate audiences to. Perform the following GET request to the `connectionSpecs` endpoint to return a list of available destinations:
 
@@ -134,7 +135,7 @@ A successful response contains a list of available destinations and their unique
 
 ## Connect to your Experience Platform data {#connect-to-your-experience-platform-data}
 
-![Destination steps overview step 2](../assets/api/streaming-destination/step2.png)
+![Destination steps overview step 2](../assets/api/streaming-destination/step2.png){width="750" zoomable="yes"}
 
 Next, you must connect to your Experience Platform data, so you can export profile data and activate it in your preferred destination. This consists of two substeps which are described below.
 
@@ -230,7 +231,7 @@ A successful response returns the unique identifier (`id`) for the newly created
 
 ## Connect to streaming destination {#connect-to-streaming-destination}
 
-![Destination steps overview step 3](../assets/api/streaming-destination/step3.png)
+![Destination steps overview step 3](../assets/api/streaming-destination/step3.png){width="750" zoomable="yes"}
 
 In this step, you are setting up a connection to your desired streaming destination. This consists of two substeps which are described below.
 
@@ -300,6 +301,84 @@ A successful response contains the base connection's unique identifier (`id`). S
 }
 ```
 
+### Connect using Entra ID Service Principal authentication (Azure Event Hubs) {#azure-eventhubs-service-principal}
+
+[!DNL Azure Event Hubs] supports an additional authentication method using [!DNL Microsoft Entra ID] Service Principal credentials (tenant ID, client ID, and client secret) instead of a SAS key. Use this method if your organization prohibits shared access keys or connection strings.
+
+**Request**
+
+```shell
+curl --location --request POST 'https://platform.adobe.io/data/foundation/flowservice/connections' \
+--header 'Authorization: Bearer {ACCESS_TOKEN}' \
+--header 'x-api-key: {API_KEY}' \
+--header 'x-gw-ims-org-id: {ORG_ID}' \
+--header 'x-sandbox-name: {SANDBOX_NAME}' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "name": "Connection for Azure Event Hubs",
+    "description": "summer advertising campaign",
+    "connectionSpec": {
+        "id": "{CONNECTION_SPEC_ID}",
+        "version": "1.0"
+    },
+    "auth": {
+        "specName": "Service principal authentication",
+        "params": {
+            "tenantId": "{TENANT_ID}",
+            "clientId": "{CLIENT_ID}",
+            "clientSecret": "{CLIENT_SECRET}",
+            "namespace": "{EVENT_HUB_NAMESPACE}"
+        }
+    }
+}'
+```
+
+*   `{CONNECTION_SPEC_ID}`: Use the connection spec ID you obtained in the step [Get the list of available destinations](#get-the-list-of-available-destinations).
+*   `{TENANT_ID}`: The unique identifier for your organization's Microsoft Entra ID directory.
+*   `{CLIENT_ID}`: A unique identifier for your registered app. You can retrieve this ID from the Microsoft Entra ID portal where you registered your application.
+*   `{CLIENT_SECRET}`: The client secret that is used alongside the client ID to authenticate your app. You can retrieve your client secret from the Microsoft Entra ID portal where you registered your application.
+*   `{EVENT_HUB_NAMESPACE}`: Fill in the [!DNL Azure Event Hubs] namespace where Experience Platform will stream your data. For more information, see [Create an Event Hubs namespace](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-create#create-an-event-hubs-namespace) in the [!DNL Microsoft] documentation.
+
+#### Migrate an existing base connection to Entra ID Service Principal authentication {#azure-eventhubs-migrate-service-principal}
+
+To update an existing [!DNL Azure Event Hubs] base connection from Standard or SAS authentication to Entra ID Service Principal authentication, use the `PATCH` operation on the base connection.
+
+>[!IMPORTANT]
+>
+>The `If-Match` header is required when making a `PATCH` request. The value for this header is the unique version of the base connection you want to update. The etag value updates with every successful update of a flow entity such as base connection, dataflow, target connection, and others.
+>
+> To get the latest version of the etag value, perform a GET request to the `https://platform.adobe.io/data/foundation/flowservice/connections/{ID}` endpoint, where `{ID}` is the base connection ID that you are looking to update.
+>
+> Make sure to wrap the value of the `If-Match` header in double quotes like in the example below when making `PATCH` requests.
+
+**Request**
+
+```shell
+curl --request PATCH \
+  --url 'https://platform.adobe.io/data/foundation/flowservice/connections/{CONNECTION_ID}' \
+  --header 'Authorization: Bearer {ACCESS_TOKEN}' \
+  --header 'Content-Type: application/json' \
+  --header 'If-Match: "{ETAG_HERE}"' \
+  --header 'x-api-key: {API_KEY}' \
+  --header 'x-gw-ims-org-id: {ORG_ID}' \
+  --header 'x-sandbox-name: {SANDBOX_NAME}' \
+  --data '[
+  {
+    "op": "replace",
+    "path": "/auth",
+    "value": {
+      "specName": "Service principal authentication",
+      "params": {
+        "tenantId": "{TENANT_ID}",
+        "clientId": "{CLIENT_ID}",
+        "clientSecret": "{CLIENT_SECRET}",
+        "namespace": "{EVENT_HUB_NAMESPACE}"
+      }
+    }
+  }
+]'
+```
+
 ### Specify storage location and data format {#specify-storage-location-data-format}
 
 **API format**
@@ -359,7 +438,7 @@ A successful response returns the unique identifier (`id`) for the newly created
 
 ## Create a data flow {#create-data-flow}
 
-![Destination steps overview step 4](../assets/api/streaming-destination/step4.png)
+![Destination steps overview step 4](../assets/api/streaming-destination/step4.png){width="750" zoomable="yes"}
 
 Using the IDs you obtained in the previous steps, you can now create a dataflow between your Experience Platform data and the destination where you will activate data to. Think of this step as constructing the pipeline, through which data will later flow, between Experience Platform and your desired destination.
 
@@ -434,7 +513,7 @@ A successful response returns the ID (`id`) of the newly created dataflow and an
 
 ## Activate data to your new destination {#activate-data}
 
-![Destination steps overview step 5](../assets/api/streaming-destination/step5.png)
+![Destination steps overview step 5](../assets/api/streaming-destination/step5.png){width="750" zoomable="yes"}
 
 Having created all the connections and the data flow, now you can activate your profile data to the streaming platform. In this step, you select which audiences and which profile attributes you are sending to the destination and you can schedule and send data to the destination.
 
@@ -503,7 +582,7 @@ Look for a 202 OK response. No response body is returned. To validate that the r
 
 ## Validate the data flow {#validate-data-flow}
 
-![Destination steps overview step 6](../assets/api/streaming-destination/step6.png)
+![Destination steps overview step 6](../assets/api/streaming-destination/step6.png){width="750" zoomable="yes"}
 
 As a final step in the tutorial, you should validate that the audiences and profile attributes have indeed been correctly mapped to the data flow.
 
@@ -578,7 +657,7 @@ The returned response should include in the `transformations` parameter the audi
 
 >[!IMPORTANT]
 >
-> In addition to the profile attributes and the audiences in the step [Activate data to your new destination](#activate-data), the exported data in [!DNL AWS Kinesis] and [!DNL Azure Event Hubs] will also include information about the identity map. This represents the identities of the exported profiles (for example [ECID](https://experienceleague.adobe.com/docs/id-service/using/intro/id-request.html), mobile ID, Google ID, email address, etc.). See an example below.
+> In addition to the profile attributes and the audiences in the step [Activate data to your new destination](#activate-data), the exported data in [!DNL AWS Kinesis] and [!DNL Azure Event Hubs] will also include information about the identity map. This represents the identities of the exported profiles (for example [ECID](/help/identity-service/features/ecid.md), mobile ID, Google ID, email address, etc.). See an example below.
 
 ```json
 {

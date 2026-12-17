@@ -2,27 +2,19 @@
 title: Snap Inc connection
 description: Learn how to connect to the Snapchat Ads Platform and export your audiences from Experience Platform.
 exl-id: 1f0f2dc0-5f3d-424b-9b22-b1a14ac30039
-TQID: https://experienceleague.adobe.com/FuUm-0ZmRajCtirY-hmvhkiYHBDcOi0JgeVPkur1hjM
+TQID: 'https://experienceleague.adobe.com/FuUm-0ZmRajCtirY-hmvhkiYHBDcOi0JgeVPkur1hjM'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -126,17 +118,17 @@ To authenticate to the destination, follow these steps:
 
 1. Find the *Snap Inc* destination from [!DNL Adobe Experience Platform]'s Destination Catalog and select **Set Up**.
 2. Select **[!UICONTROL Connect to destination]**. You will be redirected to the following screen:
-    ![Auth Screen 1](/help/destinations/assets/catalog/advertising/snapchat-ads/auth1.png)
+    ![Auth Screen 1](/help/destinations/assets/catalog/advertising/snapchat-ads/auth1.png){width="400" zoomable="yes"}
 3. Enter your Snapchat credentials and select **Log In**.
 4. You will be shown the Snapchat data that [!DNL Adobe Experience Platform] will be be able to access. Select **Continue** to proceed with the connection process. 
 
-![Auth Screen 2](/help/destinations/assets/catalog/advertising/snapchat-ads/auth2.png)
+![Auth Screen 2](/help/destinations/assets/catalog/advertising/snapchat-ads/auth2.png){width="750" zoomable="yes"}
 
 After selecting continue, wait until you are redirected back to [!DNL Adobe Experience Platform].
 
 ### Fill in destination details {#destination-details}
 
-![Destination Details](/help/destinations/assets/catalog/advertising/snapchat-ads/destinationdetails.png)
+![Destination Details](/help/destinations/assets/catalog/advertising/snapchat-ads/destinationdetails.png){zoomable="yes"}
 
 To configure details for the destination, fill in the required fields and select **[!UICONTROL Next]**.
 
@@ -170,7 +162,7 @@ After activating audiences to the *Snap Inc* destination, you will be able to se
 1. Log into the [Snap Ads Manager](https://ads.snapchat.com/)
 2. Select **Audiences** from the pulldown menu in the upper left corner of the screen. You will see the audiences that you activated in [!DNL Adobe Experience Platform] in the Audience Library:
 
-![Audiences](/help/destinations/assets/catalog/advertising/snapchat-ads/audiences.png)
+![Audiences](/help/destinations/assets/catalog/advertising/snapchat-ads/audiences.png){width="750" zoomable="yes"}
 
 Note that when an Adobe audience is first activated to Snap Inc, you will initially see it as an empty audience. This is because [!DNL Adobe Experience Platform] does not export member data to Snap Inc until it evaluates the audience. For more information about how audiences are evaluated in Experience Platform, see the [Segmentation Service overview](https://experienceleague.adobe.com/docs/experience-platform/segmentation/home.html#evaluate-audiences).
 

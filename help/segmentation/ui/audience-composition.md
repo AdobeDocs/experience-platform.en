@@ -3,20 +3,10 @@ solution: Experience Platform
 title: Audiences UI Guide
 description: Audience Composition in the Adobe Experience Platform UI provides a rich workspace that allows you to interact with Profile data elements. The workspace provides intuitive controls for building and editing audiences for your organization.
 exl-id: 0dda0cb1-49e0-478b-8004-84572b6cf625
-TQID: https://experienceleague.adobe.com/CxgOpknFxBvL7tjZuOTFcLwuPcVp0WUjjUtcbGwtphI
+TQID: 'https://experienceleague.adobe.com/CxgOpknFxBvL7tjZuOTFcLwuPcVp0WUjjUtcbGwtphI'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -44,7 +34,9 @@ If you are an Adobe Journey Optimizer customer, please read the [get started wit
 
 >[!NOTE]
 >
->This guide explains how to create audiences using Audience Composition. To learn how to create audiences through segment definitions using Segment Builder please read the [Segment Builder UI guide](./segment-builder.md).
+>This guide explains how to create audiences using Audience Composition. To learn how to create audiences through segment definitions using Audience Builder please read the [Audience Builder UI guide](./audience-builder.md).
+>
+>Policies and labels powered by Privacy Shield are enforced across audience compositions activated in Real-Time CDP and Adobe Journey Optimizer, except for enriched audiences. Enrichment attributes in audience compositions are **not** yet integrated with the policy enforcement service, so data usage labels you apply to your enrichment attributes will not be enforced in either Journey Optimizer campaigns or journeys or Real-Time CDP.
 
 Audience Composition provides a workspace to build and edit audiences, using blocks that are used to represent different actions.
 
@@ -96,7 +88,7 @@ To add audiences to the Audience block. select **[!UICONTROL Add Audience]**.
 >
 >Please note that **only** audiences defined using the default merge policy will appear. 
 >
->Additionally, only **published** audiences created using Segment Builder can be used. Audiences created using Audience Composition and externally generated audiences are **not** available.
+>Additionally, only **published** audiences created using Audience Builder can be used. Audiences created using Audience Composition and externally generated audiences are **not** available.
 
 A list of audiences appears. Select the audiences you want to include, followed by **[!UICONTROL Add]** to append them to your audience block.
 
@@ -116,14 +108,14 @@ Your selected audiences now appear within the right rail when the **[!UICONTROL 
 
 >[!CONTEXTUALHELP]
 >id="platform_segmentation_ao_rule_builder"
->title="Segment Builder"
->abstract="You can use Segment Builder to add a custom rule for your composition."
+>title="Audience Builder"
+>abstract="You can use Audience Builder to add a custom rule for your composition."
 
 To add a custom rule to the Audience block, select **[!UICONTROL Build rule]**.
 
 ![The Build rule button is highlighted.](../images/ui/audience-composition/select-build-rule.png)
 
-The rule builder canvas in Audience Builder appears. You can use Audience Builder to create a custom rule for the audience to follow. More information about using the Audience Builder can be found in the [Audience Builder guide](./segment-builder.md).
+The rule builder canvas in Audience Builder appears. You can use Audience Builder to create a custom rule for the audience to follow. More information about using the Audience Builder can be found in the [Audience Builder guide](./audience-builder.md).
 
 ![The Segment Builder UI is displayed.](../images/ui/audience-composition/segment-builder.png)
 
@@ -193,7 +185,7 @@ If you exclude by audience, you can select which audience you want to exclude by
 
 >[!IMPORTANT]
 >
->Only **published** audiences created using Segment Builder can be used. Audiences created using Audience Composition and externally generated audiences are **not** available.
+>Only **published** audiences created using Audience Builder can be used. Audiences created using Audience Composition and externally generated audiences are **not** available.
 
 A list of audiences appears. Select **[!UICONTROL Add]** to add the audience you want to exclude to your exclude block.
 
@@ -445,6 +437,73 @@ If there are any errors in creating the audience, an alert appears, letting you 
 Faster activation lets you activate your audience to a downstream destination immediately after the composition has evaluated. If you set your destination to activate after segment evaluation, you **no longer** need to wait for 24 hours after the evaluation job has run.
 
 To learn how to manage your destination, read the [activate audiences to batch profile destinations guide](/help/destinations/ui/activate-batch-profile-destinations.md#export-full-files).
+
+## Evaluation {#evaluation}
+
+>[!AVAILABILITY]
+>
+>Evaluation for audience composition, including scheduled evaluation and on-demand evaluation, is currently in **beta**. The functionality and documentation are subject to change.
+
+Currently, two methods of evaluation are supported for audience compositions: scheduled evaluation and on-demand evaluation. The following table outlines the similarities and differences between scheduled evaluation and on-demand evaluation.
+
+| Capability | Scheduled evaluation | On-demand evaluation |
+| ---------- | -------------------- | -------------------- |
+| Evaluation initiation | System-generated | User-initiated |
+| Frequency | Once a day | As requested |
+| Execution mechanism | Scheduled system evaluation | Asynchronous evaluation job |
+| Dependency on batch segmentation | Runs immediately after batch segmentation | Does not depend on batch segmentation |
+| Maximum number of compositions evaluated per day | 200 | 500 |
+| Monitoring available | Yes | Yes |
+| Consumes on-demand runs | No | Yes |
+
+### Guardrails {#guardrails}
+
+The following guardrails apply to scheduled evaluation and on-demand evaluation for audience composition.
+
+- The maximum number of scheduled compositions is **200**.
+- The maximum number of on-demand composition evaluations per day is **500**.
+- The **combined** daily evaluation capacity is **700** evaluations, consisting of up to 200 scheduled evaluations and 500 on-demand evaluations.
+- The included number of on-demand runs is **1000**.
+
+If you require more than 1000 on-demand runs, you can purchase additional runs if you have access to Experience Platform Growth Credits. For more information, read the [Capacity overview](/help/landing/license-usage-and-guardrails/capacity.md).
+
+### Scheduled evaluation {#scheduled-evaluation}
+
+Scheduled evaluation evaluates audience compositions once every 24 hours. The evaluation takes part of a system-initiated process that executes immediately after the scheduled batch segmentation job. The scheduled evaluation job can evaluate a maximum of **200** audience compositions.
+
+To enable an audience composition for scheduled evaluation, select **[!UICONTROL Publish]**, enable **[!UICONTROL Schedule this composition]**, and then select **[!UICONTROL Batch Segmentation]**.
+
+![The Publish composition popover is displayed, letting you choose if you want to add the composition to the system schedule.](/help/segmentation/images/ui/audience-composition/publish-composition-scheduled.png)
+
+If an audience composition is added to a scheduled evaluation schedule, the composition **can** still be evaluated using [on-demand evaluation](#on-demand-evaluation).
+
+### On-demand evaluation {#on-demand-evaluation}
+
+On-demand evaluation lets you explicitly request for an audience composition to be evaluated. Unlike scheduled evaluation, on-demand evaluation does not require the composition to be evaluated every day. This evaluation job is **asynchronous**. A maximum of **500** compositions can be evaluated using on-demand evaluation each day.
+
+To evaluate an audience composition with on-demand evaluation, go to the **[!UICONTROL Compositions]** section of Audiences, choose the composition you want to evaluate, and select **[!UICONTROL Run now]**. You can **only** select one composition at a time for on-demand evaluation.
+
+![Both the Compositions tab and the Run now button are highlighted, demonstrating how to access on-demand evaluation.](/help/segmentation/images/ui/audience-composition/select-run-now.png)
+
+The **[!UICONTROL On-demand audience composition evaluation]** popover appears, confirming the composition you want to evaluate on, and the number of runs that will be consumed. Select **[!UICONTROL Run now]** to continue with the evaluation.
+
+![The On-demand audience composition evaluation popover is displayed, showing ](/help/segmentation/images/ui/audience-composition/on-demand.png)
+
+After you select **[!UICONTROL Run now]**, the on-demand evaluation is added to an asynchronous queue. If no on-demand evaluation job is currently running, the on-demand evaluation job starts automatically.
+
++++ Example of queued evaluation requests
+
+At 10:00 AM, a customer requests on-demand evaluation of both Composition A and Composition B. These requests are now processed by the asynchronous evaluation job. While that evaluation job is running, the customer submits another request to evaluate Composition C. 
+
+Since an evaluation job is already running, the request to evaluate Composition C is queued. Once the previous evaluation job completes, the queued evaluation job for Composition C will automatically be eligible to run. 
+
++++
+
+After a composition has been evaluated using on-demand evaluation, the resulting **audience data** can then be activated to a downstream destination. This lets you use the evaluated audience the same day, since you don't need to wait for the next daily scheduled evaluation cycle. 
+
+However, the **audience membership data** is not written to the profiles when on-demand evaluation completes. The membership data is only reconciled and written to profiles once every 24 hours as part of the scheduled batch segmentation job. 
+
+For example, if a customer submits an on-demand evaluation request that successfully completes at 11:15AM, the resulting **audience** is available to activate to downstream destinations. However, the corresponding **audience membership** is not immediately reflected in the profile, as that information is reconciled with the next scheduled batch segmentation job, which occurs the next day.
 
 ## Next steps
 

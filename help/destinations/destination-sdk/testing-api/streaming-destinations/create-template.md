@@ -2,18 +2,19 @@
 description: Learn how to use the destination testing API to test your streaming destination message transformation template before publishing the destination.
 title: Create and test a message transformation template
 exl-id: 15e7f436-4d33-4172-bd14-ad8dfbd5e4a8
-TQID: https://experienceleague.adobe.com/HqZTztpNer2jNAWih6MqzOtcsULT0ThFRCVH8xs3PcA
+TQID: 'https://experienceleague.adobe.com/HqZTztpNer2jNAWih6MqzOtcsULT0ThFRCVH8xs3PcA'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # Create and test a message transformation template {#create-template}
 
@@ -25,7 +26,7 @@ To **create and test a message transformation template** between the target sche
 
 Illustrated below is how creating and testing a message transformation template fits into the [destination configuration workflow](../../guides/configure-destination-instructions.md) in Destination SDK:
 
-![Graphic of where the create template step fits into the destination configuration workflow](../../assets/testing-api/create-template-step.png)
+![Graphic of where the create template step fits into the destination configuration workflow](../../assets/testing-api/create-template-step.png){width="750" zoomable="yes"}
 
 ## Why you need to create and test a message transformation template {#why-create-message-transformation-template}
 
@@ -171,7 +172,7 @@ If the destination ID you provide corresponds to a destination server template w
 
 Before using the template to render profiles that match your destination's expected format, you must character-escape the template, as shown in the screen recording below. 
 
-![Video that shows how to character-escape a template using an online character escaping tool](../../assets/testing-api/escape-characters.gif) 
+![Video that shows how to character-escape a template using an online character escaping tool](../../assets/testing-api/escape-characters.gif){width="500" zoomable="yes"} 
 
 You can use an online character escaping tool. The demo above uses the [JSON Escape formatter](https://jsonformatter.org/json-escape). 
 

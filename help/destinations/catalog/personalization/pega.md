@@ -2,18 +2,19 @@
 title: (V1) Pega CDH Realtime Audience connection
 description: Use the Pega Customer Decision Hub Realtime Audience destination in Adobe Experience Platform to send profile attributes and audience membership data to Pega Customer Decision Hub for next-best-action decisioning.
 exl-id: 0546da5d-d50d-43ec-bbc2-9468a7db4d90
-TQID: https://experienceleague.adobe.com/oZ0l64ppN5zSErQ7rUpCcnPSgbCIwVABYnOuPl2y-T4
+TQID: 'https://experienceleague.adobe.com/oZ0l64ppN5zSErQ7rUpCcnPSgbCIwVABYnOuPl2y-T4'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
@@ -122,7 +123,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 #### OAuth 2 client credentials authentication {#oauth-2-client-credentials-authentication}
 
-![Image of the UI screen where you can connect to the Pega CDH destination, using OAuth 2 with client credentials authentication](../../assets/catalog/personalization/pega/pega-api-authentication-oauth2-client-credentials.png)
+![Image of the UI screen where you can connect to the Pega CDH destination, using OAuth 2 with client credentials authentication](../../assets/catalog/personalization/pega/pega-api-authentication-oauth2-client-credentials.png){width="750" zoomable="yes"}
 
 Fill in the fields below and select **[!UICONTROL Connect to destination]**:
 
@@ -134,7 +135,7 @@ Fill in the fields below and select **[!UICONTROL Connect to destination]**:
 
 After establishing the authentication connection to the [!DNL Pega Customer Decision Hub], provide the following information for the destination:
 
-![Image of the UI screen showing completed fields for the Pega CDH destination details](../../assets/catalog/personalization/pega/pega-connect-destination.png)
+![Image of the UI screen showing completed fields for the Pega CDH destination details](../../assets/catalog/personalization/pega/pega-connect-destination.png){width="500" zoomable="yes"}
 
 To configure details for the destination, fill in the required fields and select **[!UICONTROL Next]**.
 
@@ -169,18 +170,18 @@ Selecting target fields:
 * Select the `CustomerID` namespace as target identity.
 * Select destination profile attribute names that need to be mapped to corresponding XDM source profile attributes.
 
-![Identity mapping](../../assets/catalog/personalization/pega/pega-source-destination-mapping.png)
+![Identity mapping](../../assets/catalog/personalization/pega/pega-source-destination-mapping.png){width="750" zoomable="yes"}
 
 ## Exported data / Validate data export {#exported-data}
 
 A successful audience membership update for a profile would insert the audience identifier, name and statuses in the Pega marketing audience membership datastore. The membership data is associated with a customer using Customer Profile Designer in [!DNL Pega Customer Decision Hub], as shown below.
-![Image of the UI screen where you can associate Adobe Audience Membership data to Customer, using Customer Profile Designer](../../assets/catalog/personalization/pega/pega-profile-designer-associate.png)
+![Image of the UI screen where you can associate Adobe Audience Membership data to Customer, using Customer Profile Designer](../../assets/catalog/personalization/pega/pega-profile-designer-associate.png){width="750" zoomable="yes"}
 
 The audience membership data is used in Pega Next-Best-Action Designer Engagement policies for next-best-action decisioning, as shown below.
-![Image of the UI screen where you can add Audience membership fields as conditions in Engagement Policies of Pega Next-Best-Action Designer](../../assets/catalog/personalization/pega/pega-profile-designer-engagement.png)
+![Image of the UI screen where you can add Audience membership fields as conditions in Engagement Policies of Pega Next-Best-Action Designer](../../assets/catalog/personalization/pega/pega-profile-designer-engagement.png){width="500" zoomable="yes"}
 
 The customer audience membership data fields are added as predictors in Adaptive models, as shown below.
-![Image of the UI screen where you can add Audience membership fields as predictors in Adaptive models, using Prediction Studio](../../assets/catalog/personalization/pega/pega-profile-designer-adaptivemodel.png)
+![Image of the UI screen where you can add Audience membership fields as predictors in Adaptive models, using Prediction Studio](../../assets/catalog/personalization/pega/pega-profile-designer-adaptivemodel.png){width="750" zoomable="yes"}
 
 ## Additional resources {#additional-resources}
 

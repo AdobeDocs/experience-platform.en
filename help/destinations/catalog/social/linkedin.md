@@ -3,27 +3,19 @@ keywords: linkedin connection;linkedin connection;linkedin destinations;linkedin
 title: Linkedin Matched Audiences connection
 description: Activate profiles for your LinkedIn campaigns for audience targeting, personalization, and suppression, based on hashed emails.
 exl-id: 74c233e9-161a-4e4a-98ef-038a031feff0
-TQID: https://experienceleague.adobe.com/b69l3sjkR-KxMpX3Mi-YcsONJUaK1dp8g4mvUuCVtys
+TQID: 'https://experienceleague.adobe.com/b69l3sjkR-KxMpX3Mi-YcsONJUaK1dp8g4mvUuCVtys'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -38,7 +30,7 @@ topic_v2:
 
 Activate profiles for your [!DNL LinkedIn] campaigns for audience targeting, personalization, and suppression, based on hashed emails and mobile IDs.
 
-![LinkedIn destination in the Adobe Experience Platform UI](../../assets/catalog/social/linkedin/catalog.png)
+![LinkedIn destination in the Adobe Experience Platform UI](../../assets/catalog/social/linkedin/catalog.png){width="750" zoomable="yes"}
 
 ## Use cases {#use-cases}
 
@@ -134,7 +126,7 @@ If you select to hash the email addresses yourself, make sure to comply with the
 > 
 > The **[!UICONTROL Apply transformation]** option is only displayed when you select attributes as source fields. It is not displayed when you choose namespaces.
 
-![Identity mapping transformation](../../assets/ui/activate-destinations/identity-mapping-transformation.png)
+![Identity mapping transformation](../../assets/ui/activate-destinations/identity-mapping-transformation.png){width="750" zoomable="yes"}
 
 ## Connect to the destination {#connect}
 
@@ -156,22 +148,22 @@ The video below also demonstrates the steps to configure a [!DNL LinkedIn Matche
 
 1. Find the [!DNL LinkedIn Matched Audiences] destination in the destination catalog and select **[!UICONTROL Set Up]**.
 2. Select **[!UICONTROL Connect to destination]**. 
-  ![Authenticate to LinkedIn](/help/destinations/assets/catalog/social/linkedin/authenticate-linkedin-destination.png)
+  ![Authenticate to LinkedIn](/help/destinations/assets/catalog/social/linkedin/authenticate-linkedin-destination.png){width="750" zoomable="yes"}
 3. Enter your LinkedIn credentials and select **Log In**.
 
 ### Refresh authentication credentials {#refresh-authentication-credentials}
 
-LinkedIn tokens expire every 60 days. You can monitor your token expiration dates from the **[!UICONTROL Account expiration date]** column in either the **[[!UICONTROL Accounts]](../../ui/destinations-workspace.md#accounts)** or the **[[!UICONTROL Browse]](../../ui/destinations-workspace.md#browse)** tabs.
+LinkedIn tokens expire every 365 days. You can monitor your token expiration dates from the **[!UICONTROL Account expiration date]** column in either the **[[!UICONTROL Accounts]](../../ui/destinations-workspace.md#accounts)** or the **[[!UICONTROL Browse]](../../ui/destinations-workspace.md#browse)** tabs.
 
 Once the token is expired, data exports to the destination stop working. To prevent this situation, reauthenticate by performing the following steps:
 
 1. Navigate to **[!UICONTROL Destinations]** > **[!UICONTROL Accounts]**
 2. (Optional) Use the available filters on the page to display LinkedIn accounts only.
-    ![Filter to show LinkedIn accounts only](/help/destinations/assets/catalog/social/linkedin/refresh-oauth-filters.png)
+    ![Filter to show LinkedIn accounts only](/help/destinations/assets/catalog/social/linkedin/refresh-oauth-filters.png){width="750" zoomable="yes"}
 3. Select the account that you want to refresh, select the ellipsis and select **[!UICONTROL Edit details]**. 
-    ![Select Edit details control](/help/destinations/assets/catalog/social/linkedin/refresh-oauth-edit-details.png)
+    ![Select Edit details control](/help/destinations/assets/catalog/social/linkedin/refresh-oauth-edit-details.png){width="750" zoomable="yes"}
 4. In the modal window, select **[!UICONTROL Reconnect OAuth]** and reauthenticate with your LinkedIn credentials.
-    ![Modal window with Reconnect OAuth option](/help/destinations/assets/catalog/social/linkedin/reconnect-oauth-control.png)
+    ![Modal window with Reconnect OAuth option](/help/destinations/assets/catalog/social/linkedin/reconnect-oauth-control.png){width="750" zoomable="yes"}
 
 >[!SUCCESS]
 >

@@ -2,18 +2,19 @@
 title: Pinterest Customer List connection
 description: Create audiences from your customer lists, people who've visited your site or people who have already interacted with your content on Pinterest.
 exl-id: e601f75f-0d40-4cd0-93ca-54d7439f1db7
-TQID: https://experienceleague.adobe.com/5cJhm-hyGHuOGO2CNiWwXeIWAF29ZFOQnuFh8P6b83I
+TQID: 'https://experienceleague.adobe.com/5cJhm-hyGHuOGO2CNiWwXeIWAF29ZFOQnuFh8P6b83I'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -113,11 +114,11 @@ Once the token expires, data exports to the destination stop working. To prevent
 
 1. Navigate to **[!UICONTROL Destinations]** > **[!UICONTROL Accounts]**
 2. (Optional) Use the available filters on the page to display Pinterest accounts only.
-    ![Filter to show Pinterest accounts only](/help/destinations/assets/catalog/advertising/pinterest-customer-list/refresh-oauth-filters.png)
+    ![Filter to show Pinterest accounts only](/help/destinations/assets/catalog/advertising/pinterest-customer-list/refresh-oauth-filters.png){width="750" zoomable="yes"}
 3. Select the account that you want to refresh, select the ellipsis and select **[!UICONTROL Edit details]**. 
-    ![Select Edit details control](/help/destinations/assets/catalog/advertising/pinterest-customer-list/refresh-oauth-edit-details.png)
+    ![Select Edit details control](/help/destinations/assets/catalog/advertising/pinterest-customer-list/refresh-oauth-edit-details.png){width="750" zoomable="yes"}
 4. In the modal window, select **[!UICONTROL Reconnect OAuth]** and reauthenticate with your Pinterest credentials.
-    ![Modal window with Reconnect OAuth option](/help/destinations/assets/catalog/advertising/pinterest-customer-list/reconnect-oauth-control.png)
+    ![Modal window with Reconnect OAuth option](/help/destinations/assets/catalog/advertising/pinterest-customer-list/reconnect-oauth-control.png){width="750" zoomable="yes"}
 
 >[!SUCCESS]
 >

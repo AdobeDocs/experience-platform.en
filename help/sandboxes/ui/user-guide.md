@@ -4,24 +4,18 @@ solution: Experience Platform
 title: Sandbox UI guide
 description: This document provides steps on how to perform various operations related to sandboxes in the Adobe Experience Platform user interface.
 exl-id: b258c822-5182-4217-9d1b-8196d889740f
-TQID: https://experienceleague.adobe.com/1FcClY9NTujM3LaMFbl1ZUUssJVyiUNJ4GZpGeXmlB0
+TQID: 'https://experienceleague.adobe.com/1FcClY9NTujM3LaMFbl1ZUUssJVyiUNJ4GZpGeXmlB0'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: adf04a6a-050f-44bc-a52c-db79ccb22ebf
-    internal-label: Administration
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: a16ec9c0-4484-4842-b9a0-5504cde38e6a
-    internal-label: Access control
   - id: a9eb38d5-9d89-492f-af4e-b968a07f2d91
     internal-label: Permissions
-  - id: d175cb4c-5781-454e-a826-bf6dff786265
-    internal-label: Roles
   - id: d21bd11d-08df-4cd6-ad8f-cb59a09de5c0
     internal-label: Sandboxes
+subfeature_v2:
+  - id: d175cb4c-5781-454e-a826-bf6dff786265
+    internal-label: Roles
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -108,7 +102,7 @@ Once you have finished creating the sandbox, refresh the page and the new sandbo
 >* A user-created production sandbox that is used for bi-directional segment sharing with Adobe Audience Manager or Audience Core Service can be reset after a warning message.
 >* Before initiating a sandbox reset, you will be required to delete your compositions manually to ensure that the associated audience data is cleaned up properly.
 >* The sandbox ID will change after the reset is complete.
->* For [Journey Optimizer B2B Edition](https://experienceleague.adobe.com/en/docs/journey-optimizer-b2b/user/guide-overview), sandbox reset is **not currently supported**. Resetting or deleting a sandbox that is mapped to Journey Optimizer B2B Edition may result in permanent loss of data in Journey Optimizer B2B Edition and could require provisioning of a new Journey Optimizer B2B Edition instance.
+>* For [Journey Optimizer B2B Edition](https://experienceleague.adobe.com/en/docs/journey-optimizer-b2b/user/guide-overview) or [Marketo Optimizer](https://experienceleague.adobe.com/en/docs/marketo-optimizer/user/guide-overview), sandbox reset is **not currently supported**. Resetting or deleting a sandbox that is mapped to Journey Optimizer B2B Edition or Marketo Optimizer may result in permanent loss of data and could require provisioning of a new Journey Optimizer B2B Edition or Marketo Optimizer instance.
 
 ### Delete audience compositions
 

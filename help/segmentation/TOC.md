@@ -5,7 +5,22 @@ breadcrumb-title: Segmentation Service Guide
 user-guide-description: Build audiences from your Real-Time Customer Profile data using Adobe Experience Platform generated segment definitions or external sources.
 feature: Segments
 role: User
-nudge: true
+autotag-review: '2026-11-05T18:52:01.491Z'
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+feature_v2:
+  - id: b1c2d3e4-1001-4001-9001-100000000001
+    internal-label: Customer audiences
+subfeature_v2:
+  - id: f0c9f224-75f2-4864-8de6-859ae7856690
+    internal-label: Segment match
+role_v2:
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+topic_v2:
+  - id: ff2b9b37-92e0-45fc-b853-379d44c08c89
+    internal-label: Audience segmentation
 ---
 
 # Adobe Experience Platform Segmentation Service {#segmentation}
@@ -31,10 +46,12 @@ nudge: true
     - [Audience dashboard](ui/audience-dashboard.md)
     - [Audience Portal](ui/audience-portal.md)
     - [Audience Composition](ui/audience-composition.md)
+    - {hide-from-toc} [Deduplicate operator](ui/deduplicate.md)
+    - {hide-from-toc} [Payload Rank and Payload Exclude operators](ui/payload-rank-exclude.md)
     - {hide-from-toc} [Audience Composition enhancements](ui/composition-enhancements.md)
+    - [Audience Builder](ui/audience-builder.md)
     - [Segment Builder](ui/segment-builder.md)
-    - {hide-from-toc} [Audience Builder](ui/audience-builder.md)
-    - [Segment Builder (B2B Edition)](https://experienceleague.adobe.com/en/docs/experience-platform/rtcdp/segmentation/audience-builder)
+    - [Audience Builder (B2B Edition)](https://experienceleague.adobe.com/en/docs/experience-platform/rtcdp/segmentation/audience-builder)
     - [Federated Audience Composition](https://experienceleague.adobe.com/en/docs/federated-audience-composition/using/home)
     - {hide-from-toc} [Ignore year time constraint update](ui/ignore-year.md)
     - {hide-from-toc} [Time constraints refactoring](ui/segment-refactoring.md)
@@ -46,8 +63,9 @@ nudge: true
   - [Batch segmentation](methods/batch-segmentation.md)
   - [Streaming segmentation](methods/streaming-segmentation.md)
   - [Edge segmentation](methods/edge-segmentation.md)
+  - [Flexible Batch Schedules](methods/flexible-batch-schedules.md)
   - [Flexible audience evaluation](methods/flexible-audience-evaluation.md)
-  - [Run now evaluation](methods/run-now.md)
+  - [On-demand evaluation](methods/on-demand-evaluation.md)
 - Audience types {#types}
   - [Overview](types/overview.md)
   - [People audiences](types/people-audiences.md)

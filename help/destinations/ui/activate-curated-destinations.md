@@ -3,29 +3,25 @@ title: Activate audiences to curated destinations based on LiveRamp identifiers
 type: Tutorial
 description: Learn how to activate audiences from Adobe Experience Platform to connected TV and audio destinations, and other integrations using the LiveRamp RampID.
 exl-id: 37e5bab9-588f-40b3-b65b-68f1a4b868f1
-TQID: https://experienceleague.adobe.com/LRtQCSf7MikWim6l2TbHpBN1ieTSlDhUJs-cjkxSFZE
+TQID: 'https://experienceleague.adobe.com/LRtQCSf7MikWim6l2TbHpBN1ieTSlDhUJs-cjkxSFZE'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
@@ -70,7 +66,7 @@ This article explains the workflow required to activate audiences from [!DNL Rea
 
 You activate audiences to connected TV and audio destinations by going through a two-step process, and by using the [LiveRamp - Onboarding](../catalog/advertising/liveramp-onboarding.md) and the [LiveRamp - Distribution](../catalog/advertising/liveramp-distribution.md) destinations, as shown in the image below.
 
-![Diagram showing the workflow for activating audiences from Real-Time CDP to curated destinations, through LiveRamp.](../assets/ui/activate-curated-destinations-liveramp/workflow-diagram.png){width="1920" zoomable="yes"}
+![Diagram showing the workflow for activating audiences from Real-Time CDP to curated destinations, through LiveRamp.](../assets/ui/activate-curated-destinations-liveramp/workflow-diagram.png){width="750" zoomable="yes"}
 
 First, you export your audiences from [!DNL Real-Time CDP] to the [[!DNL LiveRamp - Onboarding]](../catalog/advertising/liveramp-onboarding.md) destination, as CSV files.
 
@@ -92,7 +88,7 @@ The first thing that you must do to activate your audiences to curated destinati
 
 You do this by using the **[!DNL LiveRamp - Onboarding]** destination.
 
-![Experience Platform UI image showing the LiveRamp - Onboarding destination card](../assets/ui/activate-curated-destinations-liveramp/liveramp-onboarding-catalog.png)
+![Experience Platform UI image showing the LiveRamp - Onboarding destination card](../assets/ui/activate-curated-destinations-liveramp/liveramp-onboarding-catalog.png){width="500" zoomable="yes"}
 
 To learn how to configure the [!DNL LiveRamp - Onboarding] destination and export your audiences from Experience Platform, read the [[!DNL LiveRamp - Onboarding]](../catalog/advertising/liveramp-onboarding.md) destination documentation.
 
@@ -113,7 +109,7 @@ After you have [validated](../catalog/advertising/liveramp-onboarding.md#exporte
 
 You activate the audiences (exported in [step 1](#onboarding)) by using the **[!DNL LiveRamp - Distribution]** destination.
 
-![Experience Platform UI image showing the LiveRamp - Distribution destination card](../assets/ui/activate-curated-destinations-liveramp/liveramp-distribution-catalog.png)
+![Experience Platform UI image showing the LiveRamp - Distribution destination card](../assets/ui/activate-curated-destinations-liveramp/liveramp-distribution-catalog.png){width="500" zoomable="yes"}
 
 To learn how to configure the **[!DNL LiveRamp - Distribution]** destination and activate the audiences which you exported in [step 1](#onboarding), read the [[!DNL LiveRamp - Distribution]](../catalog/advertising/liveramp-distribution.md) destination documentation.
 
@@ -129,7 +125,7 @@ When you configure the **[!DNL LiveRamp - Distribution]** destination, you must 
 ><br>
 >Example: `LiveRamp - Roku`.
 
-![Experience Platform UI screenshot showing multiple LiveRamp destinations.](../assets/ui/activate-curated-destinations-liveramp/liveramp-naming.png)
+![Experience Platform UI screenshot showing multiple LiveRamp destinations.](../assets/ui/activate-curated-destinations-liveramp/liveramp-naming.png){width="750" zoomable="yes"}
 
 ## Exported data / Validate data export {#exported-data}
 

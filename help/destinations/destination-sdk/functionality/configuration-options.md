@@ -1,7 +1,19 @@
 ---
-description: The destinations service in Adobe Experience Platform uses configuration endpoints for several components that build up the destinations functionality. Learn how these components combined allow Experience Platform to connect to destination partners, send custom messages, and activate profile data across the digital ecosystem.
+description: Learn how Destination SDK configuration endpoints let Experience Platform connect to destinations, send messages, and activate profile data.
 title: Configuration options in Destination SDK
 exl-id: 8890c70a-cdb9-4b9d-aa81-affe72b1fdc5
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # Configuration options in Destination SDK
 
@@ -13,7 +25,7 @@ The diagram below shows a high-level overview of the components that you can con
 
 >[!BEGINSHADEBOX]
 
-![Diagram showing the Destination SDK components, configuration endpoints, and the operations supported by them.](../assets/functionality/destination-sdk-components-diagram.png){zoomable="yes"}
+![Diagram showing the Destination SDK components, configuration endpoints, and the operations supported by them.](../assets/functionality/destination-sdk-components-diagram.png){width="750" zoomable="yes"}
 
 >[!ENDSHADEBOX]
 
@@ -37,7 +49,7 @@ This configuration endpoint contains basic and advanced information about your d
 See the documentation below for details about each of the destination configuration components. You can configure the functionalities described below via the [destinations endpoint](../authoring-api/destination-configuration/create-destination-configuration.md).
 
 * [Customer authentication configuration](destination-configuration/customer-authentication.md): Select the authentication mechanism that Experience Platform should use to connect to your destination. This configuration generates the [Configure new destination](../../ui/connect-destination.md) page in the Experience Platform user interface, where users connect Experience Platform to the accounts they have with your destination.
-* [OAuth2 authorization](destination-configuration/oauth2-authorization.md): Learn about all the [!DNL OAuth2] authentication flows supported by Destination SDK, and get instructions to set up [!DNL OAuth2] authentication for your destination..
+* [OAuth2 authorization](destination-configuration/oauth2-authorization.md): Learn about all the [!DNL OAuth2] authentication flows supported by Destination SDK, and get instructions to set up [!DNL OAuth2] authentication for your destination.
 * [Customer data fields](destination-configuration/customer-data-fields.md): Learn how to create input fields in the Experience Platform UI that allow your users to specify various information relevant to how to connect and export data to your destination.
 * [UI attributes](destination-configuration/ui-attributes.md): Learn how to configure the UI attributes, such as the documentation link, the destination card category, and the destination connection type and frequency, for destinations built with Destination SDK.
 * [Schema configuration](destination-configuration/schema-configuration.md): Learn how to define your destination's target schema to which users can map profile attributes and identities.

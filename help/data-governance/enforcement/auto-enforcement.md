@@ -4,22 +4,16 @@ solution: Experience Platform
 title: Automatic Policy Enforcement
 description: This document covers how data usage policies are automatically enforced when activating audiences to destinations in Experience Platform.
 exl-id: c6695285-77df-48c3-9b4c-ccd226bc3f16
-TQID: https://experienceleague.adobe.com/xkwhhIyDzAEnxKJKzsEdtW6E1OTX4PfnWmlpz0tcG9s
+TQID: 'https://experienceleague.adobe.com/xkwhhIyDzAEnxKJKzsEdtW6E1OTX4PfnWmlpz0tcG9s'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -82,6 +76,8 @@ When an audience is first activated, [!DNL Policy Service] checks for applicable
 Data lineage plays a key role in how policies are enforced in Experience Platform. In general terms, data lineage refers to the origin of a set of data, and what happens to it (or where it moves) over time.
 
 In the context of Data Governance, lineage enables data usage labels to propagate from schemas to downstream services that consume their data, such as Real-Time Customer Profile and Destinations. This allows policies to be evaluated and enforced at several key points in the data's journey through Experience Platform, and provides context to data consumers as to why a policy violation occurred.
+
+Computed attributes inherit data usage labels from the source fields and datasets used to define them. These inherited labels contribute to automatic policy enforcement when computed attributes are used in audiences or configured as projected attributes for a destination. For more information, see [how data usage labels are applied to computed attributes](https://experienceleague.adobe.com/en/docs/experience-platform/profile/computed-attributes/faq#how-are-data-usage-labels-applied-on-computed-attributes).
 
 In Experience Platform, policy enforcement is concerned with the following lineage:
 

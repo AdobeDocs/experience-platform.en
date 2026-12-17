@@ -2,24 +2,16 @@
 title: Audience Portal Overview
 description: Learn how to use Audience Portal to view, manage, and create audiences within Adobe Experience Platform.
 exl-id: 505ac22e-05f3-423a-a9a0-7f3470af8945
-TQID: https://experienceleague.adobe.com/AdgwAOdeq25AQrvZhbI7dgmYKG-BYBl5IWL3CAzn49Q
+TQID: 'https://experienceleague.adobe.com/AdgwAOdeq25AQrvZhbI7dgmYKG-BYBl5IWL3CAzn49Q'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: b1c2d3e4-1001-4001-9001-100000000001
+    internal-label: Customer audiences
 subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
   - id: f0c9f224-75f2-4864-8de6-859ae7856690
-    internal-label: Segment Match
+    internal-label: Segment match
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -47,7 +39,7 @@ Within Audience Portal, you can accomplish the following tasks:
   - [View a summary about your audience](#audience-summary)
 - [Enable your audiences for scheduled segmentation](#scheduled-segmentation)
 - [Create an audience](#create-audience)
-  - [Use Segment Builder to create an audience](#segment-builder)
+  - [Use Audience Builder to create an audience](#segment-builder)
   - [Use Audience Composition to create an audience](#audience-composition)
   - [Use Federated Audience Composition to create an audience using data from your existing data warehouse](#fac)
   - [Use Data Distiller to create an audience](#data-distiller)
@@ -81,7 +73,7 @@ Next to each audience is an ellipsis icon. Selecting this displays a list of ava
 
 | Action | Origins | Description |
 | ------ | ------- | ----------- |
-| [!UICONTROL Edit] | Segmentation Service | Opens Segment Builder to edit your audience. Please note that if your audience was created through the API, you will **not** be able to edit it using Segment Builder. For more information on using Segment Builder, please read the [Segment Builder UI guide](./segment-builder.md). |
+| [!UICONTROL Edit] | Segmentation Service | Opens Audience Builder to edit your audience. Please note that if your audience was created through the API, you will **not** be able to edit it using Audience Builder. For more information on using Audience Builder, please read the [Audience Builder UI guide](./audience-builder.md). |
 | [!UICONTROL Open composition] | Audience composition | Opens the Audience composition to see your audience. For more information on Audience composition, please read the [audience composition UI guide](./audience-composition.md). |
 | [!UICONTROL Activate to destination] | Segmentation Service | Activates the audience to a destination. For more detailed information on activating an audience to a destination, please read the [activation overview](../../destinations/ui/activation-overview.md). |
 | [!UICONTROL Share with partners] | Audience composition, Custom upload, Segmentation Service | Shares your audience with other Experience Platform users. For more information on this feature, please read the [Segment Match overview](./segment-match/overview.md). |
@@ -92,7 +84,7 @@ Next to each audience is an ellipsis icon. Selecting this displays a list of ava
 | [!UICONTROL Publish] | Custom upload, Segmentation Service | Publishes the selected audience. For more information on lifecycle status management, please read the [lifecycle state section of the Segmentation FAQ](../faq.md#lifecycle-states). |
 | [!UICONTROL Deactivate] | Custom upload, Segmentation Service | Deactivates the selected audience. Please note that in order to deactivate an audience, it **cannot** be activated in **any** destination (including non-Experience Platform destinations) or be part of **any** other audiences. For more information on lifecycle status management, please read the [lifecycle state section of the Segmentation FAQ](../faq.md#lifecycle-states). |
 | [!UICONTROL Delete] | Audience composition, Custom upload, Segmentation Service | Deletes the selected audience. Audiences that are used in downstream destinations or are dependents in other audiences **cannot** be deleted. For more information on audience deletion, please read the [segmentation FAQ](../faq.md#lifecycle-states). |
-| [!UICONTROL Add to package] | Audience composition, Custom upload, Segmentation Service | Moves the audience between sandboxes. For more information on this feature, please read the [sandbox tooling guide](../../sandboxes/ui/sandbox-tooling.md). |
+| [!UICONTROL Add to package] | Audience composition, Custom upload, Federated Audience Composition, Segmentation Service | Moves the audience between sandboxes. For more information on this feature, please read the [sandbox tooling guide](../../sandboxes/ui/sandbox-tooling.md). |
 
 >[!IMPORTANT]
 >
@@ -257,9 +249,9 @@ When you apply bulk actions to audiences, the following conditions apply:
 
 Flexible audience evaluation lets you run a segmentation job on demand. You can select up to a maximum of 20 audiences for flexible audience evaluation. To learn more about flexible audience evaluation, read the [flexible audience evaluation guide](../methods/flexible-audience-evaluation.md).
 
-#### Run now evaluation {#run-now}
+#### On-demand evaluation {#on-demand-evaluation}
 
-Run now evaluation lets you immediately evaluate an audience to a destination. To learn more about run now evaluation, read the [run now evaluation guide](../methods/run-now.md). 
+On-demand evaluation lets you immediately evaluate an audience to a destination. To learn more about on-demand evaluation, read the [on-demand evaluation guide](../methods/on-demand-evaluation.md). 
 
 ## Audience details {#audience-details}
 
@@ -273,9 +265,9 @@ The audience details page appears. On the top, there is a summary of the audienc
 
 The **[!UICONTROL Audience summary]** section provides information such as the ID, name, description, origin, and details of the attributes. 
 
-Additionally, you are given the option to begin a run now evaluation, activate the audience to a destination, apply access labels, or edit/update the audience. 
+Additionally, you are given the option to begin an on-demand evaluation, activate the audience to a destination, apply access labels, or edit/update the audience. 
 
-Selecting **[!UICONTROL Run now]** lets you immediately activate the audience to a destination on demand. For more information on run now evaluation, read the [run now evaluation guide](/help/segmentation/methods/run-now.md).
+Selecting **[!UICONTROL Run now]** lets you immediately activate the audience to a destination as required. For more information about on-demand evaluation, read the [on-demand evaluation guide](/help/segmentation/methods/on-demand-evaluation.md).
 
 Selecting **[!UICONTROL Activate to destination]** lets you activate the audience to a destination. For more detailed information on activating an audience to a destination, please read the [activation overview](../../destinations/ui/activation-overview.md).
 
@@ -316,7 +308,7 @@ This button will **not** be selectable in the following situations:
 
 ![The audience details page is shown, with the [!UICONTROL Edit audience] button highlighted.](/help/segmentation/images/ui/audience-portal/audience-details-edit-audience.png)
 
-Selecting **[!UICONTROL Edit audience]** lets you edit your audience in Segment Builder. For more detailed information about using the [!DNL Segment Builder] workspace, please read the [[!DNL Segment Builder] user guide](./segment-builder.md).
+Selecting **[!UICONTROL Edit audience]** lets you edit your audience in Audience Builder. For more detailed information about using the [!DNL Audience Builder] workspace, please read the [[!DNL Audience Builder] user guide](./audience-builder.md).
 
 >[!ENDTABS]
 
@@ -360,13 +352,45 @@ For audiences with an origin of **[!UICONTROL Custom upload]**, the **[!UICONTRO
 >
 >Applying data usage labels to the schema is the best practice. You **cannot** apply a data usage label directly to the audience.
 
-### Activated destinations {#activated-destinations}
+### Destinations {#destinations}
 
-The **[!UICONTROL Activated destinations]** section shows the destinations that this audience is activated for.
+The **[!UICONTROL Destinations]** section shows the last five destinations that this audience is activated for.
 
 >[!NOTE]
 >
-> Destinations are a feature available with [!DNL Adobe Real-Time Customer Data Platform], and allow you to export data to external platforms. For more information on destinations, please read the [destinations overview](../../destinations/home.md). To learn how to activate a segment to a destination, see [activation overview](../../destinations/ui/activation-overview.md).
+> Destinations are a feature available with [!DNL Adobe Experience Platform], and allow you to export data to external platforms. For more information on destinations, please read the [destinations overview](../../destinations/home.md). To learn how to activate a segment to a destination, see [activation overview](../../destinations/ui/activation-overview.md).
+
+## Activated destinations {#activated-destinations}
+
+>[!AVAILABILITY]
+>
+>The activated destinations feature is currently in **beta** and is available upon request. To get this view enabled, contact Adobe Customer Care or your account manager.
+
+To view all the destinations the audience is activated to, select **[!UICONTROL Activated destinations]** within the audience details page.
+
+![The Activated destinations tab is highlighted.](/help/segmentation/images/ui/audience-portal/select-activated-destinations.png)
+
+The activated destinations tab shows a read-only list of the activated destinations for the specified audience, with details including the destination name, destination type, schedule, last dataflow run date, and last dataflow run status. Use this view to see each destination's schedule, recent flow-run history, and status for the audience.
+
+![The Activated destinations page is displayed, showing a list of destinations that the audience has been activated to.](/help/segmentation/images/ui/audience-portal/activated-destinations.png)
+
+| Field | Description |
+| ----- | ----------- |
+| Destination name | The name of the destination. If you select the name of the destination, you can view the activation data for the destination. For more information, read the [destinations details guide](/help/destinations/ui/destination-details-page.md). |
+| Destination | The type of destination. A full list of destination types can be found in the [destinations catalog overview](/help/destinations/catalog/overview.md). |
+| Schedule | The schedule which the audience activates to the destination. |
+| Last Dataflow Run Date | The date that the last dataflow run ran. |
+| Last Dataflow Run Status | The status of the last dataflow run. For more information, read the [destination details guide](/help/destinations/ui/destination-details-page.md). |
+
+Additionally, if you select the ![three dots](/help/images/icons/more.png) next to the destination name, you can see additional details about the recent flow runs and the destination itself.
+
+If you select **[!UICONTROL View Recent Flow Runs]**, the **[!UICONTROL Recent Flow Runs]** popover appears. This popover displays detailed information about recent flow runs for the destination.
+
+![The Recent Flow Runs popover is displayed, showing detailed information about the recent flow runs for the specified destination.](/help/segmentation/images/ui/audience-portal/recent-flow-runs.png)
+
+If you select **[!UICONTROL View Destination Details]**, the destination details popover appears. This popover displays detailed information about the destination.
+
+![The destination details popover is displayed, showing more detailed information about the destination.](/help/segmentation/images/ui/audience-portal/destination-details.png)
 
 ### Profile samples {#profile-samples}
 
@@ -408,6 +432,8 @@ Enabling your audiences for scheduled evaluation can be done using the UI or the
 >[!NOTE]
 >
 >Scheduled evaluation can be enabled for sandboxes with a maximum of five (5) merge policies for [!DNL XDM Individual Profile]. If your organization has more than five merge policies for [!DNL XDM Individual Profile] within a single sandbox environment, you will not be able to use scheduled evaluation.
+>
+>Additionally, enabling scheduled segmentation applies for **both** people-based and account-based audiences.
 
 Schedules can currently only be created using the API. For detailed steps on creating, editing, and working with schedules using the API, please follow the tutorial for evaluating and accessing segmentation results, specifically the section on [scheduled evaluation using the API](../tutorials/evaluate-a-segment.md#scheduled-evaluation).
 
@@ -429,11 +455,11 @@ Selecting **[!UICONTROL Compose audiences]** takes you to Audience Composition. 
 
 ![The Audience Composition workspace is displayed.](/help/segmentation/images/ui/audience-portal/audience-composition.png)
 
-### Segment Builder {#segment-builder}
+### Audience Builder {#segment-builder}
 
-Selecting **[!UICONTROL Build rule]** takes you to Segment Builder. This workspace provides intuitive controls for building and editing segment definitions, such as drag-and-drop tiles used to represent data properties. To learn more about creating segment definitions, please read the [Segment Builder guide](./segment-builder.md)
+Selecting **[!UICONTROL Build rule]** takes you to Audience Builder. This workspace provides intuitive controls for building and editing segment definitions, such as drag-and-drop tiles used to represent data properties. To learn more about creating segment definitions, please read the [Audience Builder guide](./audience-builder.md)
 
-![The Segment Builder workspace is displayed.](/help/segmentation/images/ui/audience-portal/segment-builder.png)
+![The Audience Builder workspace is displayed.](/help/segmentation/images/ui/audience-portal/segment-builder.png)
 
 ### Federated Audience Composition {#fac}
 
@@ -454,7 +480,7 @@ More information about Data Distiller can be found in the [building audiences us
 >[!CONTEXTUALHELP]
 >id="platform_segmentation_importaudience_dataexpiration"
 >title="Data expiration"
->abstract="The number of days that the audience membership will expire. This value can be set from 1 day to 90 days. Once the audience membership expires, evaluation will stop and all the profiles will exit the audience membership. You can refresh the expiration window when there are less than 7 days remaining in audience membership. However, once there are 0 days remaining, you will not be able to refresh the expiration window."
+>abstract="The number of days that the audience membership will expire. This value can be set from 1 day to 3650 days. Once the audience membership expires, evaluation will stop and all the profiles will exit the audience membership. You can refresh the expiration window when there are less than 7 days remaining in audience membership. However, once there are 0 days remaining, you will not be able to refresh the expiration window."
 
 >[!IMPORTANT]
 >
@@ -470,11 +496,13 @@ The **[!UICONTROL Import audience CSV]** workflow appears. You can select a CSV 
 
 >[!NOTE]
 >
->The external generated audience **must** be in CSV format, have a **maximum** of 25 columns, and be less than 1GB.
+>The externally generated audience **must** be in CSV format, have a **maximum** of 26 columns, and be less than or equal to 1 GB.
 >
 >Additionally, you **cannot** use spaces or dashes in the first row or the associated columns of the CSV.
 >
 >For example, the first row's value can be "FirstName" or "First_Name", but it cannot be "First Name" or "First-Name".
+>
+>Your sandbox can contain a **maximum** of 50 externally generated CSV audiences. This limit does **not** include audiences created using Federated Audience Composition.
 
 After selecting the CSV file to import, a list of sample data is shown for this externally generated audience. After confirming that the sample data is correct, select **[!UICONTROL Next]**.
 
@@ -501,7 +529,7 @@ You can also optionally add some extra details to your externally generated audi
 
 >[!NOTE]
 >
->The custom data expiration sets the number of days that profiles will **remain** in the audience membership. After the data expiration is over, the profiles will exit the audience membership. This value can be set from 1 to 90 days.
+>The custom data expiration sets the number of days that profiles will **remain** in the audience membership. After the data expiration is over, the profiles will exit the audience membership. This value can be set from 1 to 3650 days.
 
 After filling in your audience details, select **[!UICONTROL Next]**.
 

@@ -2,30 +2,10 @@
 title: Sandbox Tooling
 description: Seamlessly export and import Sandbox configurations between sandboxes.
 exl-id: f1199ab7-11bf-43d9-ab86-15974687d182
-TQID: https://experienceleague.adobe.com/owHoDUAwNAvbIkMHFb2OOuz3OwaJgBKji6d6Uv4rI-8
+TQID: 'https://experienceleague.adobe.com/owHoDUAwNAvbIkMHFb2OOuz3OwaJgBKji6d6Uv4rI-8'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-  - id: daec7ead-f475-492a-a3b3-02ae08565d6f
-    internal-label: Implementation
-subfeature_v2:
-  - id: b572b7ff-a413-4173-b2b4-d7d3874f1b9b
-    internal-label: Best practices
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: c3d7a45c-ad17-435d-8b71-882abbe8f27e
-    internal-label: Troubleshooting
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: cdd3e38b-fec2-4f39-8b10-83ddaab1ac16
-    internal-label: B2B
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -79,7 +59,7 @@ The table below lists [!DNL Adobe Real-Time Customer Data Platform] objects that
 | Platform | Object | Details |
 | --- | --- | --- |
 | Customer Data Platform | Sources | <ul><li>The source account credentials are not replicated in the target sandbox for security reasons and will be required to be updated manually.</li><li>The source dataflow is copied in a draft status by default.</li></ul> **NOTE:** Currently, sandbox tooling supports only batch-based source dataflows. Streaming-based source dataflows are not supported. |
-| Customer Data Platform | Audiences | <ul><li>Only the **[!UICONTROL Customer Audience]** type **[!UICONTROL Segmentation service]** is supported.</li><li>Existing labels for consent and governance will be copied over in the same import job.</li><li> System will auto select default Merge Policy in target sandbox with same XDM class when checking merge policy dependencies.</li><li>If an existing object with the same name is detected when importing Audiences, Sandbox tooling will always reuse the existing object, to avoid object proliferation.</li></ul> |
+| Customer Data Platform | Audiences | <ul><li>Only the **[!UICONTROL Customer Audience]** type **[!UICONTROL Segmentation service]** or **[!UICONTROL Federated Audience Composition]** are supported.</li><li>Existing labels for consent and governance will be copied over in the same import job.</li><li> System will auto select default Merge Policy in target sandbox with same XDM class when checking merge policy dependencies.</li><li>If an existing object with the same name is detected when importing Audiences, Sandbox tooling will always reuse the existing object, to avoid object proliferation.</li></ul> |
 | Customer Data Platform | Identities | <ul><li>The system will auto-deduplicate Adobe standard identity namespaces when creating in the target sandbox.</li><li>Audiences can only be copied when all attributes in audience rules are enabled in the union schema. The necessary schemas must be moved and enabled for unified profile first.</li></ul> |
 | Customer Data Platform | Schemas/ Field Groups/ Data Types | <ul><li>Existing labels for consent and governance will be copied over in the same import job.</li><li>You have the flexibility to import schemas without the Unified Profile option enabled. The schema relationships edge case are not included in the package.</li><li>If an existing object with the same name is detected when importing Schemas/Field Groups, Sandbox tooling will always reuse the existing object, to avoid object proliferation.</li></ul> |
 | Customer Data Platform | Datasets | Datasets are copied with the unified profile setting disabled by default. |
@@ -406,6 +386,40 @@ Next, import your package to the target sandbox that contains the objects that y
 Once you have identified the target objects that you want to update, select **[!UICONTROL Finish]**.
 
 ![The target objects selected.](../images/ui/sandbox-tooling/add-updated-objects.png)
+
+## Multi-sandbox management {#multi-sandbox-management}
+
+>[!NOTE]
+>
+>Multi-sandbox management currently supports only **schemas** and **datasets**. To promote other object types, such as audiences and journeys, use the package-based sandbox tooling workflow.
+
+Use multi-sandbox management to centrally promote supported objects from a source sandbox, such as a headquarters or authoring sandbox, to multiple target sandboxes in a single workflow. Use this capability when you maintain a shared set of objects in one source sandbox and need to roll the same configuration out to multiple target sandboxes, helping reduce the manual, package-by-package effort of keeping brand-specific, region-specific, or other related sandboxes aligned with a shared headquarters sandbox.
+
+The package-based sandbox tooling workflow described earlier on this page requires you to create, publish, and import a package into each target sandbox individually. Multi-sandbox management lets you select multiple target sandboxes in a single workflow, so you do not need to repeat the export and import steps for each destination.
+
+### Promote a package to sandboxes
+
+For each object and target sandbox, multi-sandbox management automatically resolves required dependencies and recommends whether to create a new object or update an existing one. Before any object is promoted, review a diff preview that summarizes the proposed changes for each target sandbox. Promotion begins only after you approve the preview. All promotion activity is recorded in the audit logs.
+
+To start a multi-sandbox promotion, navigate to **[!UICONTROL Sandboxes]** and select the **[!UICONTROL Packages]** tab. From the list of available packages, select the ellipsis (...) next to the package that you want to promote, then select **[!UICONTROL Promote to sandboxes]**. Alternatively, select **[!UICONTROL Promote to sandboxes]** at the top of the page.
+
+![Sandboxes UI showing the Promote to sandboxes option.](../images/ui/sandbox-tooling/promote-to-sandboxes.png)
+
+Select how you want to promote objects. Select **[!UICONTROL Select existing package]** to promote the contents of an existing package, or select **[!UICONTROL Select objects]** to choose specific schemas and datasets. When you select **[!UICONTROL Select objects]**, use the **[!UICONTROL Schemas]** and **[!UICONTROL Datasets]** tabs to switch between object types. After you select the objects to promote, select **[!UICONTROL Next]**.
+
+![Package selected from list of packages.](../images/ui/sandbox-tooling/promote-to-sandboxes-package.png)
+
+Select the target sandboxes that should receive the package, and then select **[!UICONTROL Next]**.
+
+![Target sandboxes selected from available list.](../images/ui/sandbox-tooling/promote-to-sandboxes-target.png)
+
+Review the proposed changes for each target sandbox. Use the sandbox tabs to switch between target sandboxes and review the objects included in the promotion. Verify whether each object will be created, updated, remain unchanged, or be removed. For objects marked as changed, select **[!UICONTROL Preview]** to review a detailed comparison of the changes between the source and target sandboxes. When you finish reviewing the changes, select **[!UICONTROL Confirm]**.
+
+![Review and confirm objects for the target sandboxes.](../images/ui/sandbox-tooling/promote-to-sandboxes-confirm.png)
+
+Review the promotion status for each target sandbox. Use **[!UICONTROL View details]** to verify the promoted objects and review the promotion results. When all promotion jobs are complete, select **[!UICONTROL Finish]** to return to the Packages workspace.
+
+![Monitor Jobs page showing the promotion status and details for each target sandbox after a multi-sandbox promotion workflow.](../images/ui/sandbox-tooling/promote-to-sandboxes-monitor-jobs.png)
 
 ## Video tutorial
 

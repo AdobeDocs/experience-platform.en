@@ -1,14 +1,48 @@
 ---
 title: Adobe Experience Platform Web SDK Release Notes
 description: The latest release notes for the Adobe Experience Platform Web SDK.
-keywords: Adobe Experience Platform Web SDK;Experience Platform Web SDK;Web SDK;release notes;
 exl-id: efd4e866-6a27-4bd5-af83-4a97ca8adebd
+feature_v2:
+  - id: d5947817-d24b-4ba3-8126-2c3d66e9422b
+    internal-label: Web SDK
+level_v2:
+  - id: e8ccd51f-da0d-4e3b-939b-e30d5ebb1ea5
+    internal-label: Beginner
+autotag-review: '2026-11-05T22:08:57.077Z'
 ---
 
 # Web SDK Release notes
 
 This document covers the release notes for the Adobe Experience Platform Web SDK.
 For the latest release notes on the Web SDK tag extension, see the [Web SDK tag extension release notes](/help/tags/extensions/client/web-sdk/web-sdk-ext-release-notes.md).
+
+## Version 2.37.1 - November 4, 2026
+
+- Fixed an issue where npm installations of Web SDK reported `__VERSION__` instead of the library version in `xdm.implementationDetails.version`, the [`getLibraryInfo`](commands/getlibraryinfo.md) command, Media Analytics tracker metadata, and rule evaluation. The CDN-hosted library and the Web SDK tag extension were not affected.
+
+## Version 2.37.0 - November 2, 2026
+
+- Added the [`advertising.enabled`](commands/configure/advertising.md#enabled) configuration option, which turns off Adobe Advertising at runtime without removing the Advertising component from your build. When set to `false`, Web SDK sends no advertising conversions, adds no advertising IDs to events, loads no advertising scripts or iframes, and does not read or write advertising cookies.
+- Fixed an issue where event history operations from matching rules were not recorded for outgoing events that do not request personalization, such as content card display, interact, and dismiss events. For example, an Adobe Journey Optimizer content card that is disqualified on dismissal now stays hidden after a visitor dismisses it, without a manual `evaluateRulesets` call.
+- Fixed an issue where Web SDK created and stored an Assurance validation client ID even when no Assurance validation session was active.
+- Fixed an issue introduced in version 2.35.0 where [monitoring hooks](monitoring-hooks.md) did not fire for monitors added to `__alloyMonitors` after the Web SDK instance was created. This fix also applies to the Web SDK tag extension's [[!UICONTROL Monitoring hook triggered]](/help/tags/extensions/client/web-sdk/event-types.md#monitoring-hook-triggered) event type.
+
+## Version 2.36.1 - October 14, 2026
+
+- Events sent with [`documentUnloading`](/help/collection/js/commands/sendevent/documentunloading.md) set to `true` now use `keepalive` when they are sent to the `interact` endpoint using `fetch`, such as before an identity is established. This change lets the request finish even if the visitor navigates away from the page. If the browser rejects the `keepalive` request because the page's in-flight `keepalive` data would exceed 64 KB, Web SDK retries it as a standard `fetch` request.
+- Improved debug logging for requests sent using the browser's [`sendBeacon`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon) method, such as `sendEvent` calls with `documentUnloading` set to `true`. Because browsers don't return a response for `sendBeacon` requests, the log no longer shows "Received response with status code 204". It now states that the request was sent using `sendBeacon` and that no response is available. These requests might appear as canceled in browser developer tools if the visitor navigates away from the page.
+- Fixed an issue where event history operations from Adobe Journey Optimizer dropped the `iam.action` field. Inserted events now include this field, so they are recorded in the same event history entry as the matching Web SDK interaction, such as an in-app message `clicked` interaction. Historical rule conditions that filter on an action now count these events correctly.
+
+## Version 2.36.0 - October 7, 2026
+
+- Brand Concierge can now include provided surfaces with a conversation request.
+
+## Version 2.35.1 - September 1, 2026
+
+**Fixes and improvements**
+
+- Inline ES module scripts (`<script type="module">`) in Personalization offers now run as modules. Only executable script types are extracted, and recreated scripts copy only the attributes needed to run correctly.
+- Web SDK now always forwards the Marketo Munchkin cookie (`_mkto_trk`) to the Edge Network so the server can resolve the visitor's Marketo identity. A new Brand Concierge `conversation.transferCookies` option forwards additional first-party cookies into the conversation request `meta.state`.
 
 ## Version 2.35.0 - July 30, 2026
 
@@ -40,7 +74,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 - Added Adobe Advertising `stitchId` to outgoing experience events when Advertising is configured.
 - Improved performance of `sendEvent` commands by removing a block on ID destination processing.
 - Fixed an issue where advertising identity resolution was loading 3rd party scripts and iframes, even when advertising was not configured.
-- Added the ability to read `adobe_mc` identity transfer parameter from the hash (previously was just in the query parameters).
+- Added the ability to read `adobe_mc` identity transfer parameter from the hash (previously in the query parameters).
 - Fixed an issue where `adobe_mc` was unable to be read when URL encoded multiple times.
 - Include XDM on all outgoing Brand Concierge events.
 
@@ -106,7 +140,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 - Fixed an error in the [Media Analytics tracker](commands/getmediaanalyticstracker.md) where the `length` property of the media object incorrectly accepted invalid data types.
 - Improved [identity management](../identity/overview.md) error handling to properly process promise rejections when identity lookup fails.
 - Resolved an issue where personalization content with HTML content items failed to render with an error relating to a missing `renderStatusHandler`.
-- Fixed activity map [URL collection](commands/configure/clickcollectionenabled.md) to properly handle non-HTTP URLs.
+- Fixed Activity Map [URL collection](commands/configure/clickcollectionenabled.md) to properly handle non-HTTP URLs.
 
 **Known issues**
 
@@ -117,7 +151,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 **Fixes and improvements**
 
 - Fixed an issue with in-app messages where the custom styling was not applied correctly.
-- Changed the format of event history. This will cause in-app messages and content cards to be re-shown as the old history data is deleted.
+- Changed the format of event history. This change causes in-app messages and content cards to be re-shown as the old history data is deleted.
 - Fixed an issue where propositions would be reapplied in SPA use cases.
 - Fixed an issue with click tracking on shadow DOM elements.
 
@@ -125,7 +159,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 
 **New features**
 
-- You can now use the Web SDK NPM package to create custom Web SDK builds and select only the library components that you need. This leads to a reduces library size and optimized loading times. See the documentation on how to [create a custom Web SDK build using the NPM package](install/create-custom-build.md).
+- You can now use the Web SDK NPM package to create custom Web SDK builds and select only the library components that you need. This capability leads to a reduced library size and optimized loading times. See the documentation on how to [create a custom Web SDK build using the NPM package](install/create-custom-build.md).
 - The [`getIdentity`](commands/getidentity.md) command now automatically reads the ECID directly from the `kndctr` identity cookie. If you call `getIdentity` with the `ECID` namespace, and there is already an identity cookie, Web SDK no longer makes a request to the Edge Network to get the identity. It now reads the identity from the cookie.
 
 **Fixes and improvements**
@@ -135,7 +169,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 
 ## Version 2.25.0 - January 23, 2025
 
-**Fixed and improvements**
+**Fixes and improvements**
 
 - Added option validation to the `setDebug` command.
 - Added a warning when configuring either an `onBeforeLinkClickSend` function or a download link qualifier when click collection is disabled.
@@ -147,7 +181,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 
 ## Version 2.24.1 - December 6, 2024
 
-**Fixed and improvements**
+**Fixes and improvements**
 
 - Resolved a dependency issue related to [Adobe Experience Platform Rules Engine](https://github.com/adobe/aepsdk-rulesengine-typescript/), which was causing errors in some customer integrations. The Web SDK now requires [Adobe Experience Platform Rules Engine](https://github.com/adobe/aepsdk-rulesengine-typescript/) version 2.0.3 or later.
 
@@ -190,7 +224,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 **Fixes and improvements**
 
 - Removed support for Internet Explorer, reducing the library gzip size by 9%.
-- Fixed an issue where activity map link details were not initialized when the `onInstanceConfigured` monitor hook was called.
+- Fixed an issue where Activity Map link details were not initialized when the `onInstanceConfigured` monitor hook was called.
 - Fixed an issue where cookies destinations were not set to the correct path.
 - Fixed customer issue with call to has.
 - Fixed an issue where an invalid url encoding in the `adobe_mc` parameter caused [sendEvent](commands/sendevent/overview.md) calls to fail.
@@ -262,7 +296,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 
 **Fixes and improvements**
 
-- The Web SDK now encodes the Audience Manager cookie destination values, similar to the [Data Integration Library (DIL)](https://experienceleague.adobe.com/docs/audience-manager/user-guide/dil-api/dil-overview.html).
+- The Web SDK now encodes the Audience Manager cookie destination values, similar to the [Data Integration Library (DIL)](https://experienceleague.adobe.com/en/docs/audience-manager/user-guide/dil-api/dil-overview).
 
 ## Version 2.16.0 - April 25, 2023
 
@@ -295,16 +329,16 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 
 ## Version 2.13.1 - October 13, 2022
 
-- Fixed an issue where visitor migration does not work if window.Visitor is defined after configure. This is especially an issue when running with Adobe Tags.
+- Fixed an issue where visitor migration does not work if window.Visitor is defined after configure. This issue is especially problematic when running with Adobe Tags.
 - Fixed an issue where `device.screenWidth` and `device.screenHeight` were populated as strings in some environments.
 
 ## Version 2.13.0 - September 28, 2022
 
 **New features**
 
-- Added support for Page by Page Full Migration. The Adobe Target profile will now be preserved as a visitor moves between at.js and Web SDK pages.
+- Added support for Page by Page Full Migration. The Adobe Target profile is preserved as a visitor moves between at.js and Web SDK pages.
 - Added configurable support for [high entropy User-Agent Client Hints](../use-cases/client-hints.md).
-- Added support for the [`applyResponse`](commands/applyresponse.md) command. This enables hybrid personalization via the [Edge Network API](https://developer.adobe.com/data-collection-apis/docs/api/).
+- Added support for the [`applyResponse`](commands/applyresponse.md) command. This command enables hybrid personalization via the [Edge Network API](https://developer.adobe.com/data-collection-apis/docs/api/).
 - QA mode links now work across multiple pages.
 
 **Fixes and improvements**
@@ -317,7 +351,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 
 ## Version 2.12.0 - June 29, 2022
 
-- Change the requests to the Edge Network to use the `cluster` cookie location hint as part of the URL. This ensures that users who change their location (e.g. through a VPN or driving with mobile devices, etc) mid session hit the same edge and have the same personalization profile.
+- Change the requests to the Edge Network to use the `cluster` cookie location hint as part of the URL. This change ensures that users who change their location (for example, through a VPN or while driving with a mobile device) mid-session hit the same edge and have the same personalization profile.
 - Stringify configured functions in the getLibraryInfo command response.
 
 ## Version 2.11.0 - June 13, 2022
@@ -348,9 +382,9 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 - Added support for tracking [!DNL control (default)] Adobe Target experiences.
 - Optimized the view-change events for single page applications. The display notification is now included with the view-change event when personalized experiences are rendered.
 - Removed console warning when no `eventType` is present.
-- Fixed an issue where the `propositions` property was only returned from a `sendEvent` command when experiences were requested or retrieved from the cache. The `propositions` property will now always be defined as an array.
+- Fixed an issue where the `propositions` property was only returned from a `sendEvent` command when experiences were requested or retrieved from the cache. The `propositions` property is always defined as an array.
 - Fixed an issue where hidden containers were not shown when there was an error returned from the Edge Network.
-- Fixed an issue where the interact events were not being counted in Adobe Target. This was fixed by adding the view name to the XDM at web.webPageDetails.viewName.
+- Fixed an issue where the interact events were not being counted in Adobe Target. This issue was fixed by adding the view name to the XDM at web.webPageDetails.viewName.
 - Fix broken documentation links in console messages.
 
 ## Version 2.8.0 - January 19, 2022
@@ -373,7 +407,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 
 ## Version 2.6.2 - August 4, 2021
 
-- Fixed an issue where a warning about the deprecation of `result.decisions` (provided by the `sendEvent` command) would be logged to the console even when the `result.decisions` property wasn't being accessed. No warning will be logged when accessing the `result.decisions` property, but the property is still deprecated.
+- Fixed an issue where a warning about the deprecation of `result.decisions` (provided by the `sendEvent` command) would be logged to the console even when the `result.decisions` property wasn't being accessed. No warning is logged when accessing the `result.decisions` property, but the property is still deprecated.
 
 ## Version 2.6.1 - July 29, 2021
 
@@ -386,7 +420,7 @@ For the latest release notes on the Web SDK tag extension, see the [Web SDK tag 
 ## Version 2.5.0 - June 2021
 
 - Added support for redirect personalization offers.
-- Automatically collected viewport widths and heights that are negative values will no longer be sent to the server.
+- Automatically collected viewport widths and heights that are negative values are no longer sent to the server.
 - When an event is canceled by returning `false` from an `onBeforeEventSend` callback, a message is now logged.
 - Fixed an issue where specific pieces of XDM data intended for a single event was included across multiple events.
 

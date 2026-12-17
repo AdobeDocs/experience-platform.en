@@ -1,9 +1,21 @@
 ---
 title: Reddit Custom Audience
 description: Reddit Ads connect brands to people who are actively exploring their passions and problems in real time. By pairing high-intent, community-driven conversations with flexible ad formats and robust targeting, Reddit Ads help advertisers reach engaged audiences, drive performance outcomes, and learn directly from the communities that shape culture online. This guide is for advertisers and media teams using Adobe Experience Platform to send audiences to Reddit Ads. It covers what you need to connect your accounts, map identities, and activate audiences.
-last-substantial-update: 2026-03-31
+last-substantial-update: 2026-03-31T00:00:00.000Z
 exl-id: bcce02bd-d508-47a0-8f5c-bf162db1859d
 badgeBeta: label="Beta" type="Informative"
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # [!DNL Reddit Custom Audience] connection {#reddit-custom-audience-connection}
 
@@ -15,7 +27,7 @@ This guide is for advertisers and media teams using [!DNL Adobe Experience Platf
 
 >[!IMPORTANT]
 >
->This destination connector and documentation page are created and maintained by the [!DNL Reddit] team. For any inquiries or update requests, contact them directly at <adsapi-partner-support@reddit.com>.
+>This destination connector and documentation page are created and maintained by the [!DNL Reddit] team. For any inquiries or update requests, [contact Reddit](https://support.reddithelp.com/hc/en-us/requests/new?ticket_form_id=50388520825236) directly.
 
 ## Use cases {#use-cases}
 
@@ -89,17 +101,17 @@ To connect to this destination, follow the steps described in the [destination c
 
 To authenticate to the destination, fill in the required fields and select **[!UICONTROL Connect to destination]**.
 
-![The Reddit Custom Audience destination authentication screen showing fields required to connect.](../../assets/catalog/advertising/redditcustomaudience/configure_new_destination_fields.png)
+![The Reddit Custom Audience destination authentication screen showing fields required to connect.](../../assets/catalog/advertising/redditcustomaudience/configure_new_destination_fields.png){width="750" zoomable="yes"}
 
 You are redirected to sign in with [!DNL Reddit]. After reviewing the requested permissions, select **[!UICONTROL Allow]** so that [!DNL Experience Platform] can create audiences and update membership on behalf of your ad account.
 
-![The Reddit OAuth permission screen.](../../assets/catalog/advertising/redditcustomaudience/reddit_oauth.png)
+![The Reddit OAuth permission screen.](../../assets/catalog/advertising/redditcustomaudience/reddit_oauth.png){width="750" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![The Reddit Custom Audience destination details screen.](../../assets/catalog/advertising/redditcustomaudience/reddit_account_details.png)
+![The Reddit Custom Audience destination details screen.](../../assets/catalog/advertising/redditcustomaudience/reddit_account_details.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Name]**: A name by which you recognize this destination.
 * **[!UICONTROL Description]**: A description that helps you identify this destination.
@@ -131,7 +143,7 @@ The following target identity namespaces must be mapped depending on the use cas
 
 You must map at least one of the identities.
 
-![The identity mapping screen showing source and target fields configured for Reddit Custom Audience.](../../assets/catalog/advertising/redditcustomaudience/mapping.png)
+![The identity mapping screen showing source and target fields configured for Reddit Custom Audience.](../../assets/catalog/advertising/redditcustomaudience/mapping.png){width="750" zoomable="yes"}
 
 ## Exported data / Validate data export {#exported-data}
 
@@ -139,7 +151,7 @@ After activating your audiences, you can see them in your [!DNL Reddit] Ads Mana
 
 Audiences newly created in [!DNL Reddit] appear in a pending state. Once your dataflow runs and profiles are exported, [!DNL Reddit] matches the profiles against [!DNL Reddit] users. Once data is processed, the audience status changes to **[!UICONTROL Valid]**. Audience size must reach [1,000 users or more](https://ads-api.reddit.com/docs/v3/manage-customer-lists) to be considered valid. Audiences that do not meet the required size are shown as **[!UICONTROL Invalid]**.
 
-![The Reddit Ads Manager showing an exported audience and its status.](../../assets/catalog/advertising/redditcustomaudience/see_audience_in_reddit.png)
+![The Reddit Ads Manager showing an exported audience and its status.](../../assets/catalog/advertising/redditcustomaudience/see_audience_in_reddit.png){width="750" zoomable="yes"}
 
 The following is an example of the payload sent to [!DNL Reddit]:
 

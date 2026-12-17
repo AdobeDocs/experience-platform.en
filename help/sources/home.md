@@ -4,24 +4,15 @@ solution: Experience Platform
 title: Source Connectors Overview
 description: Adobe Experience Platform allows data to be ingested from external sources while providing you with the ability to structure, label, and enhance incoming data using Experience Platform services. You can ingest data from a variety of sources such as Adobe applications, cloud-based storage, databases, and many others.
 exl-id: efdbed4d-5697-43ef-a47a-a8bcf0f13237
-TQID: https://experienceleague.adobe.com/V-4eFafnVuOwDnYpLjkxnFTznwbqb4usTiPyPv6j60M
+TQID: 'https://experienceleague.adobe.com/V-4eFafnVuOwDnYpLjkxnFTznwbqb4usTiPyPv6j60M'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
   - id: e08599ea-8888-4294-ba74-3ba0a7762a46
-    internal-label: Data collection
-subfeature_v2:
+    internal-label: Data collection tags
   - id: abc02dd6-664f-446a-9aaa-675bc0f2fe4a
     internal-label: Sources
-  - id: acc16deb-1d7f-4ec9-9ce3-6cdf355afde6
-    internal-label: XDM
-  - id: ae2cba0e-54f2-464b-a3b3-ad371e8a886a
-    internal-label: Catalog
-  - id: d1a87129-ba05-4f15-98b1-233618f1774a
-    internal-label: Data ingestion
   - id: de9975b2-c43a-4287-9698-4f4cad92b83f
     internal-label: Schemas
 role_v2:
@@ -49,6 +40,31 @@ With Experience Platform, you can centralize data you collect from disparate sou
 <div id="recs-overview-body-4"></div>
 <div id="recs-overview-body-5"></div>
 <div id="recs-overview-body-6"></div>
+
+## Start with sources {#start-with-sources}
+
+Choose your source, then follow its connection and dataflow tutorials. For a cloud storage example, use the following tutorials.
+
+- [Browse the sources catalog](#sources-catalog).
+- [Configure a batch cloud storage dataflow in the UI](/help/sources/tutorials/ui/dataflow/batch/cloud-storage.md).
+- [Create a cloud storage dataflow using the API](/help/sources/tutorials/api/collect/cloud-storage.md).
+
+## Manage and monitor sources {#manage-and-monitor-sources}
+
+Use the following guides to manage existing dataflows, monitor ingestion, and troubleshoot issues.
+
+- [Manage sources dataflows in the UI](/help/sources/tutorials/ui/manage.md).
+- [Monitor batch dataflows in the UI](/help/sources/tutorials/ui/monitor.md).
+- [Monitor streaming dataflows in the UI](/help/sources/tutorials/ui/monitor-streaming.md).
+- [Monitor dataflows using the API](/help/sources/tutorials/api/monitor.md).
+- [Find answers in the sources troubleshooting guide](/help/sources/troubleshooting.md).
+
+## Build a source connector {#build-a-source-connector}
+
+Use the existing SDK guides for instructions on creating and documenting your own source connector.
+
+- [Read the Batch SDK overview](/help/sources/sources-sdk/overview.md).
+- [Get started with Streaming SDK](/help/sources/sources-sdk/streaming/getting-started.md).
 
 >[!BEGINSHADEBOX]
 
@@ -113,6 +129,9 @@ You can use the following sources to ingest advertising data to Experience Platf
 | --- | --- | --- |
 | [[!DNL Google Ads]](connectors/advertising/ads.md) | Batch | Azure |
 | [[!DNL Meta Ads]](connectors/advertising/meta-ads.md) | Batch | Azure |
+| [[!DNL Pinterest Ads]](connectors/advertising/pinterest-ads.md) | Batch | Azure |
+| [[!DNL Snapchat Ads]](/help/sources/connectors/advertising/snapchat-ads.md) | Batch | Azure |
+| [[!DNL TikTok Ads]](connectors/advertising/tiktok-ads.md) | Batch | Azure |
 
 {style="table-layout:auto"}
 
@@ -221,6 +240,7 @@ You can use the following sources to ingest data and identity partner data to Ex
 | [[!DNL Acxiom Prospecting Data Import]](connectors/data-partners/acxiom-prospecting-data-import.md) | Batch | Azure |
 | [[!DNL Algolia User Profiles]](connectors/data-partners/algolia-user-profiles.md) | Batch | Azure |
 | [[!DNL Bombora Intent]](connectors/data-partners/bombora.md) | Batch | Azure |
+| [Demandbase](/help/sources/connectors/data-partners/demandbase-b2b.md) | Batch | Azure |
 | [[!DNL Demandbase Intent]](connectors/data-partners/demandbase.md) | Batch | Azure |
 | [[!DNL Merkury Enterprise Identity Resolution]](connectors/data-partners/merkury.md) | Batch | Azure |
 
@@ -255,6 +275,7 @@ You can use the following sources to ingest loyalty data to Experience Platform.
 | Source | Ingestion type | Cloud |
 | --- | --- | --- |
 | [[!DNL Capillary Streaming Events]](connectors/loyalty/capillary.md) | Streaming | Azure |
+| [[!DNL Kobie Streaming Events]](connectors/loyalty/kobie-streaming.md) | Streaming | Azure |
 | [[!DNL LAVA]](connectors/loyalty/lava.md) | Streaming | Azure |
 | [[!DNL Talon.One]](connectors/loyalty/talon-one.md) | Batch, Streaming | Azure |
 

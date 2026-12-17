@@ -3,25 +3,19 @@ title: Magnite Real-Time destination connection
 description: Use this destination to deliver Adobe CDP audiences to the Magnite Streaming platform in real-time.
 last-substantial-update: 2024-11-18T00:00:00.000Z
 exl-id: 4e08a14b-6800-41e1-95a5-826a6241144d
-TQID: https://experienceleague.adobe.com/y6-AjTkjrUj1gm4mIAWt30eenxTcpagugU29UW0iP40
+TQID: 'https://experienceleague.adobe.com/y6-AjTkjrUj1gm4mIAWt30eenxTcpagugU29UW0iP40'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -115,7 +109,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 To authenticate to the destination, fill in the required fields and select **[!UICONTROL Connect to destination]**.
 
-![destination configuration auth fields unfilled](../../assets/catalog/advertising/magnite/destination-realtime-config-auth-unfilled.png)
+![destination configuration auth fields unfilled](../../assets/catalog/advertising/magnite/destination-realtime-config-auth-unfilled.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Username]**: The username supplied to you by [!DNL Magnite].
 * **[!UICONTROL Password]**: The password supplied to you by [!DNL Magnite].
@@ -132,11 +126,11 @@ To configure details for the destination, fill in the required and optional fiel
 >
 >The company name must be a string which matches the name of the Amazon S3 delivery bucket you have configured with Magnite and set up in the [authenticate to destination](#authenticate) step. The supported characters include 'a-z', 'A-Z', '0-9', '-'(dash), or '_'(underscore).
 
-![destination configuration auth fields filled](../../assets/catalog/advertising/magnite/destination-realtime-config-auth-filled.png)
+![destination configuration auth fields filled](../../assets/catalog/advertising/magnite/destination-realtime-config-auth-filled.png){width="750" zoomable="yes"}
 
 Once done, select the **[!UICONTROL Create]** button.
 
-![Optional governance policy and enforcement actions](../../assets/catalog/advertising/magnite/destination-realtime-config-grouping-policy.png)
+![Optional governance policy and enforcement actions](../../assets/catalog/advertising/magnite/destination-realtime-config-grouping-policy.png){width="750" zoomable="yes"}
 
 ### Enable alerts {#enable-alerts}
 
@@ -163,11 +157,11 @@ The next step is mapping source identifiers to the Magnite device_id identifier.
 
 This example using the Real-Time destination shows a row that contains a generic deviceId source identifier mapped to the Magnite device_id target field. When you're with the mappings, select [!UICONTROL Next].
 
-![Map desired data fields to the device_ID field](../../assets/catalog/advertising/magnite/destination-realtime-active-audience-field-mapping.png)
+![Map desired data fields to the device_ID field](../../assets/catalog/advertising/magnite/destination-realtime-active-audience-field-mapping.png){width="750" zoomable="yes"}
 
 Be sure to set Mapping IDs to all activated audiences, or set NONE if no Mapping ID is present.
 
-![Be sure to set Mapping IDs to all activated audiences, or set NONE if no Mapping ID is present](../../assets/catalog/advertising/magnite/destination-realtime-active-audience-mappingid.png)
+![Be sure to set Mapping IDs to all activated audiences, or set NONE if no Mapping ID is present](../../assets/catalog/advertising/magnite/destination-realtime-active-audience-mappingid.png){width="750" zoomable="yes"}
 
 You must now configure a Start date (mandatory), an End date (optional), and a Mapping ID for each audience.
 
@@ -179,7 +173,7 @@ You must now configure a Start date (mandatory), an End date (optional), and a M
 
 Select **[!UICONTROL Next]** and finalize the activation flow.
 
-![Select next and finalize activation flow.](../../assets/catalog/advertising/magnite/destination-realtime-active-audience-review.png)
+![Select next and finalize activation flow.](../../assets/catalog/advertising/magnite/destination-realtime-active-audience-review.png){width="750" zoomable="yes"}
 
 ## Exported data / Validate data export {#exported-data}
 

@@ -3,27 +3,19 @@ title: Mailchimp Tags
 description: Use the Mailchimp Tags destination to export your account data and activate it within Mailchimp to engage with contacts.
 last-substantial-update: 2024-02-20T00:00:00.000Z
 exl-id: 0f278ca8-4fcf-4c47-b538-9cffa45a3d90
-TQID: https://experienceleague.adobe.com/SFi-iRtH-kYhoyDdE1AteuZGeMirZFVloPdULmVTatM
+TQID: 'https://experienceleague.adobe.com/SFi-iRtH-kYhoyDdE1AteuZGeMirZFVloPdULmVTatM'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
-  - id: e5ae22e3-a3b0-46ed-804f-9abf1bbe3e74
-    internal-label: Guardrails
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
@@ -161,7 +153,7 @@ To authenticate to the destination, fill in the required fields below and select
 
 {style="table-layout:auto"}
 
-![Experience Platform UI screenshot showing how to authenticate.](../../assets/catalog/email-marketing/mailchimp-tags/authenticate-destination.png)
+![Experience Platform UI screenshot showing how to authenticate.](../../assets/catalog/email-marketing/mailchimp-tags/authenticate-destination.png){width="750" zoomable="yes"}
 
 If the details provided are valid, the UI displays a **[!UICONTROL Connected]** status with a green check mark. You can then proceed to the next step.
 
@@ -169,7 +161,7 @@ If the details provided are valid, the UI displays a **[!UICONTROL Connected]** 
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Experience Platform UI screenshot showing the destination details.](../../assets/catalog/email-marketing/mailchimp-tags/destination-details.png)
+![Experience Platform UI screenshot showing the destination details.](../../assets/catalog/email-marketing/mailchimp-tags/destination-details.png){width="500" zoomable="yes"}
 
 | Field | Description |
 | --- | --- |
@@ -204,11 +196,11 @@ To correctly map your XDM fields to the [!DNL Mailchimp Tags] destination fields
 1. In the **[!UICONTROL Mapping]** step, select **[!UICONTROL Add new mapping]**. You will see a new mapping row on the screen.
 1. In the **[!UICONTROL Select source field]** window, choose **[!UICONTROL Select identity namespace]** and select the `Email` identity namespace.
 
-    ![Experience Platform UI screenshot with Source field as Email from the identity namespace.](../../assets/catalog/email-marketing/mailchimp-tags/source-field.png)
+    ![Experience Platform UI screenshot with Source field as Email from the identity namespace.](../../assets/catalog/email-marketing/mailchimp-tags/source-field.png){width="750" zoomable="yes"}
 
 1. In the **[!UICONTROL Select target field]** window, choose **[!UICONTROL Select identity namespace]** and select the `Email` identity namespace.
 
-    ![Experience Platform UI screenshot with Target field as Email from the identity namespace.](../../assets/catalog/email-marketing/mailchimp-tags/target-field.png)
+    ![Experience Platform UI screenshot with Target field as Email from the identity namespace.](../../assets/catalog/email-marketing/mailchimp-tags/target-field.png){width="750" zoomable="yes"}
 
     The mappings between your XDM profile schema and [!DNL Mailchimp Tags] will be as below:
     
@@ -217,7 +209,7 @@ To correctly map your XDM fields to the [!DNL Mailchimp Tags] destination fields
     |`IdentityMap: Email`|`Identity: Email`| Yes |
 
     An example with the completed mappings is shown below:
-    ![Experience Platform UI screenshot example showing field mappings.](../../assets/catalog/email-marketing/mailchimp-tags/mappings.png)
+    ![Experience Platform UI screenshot example showing field mappings.](../../assets/catalog/email-marketing/mailchimp-tags/mappings.png){width="750" zoomable="yes"}
 
 When you have finished providing the mappings for your destination connection, select **[!UICONTROL Next]**.
 
@@ -226,7 +218,7 @@ When you have finished providing the mappings for your destination connection, s
 To validate that you have correctly set up the destination, follow the steps below:
 
 1. Go to your [[!DNL Mailchimp]](https://login.mailchimp.com/) account. Then navigate to the **[!DNL Audience]** > **[!DNL All Contacts]** page and check if the contacts from the audience have been added and contacts within the audience have been updated with the audience name.
-![Mailchimp UI screenshot showing the Audience page.](../../assets/catalog/email-marketing/mailchimp-tags/contacts.png)
+![Mailchimp UI screenshot showing the Audience page.](../../assets/catalog/email-marketing/mailchimp-tags/contacts.png){width="500" zoomable="yes"}
 
 ## Data usage and governance {#data-usage-governance}
 

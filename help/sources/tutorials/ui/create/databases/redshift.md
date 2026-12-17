@@ -3,18 +3,10 @@ title: Connect AWS Redshift To Experience Platform Using The UI
 description: Learn how to connect an AWS Redshift account to Experience Platform using the sources UI.
 badgeUltimate: label="Ultimate" type="Positive"
 exl-id: 4faf3200-673b-4a20-8f94-d049e800444b
-TQID: https://experienceleague.adobe.com/FPdemGIDPy-gOInJNktinBaP8PD9e7BmXxtiGR1Fwy8
+TQID: 'https://experienceleague.adobe.com/FPdemGIDPy-gOInJNktinBaP8PD9e7BmXxtiGR1Fwy8'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-  - id: daec7ead-f475-492a-a3b3-02ae08565d6f
-    internal-label: Implementation
-subfeature_v2:
-  - id: b572b7ff-a413-4173-b2b4-d7d3874f1b9b
-    internal-label: Best practices
 role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
@@ -73,9 +65,13 @@ To create a new account, select **[!UICONTROL New account]** and then provide a 
 
 ### Connect to Experience Platform on Azure {#azure}
 
-To connect your [!DNL AWS Redshift] account to Experience Platform on Azure, provide your authentication credentials in the input form, and then select **([!UICONTROL Connect to source])**.
+To connect your [!DNL AWS Redshift] account to Experience Platform on [!DNL Azure], provide your authentication credentials in the input form.
 
-![The new account interface to connect AWS Redshift to Experience Platform on Azure.](../../../../images/tutorials/create/redshift/new.png)
+To scope your connection to a single table, enter its name in **[!UICONTROL table]** using `{SCHEMA}.{TABLE}` format. For example, enter `test_schema.my_table`. Provide exactly one schema and one table separated by a single period. When you select data, only the specified table appears. Leave **[!UICONTROL table]** empty to list all tables in the database.
+
+After providing your connection details, select **[!UICONTROL Connect to source]**.
+
+![The new account form for Amazon Redshift on Azure, including the optional table field.](../../../../images/tutorials/create/redshift/new.png)
 
 | Credential | Description |
 | --- | --- |
@@ -84,6 +80,7 @@ To connect your [!DNL AWS Redshift] account to Experience Platform on Azure, pro
 | Username | The username of the account that you want to give access to. |
 | Password | The password that corresponds with the user account. |
 | Database | The [!DNL AWS Redshift] database where data is to be fetched from. |
+| [!UICONTROL table] | Optional. The table to scope this connection to. Use `{SCHEMA}.{TABLE}`, for example, `test_schema.my_table`. Provide exactly one schema and one table separated by a single period. Leave this field empty to list all tables in the database. |
 
 For more information about getting started, refer to [this [!DNL AWS Redshift] document](https://docs.aws.amazon.com/redshift/latest/gsg/new-user-serverless.html).
 

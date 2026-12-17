@@ -2,27 +2,26 @@
 keywords: Experience Platform;home;popular topics;GDPR;gdpr;CCPA;ccpa;PDPA;pdpa;LGPD;lgpd;overview;Overview;regulation;Regulation;regulations;Regulations;privacy;Privacy;
 solution: Experience Platform
 title: Privacy Regulations Terminology
-description: This document provides definitions for key terms related to privacy regulations supported by Adobe Experience Cloud.
+description: This document provides definitions for key terms related to privacy regulations supported by Adobe CX Enterprise.
 exl-id: 9c0a7d26-0571-41d4-8cf5-6356025d51ef
-TQID: https://experienceleague.adobe.com/7Nm-1-rf4ovhgp61aYh2NoUEe5VreDU3cSmMMrG5sGU
+TQID: 'https://experienceleague.adobe.com/7Nm-1-rf4ovhgp61aYh2NoUEe5VreDU3cSmMMrG5sGU'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: daec7ead-f475-492a-a3b3-02ae08565d6f
-    internal-label: Implementation
   - id: e08599ea-8888-4294-ba74-3ba0a7762a46
-    internal-label: Data collection
-subfeature_v2:
+    internal-label: Data collection tags
   - id: abc02dd6-664f-446a-9aaa-675bc0f2fe4a
     internal-label: Sources
-  - id: f5efb499-54f9-432b-ac5c-599dbac103af
-    internal-label: Data management
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
@@ -37,7 +36,7 @@ topic_v2:
 ---
 # Privacy regulations terminology 
 
-This document provides definitions for key terms related to privacy regulations supported by Adobe Experience Cloud.
+This document provides definitions for key terms related to privacy regulations supported by Adobe CX Enterprise.
 
 ## A
 
@@ -116,6 +115,8 @@ This document provides definitions for key terms related to privacy regulations 
 **Implicit consent**: Also known as unambiguous consent. Implicit consent refers to consent that was not explicitly given by the data subject, but is nonetheless unambiguous in nature. For example, during the sign-up process for a company website, a notice is given that by providing an email address, the data subject consents to receiving emails on special offers. If the data subject reads the notice, the affirmative action of entering their email is enough to be considered implicit consent.
 
 **IMS Org ID**: Refers to an Adobe authorization token for service-to-service authentication, which does not require user login. It is issued to an IMS client, and has no associated user. An IMS client needs a service token to authorize back-channel requests between services. (The term "system token" is occasionally used to mean service token.)
+
+**[!DNL India Digital Personal Data Protection Act]**: The [!DNL India Digital Personal Data Protection Act] (DPDPA) regulates the processing of digital personal data of individuals in India. It grants individuals (known as Data Principals) several rights relating to their personal data. These include the right to access information about their data and to correct, complete, update, or erase it. Data Principals also have the right to seek grievance redressal and to nominate another individual to exercise their rights in the event of death or incapacity. The Act applies to the processing of digital personal data within India, and to processing outside India that relates to offering goods or services to individuals in India.
 
 **[!DNL Iowa Consumer Data Protection Act]**: A state privacy law that grants Iowa residents the right to access, delete, and opt out of the sale of their personal data. The ICDPA applies to businesses processing data for more than 100,000 Iowa residents or deriving over 50% of revenue from data sales. Notable exemptions include nonprofits and educational institutions. The law provides a 90-day cure period for businesses to correct violations before penalties are imposed.
 

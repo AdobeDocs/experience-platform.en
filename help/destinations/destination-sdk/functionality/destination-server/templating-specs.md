@@ -2,13 +2,14 @@
 description: Learn how to format the HTTP requests sent to your endpoint. Use the /authoring/destination-servers endpoint to configure destination server templating specs in Adobe Experience Platform Destination SDK.
 title: Templating specs for destinations created with Destination SDK
 exl-id: 066781c8-0af0-4958-b62f-194c6ba13f3a
-TQID: https://experienceleague.adobe.com/fjCp0CZZWqMe047fcjUH9-kGxBdKBdG-cD1zdvKVDOQ
+TQID: 'https://experienceleague.adobe.com/fjCp0CZZWqMe047fcjUH9-kGxBdKBdG-cD1zdvKVDOQ'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
 role_v2:
@@ -16,6 +17,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # Template specs for destinations created with Destination SDK
 
@@ -34,7 +39,7 @@ You can configure the template specs for your destination via the `/authoring/de
 
 >[!IMPORTANT]
 >
->All parameter names and values supported by Destination SDK are **case sensitive**. To avoid case sensitivity errors, please use the parameters names and values exactly as shown in the documentation.
+>All parameter names and values supported by Destination SDK are **case sensitive**. To avoid case sensitivity errors, use the parameter names and values exactly as shown in the documentation.
 
 ## Supported integration types {#supported-integration-types}
 
@@ -49,7 +54,7 @@ Refer to the table below for details on which types of integrations support the 
 
 Adobe uses a templating language similar to [Jinja](https://jinja.palletsprojects.com/en/2.11.x/) to transform the fields from the XDM schema into a format supported by your destination.
 
-![Template configuration highlighted](../../assets/functionality/destination-server/template-configuration.png)
+![Template configuration highlighted](../../assets/functionality/destination-server/template-configuration.png){width="750" zoomable="yes"}
 
 For more information about the transformation, visit the links below:
 
@@ -84,6 +89,94 @@ See below an example of an HTTP request template, together with descriptions of 
 |`contentType` | String | *Required.* The content type that your server accepts. Depending on what type of output your transformation template produces, this can be any of the supported [HTTP application content types](https://www.iana.org/assignments/media-types/media-types.xhtml#application). In most cases, this value should be set to `application/json`. |
 
 {style="table-layout:auto"}
+
+## Convert a template to support external audiences {#template-converter-tool}
+
+Older templates only read audience membership from the `ups` namespace. Update these templates to iterate over every namespace in `segmentMembership`, so that they also read membership for [external audiences](/help/segmentation/api/external-audiences.md).
+
+For information on how to configure your destination to support external audiences, see [Configure support for external audiences](/help/destinations/destination-sdk/functionality/destination-configuration/schema-configuration.md#external-audiences).
+
+Use the *Template Converter* tool to convert your existing template automatically. The tool rewrites a template that reads only the `ups` namespace into a template that iterates over all namespaces in `segmentMembership`, including external audiences.
+
+[Download the Template Converter tool](../../assets/functionality/destination-server/templates-converter.zip)
+
+The tool requires Java Runtime Environment (JRE) 11 or later. It supports two modes:
+
+* **Command line interface (CLI) mode**: Run the tool from a terminal and pass your existing template as a parameter.
+
+  ```shell
+  java -jar templates-converter-cli.jar "your-existing-template-string"
+  ```
+
+  The tool prints the converted template to the terminal.
+
+* **User interface (UI) mode**: Run the tool with a graphical interface. This mode requires the JavaFX SDK, which is included in the downloaded archive.
+
+  ```shell
+  java --module-path="./javafx-sdk-17.0.7/lib" --add-modules=javafx.controls,javafx.fxml -jar templates-converter-ui.jar
+  ```
+
+After you convert your template, test it against multiple sample profiles using the [render template API](../../testing-api/streaming-destinations/render-template-api.md) to confirm that it still renders correctly before you add it to your destination server configuration.
+
+>[!IMPORTANT]
+>
+>The Templates Converter tool only rewrites the syntax of your template. It does not validate the business logic of the converted template. Always test your converted template before using it in production.
+
+## Configure request headers {#headers}
+
+In addition to the request body, you can add custom HTTP headers to the calls Experience Platform makes to your destination. Each header entry uses the same `templatingStrategy` and `value` fields as other templatized fields in the destination server.
+
+```json
+"httpTemplate": {
+  "httpMethod": "POST",
+  "headers": [
+    {
+      "header": "Authorization",
+      "value": {
+        "templatingStrategy": "PEBBLE_V1",
+        "value": "Basic {{ (authData.username + ':' + authData.password) | base64encode }}"
+      }
+    },
+    {
+      "header": "x-integration",
+      "value": {
+        "templatingStrategy": "PEBBLE_V1",
+        "value": "{{customerData.integrationId}}"
+      }
+    },
+    {
+      "header": "Amazon-Advertising-API-ClientId",
+      "value": {
+        "templatingStrategy": "PEBBLE_V1",
+        "value": "{{authData.clientId}}"
+      }
+    },
+    {
+      "header": "Accept",
+      "value": {
+        "templatingStrategy": "NONE",
+        "value": "application/json"
+      }
+    }
+  ]
+}
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `header` | String | *Required.* The header name, such as `Authorization`, `Content-Type`, or a custom header. |
+| `value.templatingStrategy` | String | *Required.* Use `PEBBLE_V1` when the header value is dynamic or uses Pebble expressions. Use `NONE` for static values. |
+| `value.value` | String | *Required.* The header value. Supports Pebble expressions that reference customer data or authentication data fields, such as `{{customerData.integrationId}}`, `{{authData.clientId}}`, or `{{ (authData.username + ':' + authData.password) \| base64encode }}`. |
+
+{style="table-layout:auto"}
+
+Some partner APIs require a custom header populated with a value from the authentication credentials that customers provide, rather than the standard `Authorization` header. The `Amazon-Advertising-API-ClientId` header shown above is an example of this pattern, where the header value comes directly from an `authData` field.
+
+>[!NOTE]
+>
+>This structure applies to destination server headers only. Audience metadata template headers use a simpler form, where `value` is a flat string instead of an object with `templatingStrategy` and `value` fields. For an example, see [audience metadata management](/help/destinations/destination-sdk/functionality/audience-metadata-management.md#configuration-examples).
+
+For destinations using Basic authentication that require a custom Base64-encoded header, see [Customize the Basic authentication header](/help/destinations/destination-sdk/functionality/destination-configuration/customer-authentication.md#basic-override).
 
 ## Next steps {#next-steps}
 

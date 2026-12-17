@@ -3,25 +3,19 @@ title: RainFocus Attendee Profiles
 description: Learn how to use the RainFocus Attendee Profiles destination connector to synchronize audience profiles with the RainFocus Global Attendee Profile.
 last-substantial-update: 2024-12-17T00:00:00.000Z
 exl-id: 27c3848c-411a-4305-a5d5-00b145b95287
-TQID: https://experienceleague.adobe.com/9nYrNTW3Dz9nx9WmO3iQHtNAG55ImajAQzI-f-2tMZo
+TQID: 'https://experienceleague.adobe.com/9nYrNTW3Dz9nx9WmO3iQHtNAG55ImajAQzI-f-2tMZo'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -118,7 +112,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 To authenticate to the destination, fill in the required fields and select **[!UICONTROL Connect to destination]**.
 
-![Provide authentication details for the RainFocus Destination Connector](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-authentication.png)
+![Provide authentication details for the RainFocus Destination Connector](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-authentication.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Client ID]**: Fill in the [!DNL Client ID] provided by RainFocus API Profile.
 * **[!UICONTROL Client secret]**: Fill in the [!DNL Client Secret] provided by RainFocus API Profile.
@@ -129,7 +123,7 @@ To authenticate to the destination, fill in the required fields and select **[!U
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Provide connection details for the RainFocus Destination Connector](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-configure-destination-details.png)
+![Provide connection details for the RainFocus Destination Connector](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-configure-destination-details.png){width="750" zoomable="yes"}
 
 *  **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 *  **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
@@ -155,7 +149,7 @@ The following target identity namespace(s) must be mapped depending on the use c
 
 * **Email** must be mapped as a target field using **Target field > Select identity namespace > email**
 
-![How to map profile and identity fields](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-mapping.png)
+![How to map profile and identity fields](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-mapping.png){width="750" zoomable="yes"}
 
 It is recommended to map additional profile fields, as this will ensure the attendee profile in [!DNL RainFocus] is fully populated. The following target fields are available from [!DNL RainFocus]:
 
@@ -180,9 +174,9 @@ It is recommended to map additional profile fields, as this will ensure the atte
 
 Once a set of profiles has been sent to [!DNL RainFocus], use the API Profile logging in [!DNL RainFocus] to validate that the profiles have been ingested successfully. 
 
-![View logs in the API Profile in RainFocus](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-api-profile.png)
+![View logs in the API Profile in RainFocus](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-api-profile.png){width="750" zoomable="yes"}
 
-![Validate that profiles have been successfully ingested](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-api-logging.png)
+![Validate that profiles have been successfully ingested](/help/destinations/assets/catalog/marketing-automation/rainfocus/rainfocus-destination-api-logging.png){width="750" zoomable="yes"}
 
 ## Data usage and governance {#data-usage-governance}
 

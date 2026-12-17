@@ -4,27 +4,19 @@ description: Export your first-party audiences to the Acxiom destination, to all
 last-substantial-update: 2024-03-14T00:00:00.000Z
 badge: label="Beta" type="Informative"
 exl-id: d82e8cd3-970c-44af-99b0-ea154eb3655e
-TQID: https://experienceleague.adobe.com/fupFSQb6Q6-a7pOceqdUUFOM7W1Z8xQAwIHN1Yj9fwY
+TQID: 'https://experienceleague.adobe.com/fupFSQb6Q6-a7pOceqdUUFOM7W1Z8xQAwIHN1Yj9fwY'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
@@ -43,13 +35,13 @@ topic_v2:
 
 Use [!DNL Acxiom Prospect-Suppression] to deliver the most productive prospect audiences possible. This connector securely exports first party data from [!DNL Real-Time Customer Data Platform] and runs it through an award-winning hygiene and identity resolution which produces a data file to be used as a suppression list. This will be matched against the [!DNL Acxiom Global] database which enables the prospect lists to be tailored for import. Then, use the [[!DNL Acxiom Prospecting Data Import]](/help/sources/connectors/data-partners/acxiom-prospecting-data-import.md) source connector to prospect lists from Acxiom back into [!DNL Real-Time CDP], with your known or converted customers removed. 
 
-![Marketing diagram to export first-party data to Acxiom, then import prospect data back into Real-Time CDP](/help/destinations/assets/catalog/data-partner/acxiom/marketing-workflow.png)
+![Marketing diagram to export first-party data to Acxiom, then import prospect data back into Real-Time CDP](/help/destinations/assets/catalog/data-partner/acxiom/marketing-workflow.png){width="750" zoomable="yes"}
 
 Acxiom offers the industry's best-performing audiences with the largest catalog of over 12,000 global data attributes specifically focused on providing personalized experiences. Tap into limitless combinations of high-quality data to create and distribute audiences to meet specific campaign needs.
 
 This tutorial provides steps to create an [!DNL Acxiom Prospect-Suppression] destination connection and dataflow using the [!DNL Adobe Experience Platform] user interface. This connector delivers data to the Acxiom prospect service using Amazon S3 as a drop point. Contact your Acxiom account representative once you start exporting files to the Amazon S3 drop point.
 
-![The destination catalog with the Acxiom destination selected.](../../assets/catalog/data-partner/acxiom/image-destination-catalog.png)
+![The destination catalog with the Acxiom destination selected.](../../assets/catalog/data-partner/acxiom/image-destination-catalog.png){width="750" zoomable="yes"}
 
 ## Use cases {#use-cases}
 
@@ -135,19 +127,19 @@ To access your bucket on Experience Platform, you need to provide valid values f
 
 To Define a new Acxiom Managed S3 location:
 
-![New Account](../../assets/catalog/data-partner/acxiom/image-destination-new-account.png)
+![New Account](../../assets/catalog/data-partner/acxiom/image-destination-new-account.png){zoomable="yes"}
 
 ### Existing Account {#existing-account}
 
 Accounts already defined using the [!DNL Acxiom Prospect Suppression] destination appear in a list pop-up. When selected, you can see details on the account in the right rail. View the example from the UI, when you navigate to **[!UICONTROL Destinations]** > **[!UICONTROL Accounts]**:
 
-![Existing Account](../../assets/catalog/data-partner/acxiom/image-destination-account.png)
+![Existing Account](../../assets/catalog/data-partner/acxiom/image-destination-account.png){width="750" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Destination Detail](../../assets/catalog/data-partner/acxiom/image-destination-details.png)
+![Destination Detail](../../assets/catalog/data-partner/acxiom/image-destination-details.png){width="750" zoomable="yes"}
 
 * **Name (Required)** - The name the destination will be saved under
 * **Description** -  Short explanation of the destination's purpose
@@ -159,7 +151,7 @@ To configure details for the destination, fill in the required and optional fiel
 >
 >When selecting the CSV option, *Delimiter*, *Quote Character*, *Escape Character*, *Empty Value*, *Null Value*, *Compression format*, and *Include manifest file* options will be presented, the following document explains these settings in more detail [configure the formatting options](../../ui/batch-destinations-file-formatting-options.md).
 
-![CSV Options](../../assets/catalog/data-partner/acxiom/image-destination-csv-options.png)
+![CSV Options](../../assets/catalog/data-partner/acxiom/image-destination-csv-options.png){width="400" zoomable="yes"}
 
 ### Enable alerts {#enable-alerts}
 
@@ -201,7 +193,7 @@ Processing requires name and address elements, while not all elements are requir
 
 Use the review page for a summary of your dataflow prior to submission
 
-![Review](../../assets/catalog/data-partner/acxiom/image-destination-review.png)
+![Review](../../assets/catalog/data-partner/acxiom/image-destination-review.png){width="750" zoomable="yes"}
 
 ## Validate data export {#exported-data}
 

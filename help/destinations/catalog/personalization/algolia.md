@@ -2,27 +2,19 @@
 title: Algolia
 description: Use this connector to activate audiences to Algolia for personalization and use across search and recommendations. You can then use the Algolia User Profile source connector to import the profiles into Real-Time CDP to build rich audiences.
 exl-id: 116a051a-1b47-4789-826e-c8f0fee60def
-TQID: https://experienceleague.adobe.com/Je6B6CivhuI0TrcSzos1bi3EArsf1X3JyK-2-PNguaI
+TQID: 'https://experienceleague.adobe.com/Je6B6CivhuI0TrcSzos1bi3EArsf1X3JyK-2-PNguaI'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -43,7 +35,7 @@ Use the [!DNL Algolia] destination connection to send [!DNL Adobe Experience Pla
 
 This tutorial provides steps to create an [!DNL Algolia] destination connection and dataflow using the [!DNL Adobe Experience Platform] user interface.
 
-![The destination catalog with the Algolia destination.](../../assets/catalog/personalization/algolia/catalog.png)
+![The destination catalog with the Algolia destination.](../../assets/catalog/personalization/algolia/catalog.png){width="750" zoomable="yes"}
 
 ## Use cases {#use-cases}
 
@@ -131,7 +123,7 @@ To authenticate to the destination, fill in the required fields and select **[!U
 
 For more information on these credentials, see the [!DNL Algolia] [authentication documentation](https://www.algolia.com/doc/tools/cli/get-started/authentication/).
 
-![New Account](../../assets/catalog/personalization/algolia/connection.png)
+![New Account](../../assets/catalog/personalization/algolia/connection.png){width="750" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
@@ -142,7 +134,7 @@ To configure details for the destination, fill in the required and optional fiel
 * **[!UICONTROL Region]**: The options are **US** or **EU**. Select the region where the customer data is stored.
 
 
-![Account details](../../assets/catalog/personalization/algolia/account.png)
+![Account details](../../assets/catalog/personalization/algolia/account.png){width="750" zoomable="yes"}
 
 ### Enable alerts {#enable-alerts}
 
@@ -163,13 +155,13 @@ Read [Activate profiles and audiences to streaming audience export destinations]
 
 During the [!UICONTROL Mapping step], you must map the AlgoliaUserToken source identity to the userId target identity.
 
-![Mapping complete](../../assets/catalog/personalization/algolia/mapping-complete.png)
+![Mapping complete](../../assets/catalog/personalization/algolia/mapping-complete.png){width="750" zoomable="yes"}
 
 ## Validate data export {#exported-data}
 
 To verify if audiences have been exported to the user profiles successfully, check your [!DNL Algolia] dashboard and navigate to **[!UICONTROL Advanced Personalization]** and click on **[!UICONTROL User Inspector]**. Find a user profile associated with the exported [!DNL Adobe Experience Platform] audience and search for it in the User Inspector. You will see the audience ID in the segment section.
 
-![Algolia User Inspector](../../assets/catalog/personalization/algolia/verify-segment-user-profile.png)
+![Algolia User Inspector](../../assets/catalog/personalization/algolia/verify-segment-user-profile.png){width="750" zoomable="yes"}
 
 ## Data usage and governance {#data-usage-governance}
 

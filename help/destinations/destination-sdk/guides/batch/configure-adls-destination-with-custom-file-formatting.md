@@ -1,14 +1,15 @@
 ---
 description: Learn how to use Destination SDK to configure an Azure Data Lake Storage destination with custom file formatting options and custom file name configuration.
-title: Configure an Azure Data Lake Storage destination with custom file formatting options and custom file name configuration.
+title: Configure Azure Data Lake Storage with Custom Formatting
 exl-id: cb67b126-cd30-4fb7-b67e-c15dc7daef73
-TQID: https://experienceleague.adobe.com/rqMwriGLKbdn9FYd0J8MwmQYt-zZBYKJNXKdOqtMA3s
+TQID: 'https://experienceleague.adobe.com/rqMwriGLKbdn9FYd0J8MwmQYt-zZBYKJNXKdOqtMA3s'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
 role_v2:
@@ -16,8 +17,12 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
-# Configure an [!DNL Azure Data Lake Storage] destination with custom file formatting options and custom file name configuration
+# Configure [!DNL Azure Data Lake Storage] with custom formatting
 
 ## Overview {#overview}
 
@@ -368,7 +373,7 @@ curl -X POST https://platform.adobe.io/data/core/activation/authoring/destinatio
       "allowMandatoryFieldSelection":true,
       "allowDedupeKeyFieldSelection":true,
       "defaultExportMode":"DAILY_FULL_EXPORT",
-      "allowedExportMode":[
+      "allowedExportModes":[
          "DAILY_FULL_EXPORT",
          "FIRST_FULL_THEN_INCREMENTAL"
       ],
@@ -408,7 +413,7 @@ A successful response returns the new destination configuration, including the u
 
 Based on the configurations above, the Experience Platform catalog will now display a new private destination card for you to use.
 
-![Screen recording showing the destinations catalog page with a selected destination card.](../../assets/guides/batch/adls-destination-card.gif)
+![Screen recording showing the destinations catalog page with a selected destination card.](../../assets/guides/batch/adls-destination-card.gif){width="750" zoomable="yes"}
 
 In the images and recordings below, note how the options in the [activation workflow for file-based destinations](../../../ui/activate-batch-profile-destinations.md) match the options that you selected in the destination configuration.
 
@@ -418,13 +423,13 @@ When filling in details about the destination, notice how the fields surfaced ar
 >
 >The order in which you add the custom data fields to the destination configuration is not reflected in the UI. The custom data fields are always displayed in the order displayed in the screen recording below.
 
-![fill in destination details](../../assets/guides/batch/file-configuration-options.gif)
+![fill in destination details](../../assets/guides/batch/file-configuration-options.gif){width="500" zoomable="yes"}
 
 When scheduling export intervals, notice how the fields surfaced are the fields you set up in the `batchConfig` configuration.
-![export scheduling options](../../assets/guides/batch/file-export-scheduling.png)
+![export scheduling options](../../assets/guides/batch/file-export-scheduling.png){width="750" zoomable="yes"}
 
 When viewing the filename configuration options, notice how the fields surfaced represent the `filenameConfig` options that you set up in the configuration.
-![filename configuration options](../../assets/guides/batch/file-naming-options.gif)
+![filename configuration options](../../assets/guides/batch/file-naming-options.gif){width="750" zoomable="yes"}
 
 If you want to adjust any of the fields mentioned above, repeat [steps one](#create-server-file-configuration) and [two](#create-destination-configuration) to modify the configurations according to your needs.
 

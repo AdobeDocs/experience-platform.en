@@ -1,36 +1,20 @@
 ---
-title: Adobe Experience Platform Release Notes August 2026
-description: The August 2026 release notes for Adobe Experience Platform.
-last-update: 2026-08-18
+title: Adobe Experience Platform Release Notes October 2026
+description: Learn about features and updates in the October 2026 release of Adobe Experience Platform, including Coworker skills, destinations, Query Service, and sources.
+last-update: 2026-10-27T00:00:00.000Z
 exl-id: f854f9e5-71be-4d56-a598-cfeb036716cb
-TQID: https://experienceleague.adobe.com/RvjQSbQ2NNwBYQJD4G6jsXWdAAg3vzbXKYvRlMwbBW0
+TQID: 'https://experienceleague.adobe.com/RvjQSbQ2NNwBYQJD4G6jsXWdAAg3vzbXKYvRlMwbBW0'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-  - id: daec7ead-f475-492a-a3b3-02ae08565d6f
-    internal-label: Implementation
+  - id: f8e8ea8a-6020-40da-99f7-6504fe599cb1
+    internal-label: AI assistant
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
-  - id: f8e8ea8a-6020-40da-99f7-6504fe599cb1
-    internal-label: AI Assistant
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: cdd3e38b-fec2-4f39-8b10-83ddaab1ac16
-    internal-label: B2B
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
-  - id: e0c8953a-a203-4291-bef3-3560160d3041
-    internal-label: Get started
-  - id: ee602049-8a18-43df-9299-a689a025a371
-    internal-label: Use cases
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -50,112 +34,129 @@ topic_v2:
 ---
 # Adobe Experience Platform release notes
 
+Review the features and updates released in October 2026 for Adobe Experience Platform.
+
 >[!TIP]
 >
->Refer to the following documentation for release notes of other Adobe Experience Platform applications:
+>Read the release notes for related applications:
 >
->- [Adobe Journey Optimizer](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/whats-new/release-notes)
->- [Adobe Journey Optimizer B2B](https://experienceleague.adobe.com/en/docs/journey-optimizer-b2b/user/release-notes)
->- [Customer Journey Analytics](https://experienceleague.adobe.com/en/docs/analytics-platform/using/releases/latest)
->- [Federated Audience Composition](https://experienceleague.adobe.com/en/docs/federated-audience-composition/using/release-notes)
->- [Real-Time CDP Collaboration](https://experienceleague.adobe.com/en/docs/real-time-cdp-collaboration/using/latest)
+>- [Adobe Journey Optimizer](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/whats-new/release-notes){target="_blank"}
+>- [Adobe Journey Optimizer B2B Edition](https://experienceleague.adobe.com/en/docs/journey-optimizer-b2b/user/release-notes){target="_blank"}
+>- [Adobe Customer Journey Analytics](https://experienceleague.adobe.com/en/docs/analytics-platform/using/releases/latest){target="_blank"}
+>- [Federated Audience Composition](https://experienceleague.adobe.com/en/docs/federated-audience-composition/using/release-notes/latest){target="_blank"}
+>- [Adobe Real-Time CDP Collaboration](https://experienceleague.adobe.com/en/docs/real-time-cdp-collaboration/using/latest){target="_blank"}
 
-**Release date: August 18 2026**
+**Release date: October 27, 2026**
 
 New features and updates to existing features in Adobe Experience Platform:
 
-- [Access control](#access-control)
-- [Data Governance](#data-governance)
-- [Data Ingestion](#data-ingestion)
+- [CX Enterprise Coworker](#cx-enterprise-coworker)
 - [Destinations](#destinations)
-- [Run and Operate](#run-and-operate)
+- [Process Manager](#process-manager)
+- [Privacy Service](#privacy-service)
+- [Query Service](#query-service)
+- [Real-Time Customer Profile](#profile)
 - [Segmentation Service](#segmentation-service)
 - [Sources](#sources)
 
-## Access control {#access-control}
+## CX Enterprise Coworker {#cx-enterprise-coworker}
 
-Experience Platform leverages [Adobe Admin Console](https://adminconsole.adobe.com) product profiles to link users with permissions and sandboxes. Permissions control access to a variety of Experience Platform capabilities, including data modeling, profile management, and sandbox administration.
-
-**New or updated features**
-
-| Feature | Description |
-| --- | --- |
-| Object-Level Access Control for Datasets | You can now apply access labels to entire datasets to control which users and applications can read or write dataset data. Use the same Adobe-defined and custom access labels available throughout Adobe Experience Platform to enforce dataset-level access restrictions. For information about applying and managing dataset labels, see the [end to end guide](/help/access-control/abac/end-to-end-guide.md) |
-
-{style="table-layout:auto"}
-
-For more information, read the [Access control overview](/help/access-control/home.md). 
-
-## Data Governance {#data-governance}
-
-Use Data Governance to manage data usage policies and enforce compliance with data usage labels across Experience Platform.
+Use [!DNL Adobe CX Enterprise Coworker] to work with Experience Platform data through conversational skills.
 
 **New or updated features**
 
 | Feature | Description |
 | --- | --- |
-| mTLS Certificate Hierarchy Update | Adobe is transitioning outbound mTLS client certificates to a new certificate authority (CA) hierarchy. If your endpoint validates Adobe's mTLS client certificates, add the new root and intermediate CA certificates alongside the existing trusted hierarchy to prevent connection or delivery failures. See [Update your trust store for Adobe's new mTLS certificate hierarchy](/help/landing/governance-privacy-security/mtls-trust-chain-migration.md) for more details. |
+| [Anomaly detection skills](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/intelligent-implementation-and-administration/anomaly-detection){target="_blank"} | Detect spikes and drops in supported ingestion, segmentation, and destination activation metrics with [!DNL Coworker] Chat. Compare flow and audience trends, review flow health, and investigate currently failed jobs. These skills do not change your data or configuration. Anomaly detection is in limited availability. |
+| [Notification skills](https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/notifications/notification-skills){target="_blank"} | Use [!DNL Coworker] Chat to summarize notifications, identify action items, and manage notification preferences through conversation. Open notifications, mark them as read or unread, or set reminders. Notification skills are available to all customers with access to [!DNL Coworker], without additional setup. Delivery through [!DNL Slack] requires a connected workspace. |
+| [Coworker in AI platforms](https://experienceleague.adobe.com/en/docs/coworker/content/ai-platforms){target="_blank"} | Use [!DNL Coworker] in [!DNL Microsoft 365 Copilot], [!DNL ChatGPT], and [!DNL Claude] to ask questions in natural language without switching tools. Review campaign performance, monitor journeys, and explore audience trends. Retrieve insights based on your existing Adobe permissions, without modifying customer data. |
 
 {style="table-layout:auto"}
 
-For more information, read the [Data Governance overview](/help/data-governance/home.md).
+<!--
+| SQL data preparation skills | Run SQL queries to read data, or create audiences with [!DNL Coworker]. Audience creation requires a [!DNL Data Distiller] entitlement and consumes compute hours after you confirm. |
+| Conversational data ingestion entry point | Start a conversational data ingestion and schema creation workflow from the schema creation dialog. [!DNL Coworker] opens with a prompt based on your schema creation task. Access depends on the availability of [!DNL Coworker] and its data ingestion skills. |
+-->
 
-## Data Ingestion {#data-ingestion}
-
-Use batch and streaming ingestion to bring data into Experience Platform from a variety of sources.
-
-**New or updated features**
-
-| Feature | Description |
-| --- | --- |
-| Updated [Batch Ingestion guardrails](/help/ingestion/guardrails.md) | Batch ingestion limits have increased to 25,000 files per batch and up to 1 TB for regular batches. Batches that exceed these limits fail at ingestion time, with updated error messages to help identify the issue. |
-
-{style="table-layout:auto"}
-
-For more information, read the [data ingestion overview](/help/ingestion/home.md).
+For more information, read the [CX Enterprise Coworker overview](https://experienceleague.adobe.com/en/docs/coworker/content/home){target="_blank"}.
 
 ## Destinations {#destinations}
 
-[!DNL Destinations] are pre-built integrations with destination platforms that allow for the seamless activation of data from Experience Platform. You can use destinations to activate your known and unknown data for cross-channel marketing campaigns, email campaigns, targeted advertising, and many other use cases.
-
-**New or updated functionality**
-
-| Feature | Description |
-| --- | --- |
-| [!BADGE Beta]{type=Informative} [Activate audiences on-demand for streaming destinations](/help/destinations/ui/activate-now-streaming.md) | Trigger an immediate, on-demand resend of an audience's full current membership to a streaming destination without waiting for the next audience qualification or disqualification event. This update is rolling out through August 21, 2026. This feature is in private beta and available for a limited number of streaming destinations. Contact your Adobe representative to request access. <br> ![Triggering an on-demand resend of an audience's full membership to a streaming destination using Activate now.](../2026/assets/august/activate-now-streaming.gif){zoomable="yes"} |
-| [Data type filter in the destinations catalog](/help/destinations/catalog/overview.md) | Find the destination you need faster by filtering the **[!UICONTROL Browse]** tab of the destinations catalog by data type. This update is rolling out through the first week of September 2026. <br> ![Filtering destinations by data type in the Browse tab of the destinations catalog.](../2026/assets/august/data-type-filter-browse.gif){zoomable="yes"} |
-
-{style="table-layout:auto"}
+Use destinations to activate audiences and export data from Experience Platform to supported advertising, marketing, and storage services.
 
 **New or updated destinations**
 
 | Feature | Description |
 | --- | --- |
-| External ID support for [[!DNL Amazon S3] assumed role authentication](/help/destinations/catalog/cloud-storage/amazon-s3.md#assumed-role-authentication) | Adobe now includes your Organization ID as the `sts:ExternalId` in every `AssumeRole` call for the [!DNL Amazon S3] destination's assumed role authentication flow. Add an `sts:ExternalId` condition to your IAM role's trust policy in AWS and set it to your Organization ID to strengthen the security of your assumed role connection. View the [documentation](/help/destinations/catalog/cloud-storage/amazon-s3.md#assumed-role-authentication) for examples of how to use this feature. |
-| [[!DNL ZoomInfo Account Audiences]](/help/destinations/catalog/advertising/zoominfo-account-audiences.md) | Use the [!DNL ZoomInfo Account Audiences] destination to activate account audiences from Experience Platform to [!DNL ZoomInfo] for account-based marketing use cases. |
-| Exclude exited profiles from [[!DNL LiveRamp] - Onboarding](/help/destinations/catalog/advertising/liveramp-onboarding.md) exports | Exports to the [!DNL LiveRamp] - Onboarding destination no longer include profiles that have exited an audience. This helps reduce your [Records Under Management (RUM)](https://docs.liveramp.com/connect/en/records-under-management.html) count in [!DNL LiveRamp]. This update is rolling out through August 21, 2026. |
+| [!BADGE Beta]{type=Informative} [6sense Account](/help/destinations/catalog/advertising/6sense.md) | Activate account audiences from [!DNL Adobe Real-Time CDP B2B Edition] to [!DNL 6sense] as segments created through the API. Use the segments for ad campaigns, AI email, and account prioritization. You need a [!DNL 6sense] account with Segments API access enabled. This destination is in beta and rolls out during the week of October 26, 2026. To request access, contact your Adobe account representative. |
+| [The Trade Desk Third-Party Audiences](/help/destinations/catalog/advertising/tradedesk-third-party-audiences.md) | Send audiences from [!DNL Adobe Real-Time CDP] to the Data Marketplace in [!DNL The Trade Desk]. Buyers can then license your audiences and target them in programmatic campaigns. The destination supports TDID, GAID, IDFA, and UID2 identities. This destination is available only to data providers based in the United States. This update rolls out during the week of October 26, 2026. |
+| [The Trade Desk - CRM](/help/destinations/catalog/advertising/tradedesk-emails.md#activate) update for UID2 conversion | Convert email addresses and phone numbers to UID2 before activation. In the **[!UICONTROL Mapping]** step, select one of four new target identity namespaces: `email_to_uid2`, `hashed_email_to_uid2`, `phone_to_uid2`, or `hashed_phone_to_uid2`. These namespaces are available only in the [!DNL The Trade Desk - CRM (NAMER & APAC)] destination. They are not available in the [!DNL The Trade Desk - CRM (EU)] destination. This update rolls out during the week of October 26, 2026. |
 
 {style="table-layout:auto"}
 
-**Fixes and improvements**
+**New or updated functionality**
 
-| Fix | Description |
+| Feature | Description |
 | --- | --- |
-| B2B audience export fix | When you export B2B audiences to a destination, Experience Platform now sends only the audiences that have actually changed for a profile. Previously, an update to one audience caused every audience that the profile qualified for to be resent, resulting in larger exports than necessary. This aligns with the existing streaming and batch audience export behavior. |
+| [When to activate](/help/destinations/ui/when-to-activate.md) general availability | Control which profile change types trigger exports to a destination. Enable or disable two trigger types per dataflow: attribute changes and identity changes. Segmentation changes are always on and all three triggers are enabled by default. |
+| [Manual deletion from Data Landing Zone](/help/destinations/catalog/cloud-storage/data-landing-zone.md) | Delete exported files manually from your [!DNL Data Landing Zone] destination before automatic deletion. Manual deletion supports [!DNL Azure] and [!DNL Amazon Web Services]. Files that you do not delete manually are automatically deleted after seven days. |
 
 {style="table-layout:auto"}
 
-For more information, read the [Destinations overview](/help/destinations/home.md).
+For more information, read the [destinations overview](/help/destinations/home.md).
 
-## Run and Operate {#run-and-operate}
+## Process Manager {#process-manager}
+
+Use [!DNL Process Manager] to define and coordinate data workflows across Experience Platform services.
+
+>[!AVAILABILITY]
+>
+>[!DNL Process Manager] is in beta. The feature and documentation are subject to change.
+
+Create workflows that connect data ingestion, [!DNL Data Distiller] queries, segmentation, profile exports, and destination activation. Schedule workflows and monitor execution across the connected tasks.
+
+To learn more about Process Manager, read the [Process Manager overview](/help/process-manager/home.md).
+
+## Privacy Service {#privacy-service}
+
+Use [!DNL Privacy Service] to manage privacy requests and ensure compliance with data protection regulations. The service allows you to handle requests such as data access, deletion, and consent management across your organization.
 
 **New or updated features**
 
 | Feature | Description |
 | --- | --- |
-| [Additional health checks](/help/run-and-operate/health-checks/overview.md) | Health checks now include additional checks for the new Query Service, Merge Policies, and Segmentation categories, in addition to the existing Schemas and Identities, Ingestion, Automatic Data Expiration, and Datasets categories. |
+| [India Digital Personal Data Protection Act support](../../privacy-service/regulations/overview.md) | [!DNL Privacy Service] now supports requests under the India Digital Personal Data Protection Act. You can select India when you create a privacy request in the [!DNL Privacy Service] UI or API. |
+| [Sandbox-specific data lake privacy requests](../../privacy-service/api/privacy-jobs.md#sandbox-scope) | You can now use the optional `sandboxIds` property to limit Experience Platform data lake privacy processing to specific sandboxes in your organization. If you omit the property, data lake processing continues to apply across the organization. Sandbox scoping applies only to the data lake product. |
 
 {style="table-layout:auto"}
+
+## Query Service {#query-service}
+
+Use [!DNL Query Service] to explore and validate Experience Platform data with SQL.
+
+**Fixes and improvements**
+
+| Fix | Description |
+| --- | --- |
+| [XDM row validation error reference](/help/query-service/troubleshooting-guide.md#xdm-row-validation-errors) | Use the `INGEST-####-400` error reference to identify the XDM constraint that caused a write to fail. Follow the guidance to correct the data and retry the query. This documentation update does not change query behavior. |
+
+{style="table-layout:auto"}
+
+For more information, read the [Query Service overview](/help/query-service/home.md).
+
+## Real-Time Customer Profile {#profile}
+
+Use [!DNL Real-Time Customer Profile] to combine customer data from online and offline channels. Include data from customer relationship management systems and third parties. Build a unified view of each customer to deliver consistent, relevant experiences across channels.
+
+**New or updated features**
+
+| Feature | Description |
+| --- | --- |
+| [!BADGE Beta]{type=Informative} [!DNL Real-Time Customer Profile] support for unstructured data | Use conversational and other unstructured customer data in [!DNL Real-Time Customer Profile]. Understand customer intent, personalize conversations, and activate intent in real time. For more information, read the [personalize customer conversations using Real-Time Customer Profile with unstructured data guide](/help/profile/unstructured-data.md). |
+
+{style="table-layout:auto"}
+
+For more information, read the [Real-Time Customer Profile overview](/help/profile/home.md).
 
 ## Segmentation Service {#segmentation-service}
 
@@ -165,34 +166,24 @@ Use Segmentation Service to create audiences from your customer data and manage 
 
 | Feature | Description |
 | --- | --- |
-| Batch segmentation progress transparency | When a batch segmentation job is processing, you can now see the percentage of the audience that has been evaluated. This lets you better estimate the remaining time needed for the segmentation job, so you can meet your audience's activation timeline. For more information, read the [monitor audiences guide](/help/dataflows/ui/monitor-audiences.md). |
-| [!BADGE Beta]{type=Informative} Run Now | Run Now lets you trigger audience evaluation for a specific audience on demand, without waiting for a system-defined or user-defined schedule. For more information, read the [run now guide](/help/segmentation/methods/run-now.md). |
-| External account audiences (B2B) | You can now upload account audiences using the external audiences endpoint. For more information, read the [external audiences endpoint guide](/help/segmentation/api/external-audiences.md). |
-| Time-series custom objects (B2B) | You can now use time-series relational schemas in custom objects for segmentation use cases in [!DNL Real-Time CDP B2B Edition]. For more information, read the [custom objects guide](/help/rtcdp/segmentation/custom-objects.md). |
+| [!BADGE Beta]{type=Informative} Evaluation for Audience Compositions | Audience Composition now supports scheduled evaluation and on-demand evaluation. Scheduled evaluation evaluates audience compositions once every 24 hours as part of a system-generated schedule, while on-demand evaluation lets you explicitly request for an audience composition to be evaluated. For more information, read the [Audience Composition guide](/help/segmentation/ui/audience-composition.md#evaluation). |
 
 {style="table-layout:auto"}
 
 For more information, read the [Segmentation Service overview](/help/segmentation/home.md).
 
+
 ## Sources {#sources}
 
-Experience Platform provides a RESTful API and an interactive UI that lets you set up source connections for various data providers with ease. These source connections allow you to authenticate and connect to external storage systems and CRM services, set times for ingestion runs, and manage data ingestion throughput.
+Use source connections to bring data from supported external systems into Experience Platform.
 
 **New or updated sources**
 
 | Source | Description |
 | --- | --- |
-| New sources in GA | The following sources have been promoted from Beta to General Availability (GA): <ul><li>[[!DNL Braze]](/help/sources/connectors/marketing-automation/braze.md)</li><li>[[!DNL Capillary]](/help/sources/connectors/loyalty/capillary.md)</li><li>[[!DNL Didomi]](/help/sources/connectors/consent-and-preferences/didomi.md)</li><li>[[!DNL LAVA]](/help/sources/connectors/loyalty/lava.md)</li><li>[[!DNL Rainfocus]](/help/sources/connectors/analytics/rainfocus.md)</li><li>[[!DNL Relay]](/help/sources/tutorials/ui/create/marketing-automation/relay-connector.md)</li><li>[[!DNL Shopify Streaming]](/help/sources/connectors/ecommerce/shopify-streaming.md)</li><li>[[!DNL Talon.One Batch]](/help/sources/tutorials/ui/create/loyalty/talon-one-batch.md)</li><li>[[!DNL Talon.One Streaming]](/help/sources/tutorials/ui/create/loyalty/talon-one-streaming.md)</li></ul> |
-| Self Serve Sources (Streaming SDK) now in GA | Self-Serve Sources (Streaming SDK) are now generally available. Partners can build and configure streaming sources with secure authentication using either OAuth or HMAC-based authentication. Authentication is required for all Streaming SDK sources. HMAC authentication validates incoming events using SHA-256 signatures, while existing configuration remain compatible with the new authentication options. For more information, read the [Streaming SDK documentation](/help/sources/sources-sdk/streaming/getting-started.md). |
-| Sources compatible with TLS v1.3 | The following source connectors are now compatible with Transport Layer Security (TLS) 1.3: <ul><li>[[!DNL Azure Data Lake Storage Gen2]](/help/sources/connectors/cloud-storage/adls-gen2.md)</li><li>[[!DNL Azure Blob Storage]](/help/sources/connectors/cloud-storage/blob.md)</li><li>[[!DNL Azure Event Hubs]](/help/sources/connectors/cloud-storage/eventhub.md)</li><li>[[!DNL Azure Synapse Analytics]](/help/sources/connectors/databases/synapse-analytics.md)</li><li>[[!DNL Data Landing Zone]](/help/sources/connectors/cloud-storage/data-landing-zone.md)</li><li>[[!DNL Snowflake] batch connector](/help/sources/connectors/databases/snowflake.md)</li></ul> |
-| Updated IP address allowlist for Sources | The IP address allowlist for Adobe Experience Platform batch sources has been updated. For the current allowlist and configuration guidance, read the guide on [allowlisting IP addresses for sources](/help/sources/ip-address-allow-list.md). |
+| [Azure Event Hubs network access update](/help/sources/connectors/cloud-storage/eventhub.md) | Allowlisting the Experience Platform virtual network is deprecated. [!DNL Azure] no longer supports adding the Experience Platform subnet as a virtual network rule for new [!DNL Event Hubs] namespaces. This restriction also applies when you update the network rules of an existing namespace. If you need firewall restrictions or cannot allow public network access, contact Adobe Customer Care. The [streaming IP allowlist documentation](/help/sources/ip-address-allow-list.md#streaming) no longer lists [!DNL Azure Event Hubs]. |
+| [Delta Sharing availability](/help/sources/connectors/data-sharing/delta-sharing.md) | The limited beta for the [!DNL Delta Sharing] source concluded on August 1, 2026. General availability is currently planned for 2027. The documentation no longer includes instructions for requesting beta access. |
 
 {style="table-layout:auto"}
 
-For more information, read the [sources overview](../../sources/home.md).
-
-<!--
-
-| [!DNL Google Ads] (V2) source connector | You can now use the Google Ads (V2) source connector to ingest advertising account, campaign, ad group, ad, asset, experience, and performance data from the [!DNL Google Ads] API into Experience Platform. |
-
--->
+For more information, read the [sources overview](/help/sources/home.md).

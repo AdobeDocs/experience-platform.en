@@ -3,27 +3,19 @@ title: TikTok connection
 description: Build custom audiences on TikTok with your data for targeting with your ad campaigns. These audiences could be of people who visited your website or interacted with your content. Quickly and securely push the desired audience from Adobe Experience Platform to TikTok using Adobe's real-time integration with TikTok Ads Manager.
 last-substantial-update: 2023-03-20T00:00:00.000Z
 exl-id: 7b12d17f-7d9a-4615-9830-92bffe3f6927
-TQID: https://experienceleague.adobe.com/kGMY6Qbf2dDKV4L6DwFfGmq-vqjEicAECoqNb4hR4-g
+TQID: 'https://experienceleague.adobe.com/kGMY6Qbf2dDKV4L6DwFfGmq-vqjEicAECoqNb4hR4-g'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -114,19 +106,19 @@ To connect to this destination, follow the steps described in the [destination c
 
 To authenticate to the destination, you will be redirected to login to your [!DNL TikTok Ads Manager] account and authorize Adobe to manage audiences on your behalf. 
 
-![TikTok permission selection](/help/destinations/assets/catalog/social/tiktok/tiktok-authenticate-destination.png "Image of TikTok UI for selecting permissions")
+![TikTok permission selection](/help/destinations/assets/catalog/social/tiktok/tiktok-authenticate-destination.png "Image of TikTok UI for selecting permissions"){width="750" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Destination connection details](/help/destinations/assets/catalog/social/tiktok/tiktok-configure-destination-details.png "Image of the Experience Platform UI, showing destination connection details to be filled in")
+![Destination connection details](/help/destinations/assets/catalog/social/tiktok/tiktok-configure-destination-details.png "Image of the Experience Platform UI, showing destination connection details to be filled in"){width="750" zoomable="yes"}
 
 *  **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 *  **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
 *  **[!UICONTROL TikTok Ads Manager ID]**: Your [!DNL TikTok Ads Manager ID]. You can find this in your [!DNL TikTok Ads manager] account. 
 
-![TikTok Ads Manager ID](/help/destinations/assets/catalog/social/tiktok/tiktok-ads-manager-ID.png "Image of the TikTok Ads Manager UI, showing how to get the TikTok Ads Manager ID")
+![TikTok Ads Manager ID](/help/destinations/assets/catalog/social/tiktok/tiktok-ads-manager-ID.png "Image of the TikTok Ads Manager UI, showing how to get the TikTok Ads Manager ID"){width="750" zoomable="yes"}
 
 ### Enable alerts {#enable-alerts}
 
@@ -155,7 +147,7 @@ Selecting target fields:
 
 * Select the email namespace as target identity.
 
-![Identity mapping](/help/destinations/assets/catalog/social/tiktok/tiktok-map-identity.png "Image of the Experience Platform UI, mapping of identities")
+![Identity mapping](/help/destinations/assets/catalog/social/tiktok/tiktok-map-identity.png "Image of the Experience Platform UI, mapping of identities"){width="750" zoomable="yes"}
 
 ## Exported data {#exported-data}
 

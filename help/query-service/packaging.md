@@ -2,18 +2,11 @@
 title: Query Service Packaging
 description: The following document outlines the packaging of capabilities and products available for Query Service and highlights the differences between ad hoc and batch queries.
 exl-id: ba472d9e-afe6-423d-9abd-13ecea43f04f
-TQID: https://experienceleague.adobe.com/Dkf2YtZHdS1SeSDppV3ipXRyBiZrpGROD-HLtdSBVkw
+TQID: 'https://experienceleague.adobe.com/Dkf2YtZHdS1SeSDppV3ipXRyBiZrpGROD-HLtdSBVkw'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-  - id: c20d46e7-1c7d-476c-a50e-3961d4dce35f
-    internal-label: Reporting
-subfeature_v2:
-  - id: b3ddd7c3-4e07-4269-8660-8dd1e8139d74
-    internal-label: Monitoring
   - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
     internal-label: Dashboards
 role_v2:
@@ -41,19 +34,19 @@ Adobe Experience Platform Query Service can be divided into two capabilities bas
 Query Service capabilities are packaged with the following products and add-ons:  
 
 - **Experience Platform-based applications** (Adobe Real-Time Customer Data Platform, Adobe Customer Journey Analytics, and Adobe Journey Optimizer): Query Service access to execute ad hoc queries is provided from the outset with every variation and tier of Experience Platform-based applications. 
-- **[!DNL Data Distiller]** (add-on package that can be purchased with Adobe Real-Time CDP, Customer Journey Analytics and Adobe Journey Optimizer): Query Service access to execute batch queries is provided with [!DNL Data Distiller].
+- **Data Distiller** (add-on package that can be purchased with Adobe Real-Time CDP, Customer Journey Analytics and Adobe Journey Optimizer): Query Service access to execute batch queries is provided with Data Distiller.
 
 ## Entitlements {#entitlements}
 
 The following table outlines the key Query Service entitlements based on how they are packaged:
 
-| Query Service Entitlement | Packaged with Experience Platform-based applications | Packaged with [!DNL Data Distiller] |
+| Query Service Entitlement | Packaged with Experience Platform-based applications | Packaged with Data Distiller |
 |---|---|---|
 | Query Pattern Supported | Ad hoc queries only | Batch query |
 | Use Case Supported | <ul><li>Exploration​</li><li>Data Discovery​</li><li>Data Validation</li><li>Experimentation</li></ul> | <ul><li>Cleaning</li><li>Shaping</li><li>Manipulating</li><li>Enriching</li></ul> |
 | Semantics Supported | <ul><li>SELECT queries</li></ul> | <ul><li>CTAS and ITAS queries</li></ul> |
 | Maximum Execution Time  | 10 minutes  | 24 hours |
-| License Metric | **Query User Concurrency**: <ul><li>1 concurrent user (Real-Time CDP, Adobe Journey Optimizer)​</li><li>5 concurrent users (Customer Journey Analytics, Adobe Mix Modeler)​</li></ul> **Query Concurrency**: <ul><li>1 concurrent running query (all applications)​</li></ul> **An additional ad hoc query users pack add-on** can be purchased to increase your authorized ad hoc query entitlement. <ul><li>+5 additional concurrent users per pack</li><li>+1 additional concurrent running query per pack</li></ul> | **Compute Hours**: <ul><li>Variable (scoped based on your application entitlement)</li></ul> **Compute Hours** is a measure of the amount of time taken by the Query Service engine to read, process, and write data back into the data lake when a batch query is executed. <br>With the Data Distiller SKU, you also get an additional user and query concurrency, which can be used towards the execution of ad hoc queries.  The Data Distiller SKU includes:<br><ul><li>+5 additional concurrent users</li><li>+1 additional concurrent running query</li></ul> |
+| License Metric | **Query User Concurrency**: <ul><li>5 concurrent users (Real-Time CDP and Adobe Journey Optimizer, effective August 15, 2026)</li><li>5 concurrent users (Customer Journey Analytics and Adobe Mix Modeler)</li></ul>**Query Concurrency**: <ul><li>1 concurrent running query (all applications)​</li></ul> **An additional ad hoc query users pack add-on** can be purchased to increase your authorized ad hoc query entitlement. <ul><li>+5 additional concurrent users per pack</li><li>+1 additional concurrent running query per pack</li></ul> | **Compute Hours**: <ul><li>Variable (scoped based on your application entitlement)</li></ul> **Compute Hours** is a measure of the amount of time taken by the Query Service engine to read, process, and write data back into the data lake when a batch query is executed. <br>With the Data Distiller SKU, you also get an additional user and query concurrency, which can be used towards the execution of ad hoc queries.  The Data Distiller SKU includes:<br><ul><li>+5 additional concurrent users</li><li>+1 additional concurrent running query</li></ul> |
 | Accelerated query and reporting usage | No | Yes - Concurrent accelerated queries allow you to read data from the accelerated store and display within your dashboards. A dedicated entitlement for storing reporting models and datasets in the accelerated store is also provided.|
 | Data lake storage capacity | Your total storage entitlement is dependant on your platform-based applications licenses. For example, Real-Time CDP, AJO, CJA, and so on. | Yes - An additional storage entitlement is provided to persist your raw and derived datasets for Data Distiller use cases beyond a seven-day data expiration date.<br>Your data lake storage capacity is measured in terabytes (TB) and depends on the quantity of Compute hours that you have bought. Check the product description for more details. |
 | Data export allowance | Your total export entitlement is dependant on your platform-based applications licenses. For example, Real-Time CDP, AJO, CJA, and so on. | Yes - An additional export entitlement is provided to allow for the export of derived datasets created using Data Distiller.<br>Your annual data export allowance is measured in terabytes (TB) and depends on the quantity of Compute hours that you have bought. Please check product description for more details. |
@@ -68,6 +61,10 @@ The following table outlines the key Query Service entitlements based on how the
 
 {style="table-layout:auto"}
 
+>[!NOTE]
+>
+>Query Service user concurrency is a backend entitlement managed by Adobe and cannot be configured directly by customers. Additional user and query concurrency can be obtained through the add-on packages described in the table above.
+
 ## Access control {#access-control}
 
 Access control for Experience Platform is administered through the [Adobe Admin Console](https://adminconsole.adobe.com/) where product profiles link users with permissions and sandboxes. See the [access control overview](../access-control/home.md) for more information. 
@@ -76,14 +73,14 @@ See the [Manage permissions for a product profile](../access-control/ui/permissi
 
 ### Relevant Query Service permissions {#query-service-permissions}
 
-To use Query Service, the **[!DNL Manage Queries]** permission must be enabled within Admin Console. This permission allows users to execute ad hoc and batch queries. 
+To use Query Service, the **[!UICONTROL Manage Queries]** permission must be enabled within Admin Console. Access to execute batch queries also requires a Data Distiller license and write data permission.
 
-The following table outlines the effects of the [!DNL Manage Queries] permission:
+The following table outlines the effects of the [!UICONTROL Manage Queries] permission:
 
 | Permission | Function |
 |---|---|
-| [!DNL Manage Queries] (without write data permission)| Provides access to execute ad hoc queries |
-| [!DNL Manage Queries] (with write data permission) | Provides access to execute batch queries |
+| [!UICONTROL Manage Queries] (without write data permission)| Provides access to execute ad hoc queries |
+| [!UICONTROL Manage Queries] (with write data permission) | Provides access to execute batch queries for organizations with a Data Distiller license |
 
 {style="table-layout:auto"}
 

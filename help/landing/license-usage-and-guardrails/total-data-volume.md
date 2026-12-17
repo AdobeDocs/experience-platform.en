@@ -2,16 +2,10 @@
 title: Total Data Volume Metric
 description: Learn about the new Total Data Volume metric and how it replaces the previous average profile richness metric.
 exl-id: 4b21d25c-b82b-4d1a-83ce-b510f02fd160
-TQID: https://experienceleague.adobe.com/rw9ErvR7VeAB1UeNF0tA-nDcY5kG2MbC5Oo5RA9Yvbw
+TQID: 'https://experienceleague.adobe.com/rw9ErvR7VeAB1UeNF0tA-nDcY5kG2MbC5Oo5RA9Yvbw'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: e5ae22e3-a3b0-46ed-804f-9abf1bbe3e74
-    internal-label: Guardrails
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -66,6 +60,12 @@ Total Data Volume is calculated using the following formula:
 This metric reflects the total amount of data stored in the Profile Store that is available for Real-Time Customer Profile to use in engagement workflows. It does **not** include any data stored in the data lake.
 
 Previously, some legacy offers used a "total storage" metric that combined both Profile Store and Data Lake usage. However, Total Data Volume is limited to Profile Store only, providing a more focused view of data relevant to profile-based engagement.
+
+### Why does volume decrease less? {#volume-profile-count}
+
+Total Data Volume counts Profile Store storage across all Profile-enabled datasets, including system-generated datasets. It equals Addressable Audience multiplied by Average Profile Richness. After data expiration or profile deletions, the remaining profiles can hold more data on average. Total Data Volume can therefore decrease less than your profile count, or remain unchanged.
+
+To identify storage contributors, [review dataset-level storage usage](/help/landing/license-usage-and-guardrails/data-management-best-practices.md) and include system-generated datasets before sorting by **[!UICONTROL Profile Storage]**.
 
 ### Do I need to recreate my changes to continue managing my Average Profile Richness?
 

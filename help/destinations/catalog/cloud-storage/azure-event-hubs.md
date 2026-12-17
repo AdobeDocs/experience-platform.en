@@ -4,27 +4,19 @@ title: Azure Event Hubs connection
 description: Create a real-time outbound connection to your [!DNL Azure Event Hubs] storage to stream data from Experience Platform.
 badgeUltimate: label="Ultimate" type="Positive"
 exl-id: f98a389a-bce3-4a80-9452-6c7293d01de3
-TQID: https://experienceleague.adobe.com/gurO8h-YnM2LLpyXm5X0-sdfUaXP11cORwTiJYqczKA
+TQID: 'https://experienceleague.adobe.com/gurO8h-YnM2LLpyXm5X0-sdfUaXP11cORwTiJYqczKA'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -47,9 +39,9 @@ You can create a real-time outbound connection to your [!DNL Azure Event Hubs] s
 * To connect to [!DNL Azure Event Hubs] programmatically, see the [Streaming destinations API tutorial](../../api/streaming-destinations.md).
 * To connect to [!DNL Azure Event Hubs] using the Experience Platform user interface, see the sections below.
 
-![AWS Kinesis in the UI](../../assets/catalog/cloud-storage/event-hubs/catalog.png)
+![Azure Event Hubs destination card in the Experience Platform catalog](../../assets/catalog/cloud-storage/event-hubs/catalog.png){width="750" zoomable="yes"}
 
-## Use Cases {#use-cases}
+## Use cases {#use-cases}
 
 By using streaming destinations such as [!DNL Azure Event Hubs], you can easily feed high-value segmentation events and associated profile attributes into your systems of choice.
 
@@ -109,26 +101,63 @@ To connect to this destination, follow the steps described in the [destination c
 
 ### Authentication information {#authentication-information}
 
+>[!CONTEXTUALHELP]
+>id="platform_destinations_connect_eventhubs_namespace"
+>title="Namespace"
+>abstract="The container in your Azure account that contains the event hub you are connecting to."
+
 #### Standard authentication {#standard-authentication}
 
-![Image of the UI screen showing completed fields for the Azure Event Hubs standard authentication details](../../assets/catalog/cloud-storage/event-hubs/event-hubs-standard-authentication.png)
+![Image of the UI screen showing completed fields for the Azure Event Hubs standard authentication details](../../assets/catalog/cloud-storage/event-hubs/event-hubs-standard-authentication.png){width="500" zoomable="yes"}
 
 If you select the **[!UICONTROL Standard authentication]** type to connect to your HTTP endpoint, input the fields below and select **[!UICONTROL Connect to destination]**:
 
 * **[!UICONTROL SAS Key Name]**: The name of the authorization rule, which is also known as the SAS key name.
-* **[!UICONTROL SAS Key]**: The primary key of the Event Hubs namespace. The `sasPolicy` that the `sasKey` corresponds to must have **manage** rights configured in order for the Event Hubs list to be populated. Learn about authenticating to [!DNL Azure Event Hubs] with SAS keys in the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/event-hubs/authenticate-shared-access-signature).
+* **[!UICONTROL SAS Key]**: The primary key of the Event Hubs namespace. The authorization rule that the **[!UICONTROL SAS Key]** corresponds to must have **manage** rights configured in order for the Event Hubs list to be populated. Learn about authenticating to [!DNL Azure Event Hubs] with SAS keys in the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/event-hubs/authenticate-shared-access-signature).
 * **[!UICONTROL Namespace]**: Fill in your [!DNL Azure Event Hubs] namespace. Learn about [!DNL Azure Event Hubs] namespaces in the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-create#create-an-event-hubs-namespace).
 
-#### Shared Access Signature (SAS) authentication {#sas-authentication}
+#### SAS authentication {#sas-authentication}
 
-![Image of the UI screen showing completed fields for the Azure Event Hubs standard authentication details](../../assets/catalog/cloud-storage/event-hubs/event-hubs-sas-authentication.png)
+![Image of the UI screen showing completed fields for the Azure Event Hubs SAS authentication details](../../assets/catalog/cloud-storage/event-hubs/event-hubs-sas-authentication.png){width="500" zoomable="yes"}
 
-If you select the **[!UICONTROL Standard authentication]** type to connect to your HTTP endpoint, input the fields below and select **[!UICONTROL Connect to destination]**:
+If you select the **[!UICONTROL SAS authentication]** type to connect to your HTTP endpoint, [!DNL Azure Event Hubs] uses a Shared Access Signature (SAS) to authenticate the connection. Input the fields below and select **[!UICONTROL Connect to destination]**:
 
 * **[!UICONTROL SAS Key Name]**: The name of the authorization rule, which is also known as the SAS key name.
-* **[!UICONTROL SAS Key]**: The primary key of the Event Hubs namespace. The `sasPolicy` that the `sasKey` corresponds to must have **manage** rights configured in order for the Event Hubs list to be populated. Learn about authenticating to [!DNL Azure Event Hubs] with SAS keys in the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/event-hubs/authenticate-shared-access-signature).
+* **[!UICONTROL SAS Key]**: The primary key of the Event Hubs namespace. The authorization rule that the **[!UICONTROL SAS Key]** corresponds to must have **manage** rights configured in order for the Event Hubs list to be populated. Learn about authenticating to [!DNL Azure Event Hubs] with SAS keys in the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/event-hubs/authenticate-shared-access-signature).
 * **[!UICONTROL Namespace]**: Fill in your [!DNL Azure Event Hubs] namespace. Learn about [!DNL Azure Event Hubs] namespaces in the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-create#create-an-event-hubs-namespace).
 * **[!UICONTROL Event Hub Name]**: Fill in your [!DNL Azure Event Hub] name . Learn about [!DNL Azure Event Hubs] names in the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create#create-an-event-hub).
+
+#### Service principal authentication {#service-principal-authentication}
+
+![Image of the UI screen showing completed fields for the Azure Event Hubs service principal authentication details](../../assets/catalog/cloud-storage/event-hubs/event-hubs-service-principal-authentication.png){width="500" zoomable="yes"}
+
+>[!CONTEXTUALHELP]
+>id="platform_destinations_connect_eventhubs_tenantid"
+>title="Tenant ID"
+>abstract="The unique identifier for your organization's Microsoft Entra ID directory."
+
+>[!CONTEXTUALHELP]
+>id="platform_destinations_connect_eventhubs_clientid"
+>title="Client ID"
+>abstract="A unique identifier for your registered app. You can retrieve this ID from the Microsoft Entra ID portal where you registered your application."
+
+>[!CONTEXTUALHELP]
+>id="platform_destinations_connect_eventhubs_clientsecret"
+>title="Client secret"
+>abstract="The client secret that is used alongside the client ID to authenticate your app. You can retrieve your client secret from the Microsoft Entra ID portal where you registered your application."
+
+Use **[!UICONTROL Service principal authentication]** if your organization prohibits shared access keys or connection strings. [!DNL Microsoft Entra ID] Service Principal authentication uses a client ID, client secret, and tenant ID instead.
+
+>[!NOTE]
+>
+>You can select service principal authentication for a new destination connection in the UI. However, to change an existing connection from standard or SAS authentication to service principal authentication, you must use the API. See [migrate an existing base connection to Entra ID Service Principal authentication](/help/destinations/api/streaming-destinations.md#azure-eventhubs-migrate-service-principal).
+
+If you select the **[!UICONTROL Service principal authentication]** type to connect to your [!DNL Azure Event Hubs] namespace, input the fields below and select **[!UICONTROL Connect to destination]**:
+
+* **[!UICONTROL Tenant ID]**: The unique identifier for your organization's Microsoft Entra ID directory.
+* **[!UICONTROL Client ID]**: A unique identifier for your registered app. You can retrieve this ID from the Microsoft Entra ID portal where you registered your application.
+* **[!UICONTROL Client secret]**: The client secret that is used alongside the client ID to authenticate your app. You can retrieve your client secret from the Microsoft Entra ID portal where you registered your application.
+* **[!UICONTROL Namespace]**: Fill in your [!DNL Azure Event Hubs] namespace. Learn about [!DNL Azure Event Hubs] namespaces in the [Microsoft documentation](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-create#create-an-event-hubs-namespace).
 
 ### Fill in destination details {#destination-details}
 
@@ -150,7 +179,7 @@ If you select the **[!UICONTROL Standard authentication]** type to connect to yo
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Image of the UI screen showing completed fields for the Azure Event Hubs destination details](../../assets/catalog/cloud-storage/event-hubs/event-hubs-destination-details.png)
+![Image of the UI screen showing completed fields for the Azure Event Hubs destination details](../../assets/catalog/cloud-storage/event-hubs/event-hubs-destination-details.png){zoomable="yes"}
 
 * **[!UICONTROL Name]**: Fill in a name for the connection to [!DNL Azure Event Hubs].
 * **[!UICONTROL Description]**: Provide a description of the connection. Examples: "Premium tier customers", "Customers interested in kitesurfing".
@@ -200,7 +229,7 @@ Regarding the data that is exported for a given profile, it is important to unde
 
 For example, consider this dataflow to an [!DNL Azure Event Hubs] destination where three audiences are selected in the dataflow, and four attributes are mapped to the destination.  
 
-![Amazon Kinesis destination dataflow](/help/destinations/assets/catalog/http/profile-export-example-dataflow.png)
+![Amazon Kinesis destination dataflow](/help/destinations/assets/catalog/http/profile-export-example-dataflow.png){width="750" zoomable="yes"}
 
 A profile export to the destination can be determined by a profile qualifying for or exiting one of the *three mapped audiences*. When the **[!UICONTROL Include mapped audiences only]** option is turned on, the `segmentMembership` object (see [Exported Data](#exported-data) section below) includes only the three mapped audiences. When this option is turned off, other unmapped audiences might also appear in the `segmentMembership` object, if that particular profile is a member of them and if these share the same merge policy as the audience that triggered the export. For example, if a profile qualifies for the **Customer with DeLorean Cars** audience and is also a member of the **Basic Site Active and City - Dallas** audiences, then these other two audiences also appear in the `segmentMembership` object when **[!UICONTROL Include mapped audiences only]** is turned off, provided they share the same merge policy with the **Customer with DeLorean Cars** audience.
 

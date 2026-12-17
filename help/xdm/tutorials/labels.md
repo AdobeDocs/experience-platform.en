@@ -44,17 +44,15 @@ This guide requires a working understanding of the following components of Adobe
 
 To start adding labels, you must first [select an existing schema to edit](../ui/resources/schemas.md#edit) or [create a new schema](../ui/resources/schemas.md#create) to view its structure in the Schema Editor.
 
-To edit the labels for an individual field, you can select the field in the canvas and then select **[!UICONTROL Manage access]** in the right rail.
+To edit the labels for an individual field, select the field in the canvas, then select **[!UICONTROL Apply labels]** in the **[!UICONTROL Field properties]** rail.
 
 >[!IMPORTANT]
 >
 >A maximum of 300 labels can be applied to any schema.
 
-![Select a field from the Schema Editor canvas](../images/tutorials/labels/manage-access.png)
-
 You can also select the **[!UICONTROL Labels]** tab, choose the desired field from the list, and select **[!UICONTROL Apply Access and Data Governance Labels]** in the right rail.
 
-![Select a field from the [!UICONTROL Labels] tab](../images/tutorials/labels/select-field-on-labels-tab.png)
+![The [!UICONTROL Labels] tab of the Schemas workspace with Apply access and data governance labels highlighted.](../images/tutorials/labels/schema-labels-tab-apply-governance.png)
 
 To edit the labels for the entire schema, in the **[!UICONTROL Labels]** tab, select the checkbox under the filter icon. This selects every available field in the schema. Next, select **[!UICONTROL Apply Access and Data Governance Labels]** in the right rail.
 
@@ -69,6 +67,10 @@ To edit the labels for the entire schema, in the **[!UICONTROL Labels]** tab, se
 ## Edit the labels for the schema or field {#edit-labels}
 
 A dialog appears that allows you to edit the labels for the selected field. If you selected an individual object-type field, the right rail lists the sub-fields that the applied labels will propagate to.
+
+>[!NOTE]
+>
+>Labels inherited from a parent field cannot be removed directly from a child field. To remove an inherited label, edit the labels on the parent field where it was applied.
 
 ![The Apply Access and Data Governance Labels dialog with the selected fields highlighted.](../images/tutorials/labels/edit-labels.png)
 
@@ -91,6 +93,20 @@ Once you are satisfied with your chosen labels, select **[!UICONTROL Save]** to 
 The **[!UICONTROL Labels]** tab reappears, showing the applied labels for the schema.
 
 ![The Labels tab of the schemas workspace with the applied field labels highlighted.](../images/tutorials/labels/field-labels-added.png)
+
+## View labels in the schema tree {#view-labels-schema-tree}
+
+From the **[!UICONTROL Structure]** tab, select the settings icon (![The setting icon.](../../images/icons/settings.png)) in the upper-right of the canvas to view labels directly in the schema tree.
+
+![The Structure tab with the settings icon and dialog highlighted.](../images/tutorials/labels/schema-structure-settings.png)
+
+A dialog appears with the following options.
+
+Select **[!UICONTROL Show directly applied labels]** to display a label icon and code next to fields with directly applied labels. Select **[!UICONTROL Show inherited labels]** to display inherited label icons and codes. Inherited label information appears in italics.
+
+If you select **[!UICONTROL Show inherited labels]** while **[!UICONTROL Show directly applied labels]** is cleared, Experience Platform automatically selects **[!UICONTROL Show directly applied labels]**. You cannot display only inherited labels.
+
+In the **[!UICONTROL Field properties]** rail, label details are organized into **[!UICONTROL Directly applied labels]** and **[!UICONTROL Inherited labels]** sections. These details remain available in the rail even when the tree display options are cleared. Use **[!UICONTROL Apply labels]** to add or edit labels for the selected field.
 
 ## Next steps
 

@@ -2,6 +2,18 @@
 title: Rokt
 description: Learn how to connect Adobe Experience Platform audiences to Rokt to improve campaign performance through smarter targeting, suppression, and personalization.
 exl-id: 50eaefeb-d394-49b1-9748-5d68f11b79a0
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # [!DNL Rokt] connection {#rokt-destination}
 
@@ -98,7 +110,7 @@ To authenticate to the destination, fill in the required fields and select **[!U
 * **[!UICONTROL Username]**: Your API Key, provided by your [!DNL Rokt] Account Manager.
 * **[!UICONTROL Password]**: Your API Secret, provided by your [!DNL Rokt] Account Manager.
 
-    ![The [!DNL Rokt] destination configuration screen in [!DNL Experience Platform], with account details, authentication fields, and destination details filled in.](/help/destinations/assets/catalog/advertising/rokt/aep-configure-destination.png)
+    ![The [!DNL Rokt] destination configuration screen in [!DNL Experience Platform], with account details, authentication fields, and destination details filled in.](/help/destinations/assets/catalog/advertising/rokt/aep-configure-destination.png){width="500" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
@@ -140,7 +152,7 @@ The [!DNL Rokt] destination supports the mapping of identity namespaces from [!D
 
 Here is an example of a full mapping:
 
-![The mapping step of the [!DNL Rokt] destination activation workflow in [!DNL Experience Platform], with source and target identity fields configured.](/help/destinations/assets/catalog/advertising/rokt/aep-identity-mapping.png)
+![The mapping step of the [!DNL Rokt] destination activation workflow in [!DNL Experience Platform], with source and target identity fields configured.](/help/destinations/assets/catalog/advertising/rokt/aep-identity-mapping.png){width="750" zoomable="yes"}
 
 >[!NOTE]
 >

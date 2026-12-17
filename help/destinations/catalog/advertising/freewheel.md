@@ -3,6 +3,18 @@ title: FreeWheel connection
 description: Learn how to activate audiences from Adobe Experience Platform to FreeWheel for programmatic advertising across connected TV, display, and video inventory.
 badge: label="Beta" type="Informative"
 exl-id: 1f1d3e57-a8ef-4971-b3d1-43521bd158bb
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # [!DNL FreeWheel] connection {#freewheel}
 
@@ -81,7 +93,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 Authentication to the [!DNL FreeWheel] destination is handled automatically by Adobe. No credentials or API keys are required from you during authentication. Adobe manages the secure connection to [!DNL FreeWheel] on your behalf.
 
-![Screenshot of the authentication step for the FreeWheel destination.](../../assets/catalog/advertising/freewheel/connect-destination.png)
+![Screenshot of the authentication step for the FreeWheel destination.](../../assets/catalog/advertising/freewheel/connect-destination.png){zoomable="yes"}
 
 Select **[!UICONTROL Connect to destination]** to proceed to the destination details step.
 
@@ -94,7 +106,7 @@ Select **[!UICONTROL Connect to destination]** to proceed to the destination det
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Sample screenshot showing how to fill in details for the FreeWheel destination.](../../assets/catalog/advertising/freewheel/destination-details.png)
+![Sample screenshot showing how to fill in details for the FreeWheel destination.](../../assets/catalog/advertising/freewheel/destination-details.png){zoomable="yes"}
 
 * **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 * **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
@@ -115,16 +127,23 @@ When you are finished providing details for your destination connection, select 
 
 >[!IMPORTANT]
 >
->* To activate data, you need the **[!UICONTROL View Destinations]**, **[!UICONTROL Activate Destinations]**, **[!UICONTROL View Profiles]**, and **[!UICONTROL View Segments]** [access control permissions](/help/access-control/home.md#permissions). Read the [access control overview](/help/access-control/ui/overview.md) or contact your product administrator to obtain the required permissions.
+>* To activate data without changing the export schedule, you need the **[!UICONTROL View Destinations]**, **[!UICONTROL Activate Destinations]**, **[!UICONTROL View Profiles]**, and **[!UICONTROL View Segments]** [access control permissions](/help/access-control/home.md#permissions). Read the [access control overview](/help/access-control/ui/overview.md) or contact your product administrator to obtain the required permissions.
+>* Unlike most other batch destinations, [!DNL FreeWheel] sets the export schedule at the destination level instead of the audience level. To change the export schedule, you need the **[!UICONTROL Manage Destinations]** [access control permission](/help/access-control/home.md#permissions).
 >* To export *identities*, you need the **[!UICONTROL View Identity Graph]** [access control permission](/help/access-control/home.md#permissions). <br> ![Select identity namespace highlighted in the workflow to activate audiences to destinations.](/help/destinations/assets/overview/export-identities-to-destination.png "Select identity namespace highlighted in the workflow to activate audiences to destinations."){width="100" zoomable="yes"}
 
 Read [Activate audience data to batch profile export destinations](/help/destinations/ui/activate-batch-profile-destinations.md) for instructions on activating audiences to this destination.
 
 ### Schedule audience exports {#schedule}
 
-![Screenshot of the Scheduling step in the FreeWheel activation workflow.](../../assets/catalog/advertising/freewheel/scheduling.png)
+![Screenshot of the Scheduling step in the FreeWheel activation workflow.](../../assets/catalog/advertising/freewheel/scheduling.png){width="750" zoomable="yes"}
 
-In the **[!UICONTROL Scheduling]** step, configure the export schedule for each audience. [!DNL FreeWheel] uses a hybrid export model: the first export for each activated audience is a full snapshot, followed by daily incremental updates.
+In the **[!UICONTROL Scheduling]** step, configure the export schedule for the destination. [!DNL FreeWheel] uses a hybrid export model: the first export for each activated audience is a full snapshot, followed by daily incremental updates.
+
+>[!NOTE]
+>
+>The export schedule that you configure applies to the destination, not to individual audiences. When you activate new audiences to a destination that already has a schedule, the existing schedule is automatically populated in the **[!UICONTROL Scheduling]** step. Only users with the **[!UICONTROL Manage Destinations]** permission can change the populated schedule during activation.
+>
+>The destination details page does not offer an **[!UICONTROL Edit schedule]** option for [!DNL FreeWheel]. To change the schedule for an already-activated audience, select **[!UICONTROL Activate audiences]** from the destination details page without selecting an audience first, then proceed through the activation workflow to the **[!UICONTROL Scheduling]** step.
 
 Configure the following fields:
 
@@ -147,7 +166,7 @@ In the mapping step, select the source fields from your Experience Platform prof
 
 If your [!DNL FreeWheel] account supports identity types that are not listed in the [supported identities](#supported-identities) table, you can map to them by manually entering the identity name in the target field instead of selecting from the predefined list.
 
-![Screenshot showing a custom identity name typed directly into the target field in the mapping step.](../../assets/catalog/advertising/freewheel/custom-identity.png)
+![Screenshot showing a custom identity name typed directly into the target field in the mapping step.](../../assets/catalog/advertising/freewheel/custom-identity.png){width="750" zoomable="yes"}
 
 The following are example mappings. Your actual mappings will depend on your profile schema and the identity types your [!DNL FreeWheel] account supports.
 

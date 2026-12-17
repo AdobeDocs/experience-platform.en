@@ -2,20 +2,10 @@
 title: Audience evaluation methods
 description: Learn about the different types of evaluation methods available on Adobe Experience Platform.
 exl-id: 54513369-42fa-4bab-803a-21d6dcd87660
-TQID: https://experienceleague.adobe.com/8iY6abeBSNBuUYJdDrSVNE0qt17fJlTzYz-SgQ7EJCk
+TQID: 'https://experienceleague.adobe.com/8iY6abeBSNBuUYJdDrSVNE0qt17fJlTzYz-SgQ7EJCk'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -34,6 +24,10 @@ Adobe Experience Platform offers a variety of evaluation methods for segmenting 
 Batch segmentation is a segmentation evaluation method that you can use to move profile data all at once to create your corresponding audiences. You can use batch segmentation to create detailed and rich audiences to target large groups of profiles.
 
 For more information on batch segmentation, please read the [batch segmentation overview](./batch-segmentation.md).
+
+### [!BADGE Limited Availability]{type=Informative} Flexible batch schedules {#flexible-batch-schedules}
+
+Use flexible batch schedules to add audiences to custom schedules, so you can control when they are evaluated. For more information on flexible batch schedules, read the [flexible batch schedules guide](/help/segmentation/methods/flexible-batch-schedules.md).
 
 ### Flexible audience evaluation
 

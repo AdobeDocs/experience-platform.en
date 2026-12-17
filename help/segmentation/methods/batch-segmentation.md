@@ -2,22 +2,10 @@
 title: Batch Segmentation Guide
 description: Learn about batch segmentation including what it is, how to create an audience evaluated using batch segmentation, and how to view your audiences created using batch segmentation.
 exl-id: b6fba2fb-8eec-4429-92fd-ece5c79d379d
-TQID: https://experienceleague.adobe.com/e8XU0O7Q0g2N0D9tRX3IuOxIOLYI2-AVvseWGZ00Jwo
+TQID: 'https://experienceleague.adobe.com/e8XU0O7Q0g2N0D9tRX3IuOxIOLYI2-AVvseWGZ00Jwo'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -144,7 +132,7 @@ In Audience Portal, select **[!UICONTROL Create audience]**.
 
 ![The Create audience button is highlighted in Audience Portal.](../images/methods/batch/select-create-audience.png)
 
-A popover appears. Select **[!UICONTROL Build rules]** to enter Segment Builder.
+A popover appears. Select **[!UICONTROL Build rules]** to enter Audience Builder.
 
 ![The Build rules button is highlighted in the create audience popover.](../images/methods/batch/select-build-rules.png)
 
@@ -152,7 +140,7 @@ After creating your segment definition, select **[!UICONTROL Batch]** as the **[
 
 ![The segment definition is displayed. The evaluation type is highlighted, showing the segment definition can be evaluated using streaming segmentation.](../images/methods/batch/batch-evaluation-method.png)
 
-To learn more about creating segment definitions, please read the [Segment Builder guide](../ui/segment-builder.md)
+To learn more about creating segment definitions, please read the [Audience Builder guide](../ui/audience-builder.md)
 
 >[!ENDTABS]
 
@@ -306,3 +294,5 @@ This guide explains how to create a segment definition that can be evaluated usi
 To learn more about using the Experience Platform user interface, please read the [Segmentation user guide](../ui/overview.md).
 
 For frequently asked questions about batch segmentation, please read the [batch segmentation section of the FAQ](../faq.md#batch-segmentation).
+
+To learn about flexible batch schedules, read the [flexible batch schedules tutorial](/help/segmentation/methods/flexible-batch-schedules.md).

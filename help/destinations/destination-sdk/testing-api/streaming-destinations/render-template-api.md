@@ -2,18 +2,19 @@
 description: Learn how to use the destination testing API to validate the output to your streaming destination, based on your message transformation template.
 title: Validate exported profile structure
 exl-id: e64ea89e-6064-4a05-9730-e0f7d7a3e1db
-TQID: https://experienceleague.adobe.com/fW6k1ec2bmzNhEJyqQAYJrWB-7fwOJ7gO2vdvbYGsFk
+TQID: 'https://experienceleague.adobe.com/fW6k1ec2bmzNhEJyqQAYJrWB-7fwOJ7gO2vdvbYGsFk'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -28,7 +29,7 @@ This page lists and describes all the API operations that you can perform using 
 
 ## Getting started with render template API operations {#get-started}
 
-Before continuing, please review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
+Before continuing, review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
 
 ## Render exported profiles based on the message transformation template {#render-exported-data}
 
@@ -51,7 +52,7 @@ POST authoring/testing/template/render
 | -------- | ----------- |
 | `destinationId` | The ID of the destination configuration for which you are rendering exported profiles. |
 | `template` | The character-escaped version of the template based on which you are rendering exported profiles. |
-| `profiles` | *Optional*. You can add profiles to the request body. If you don't add any profiles, Experience Platform will automatically generate and add profiles to the request. <br> If you'd like to add profiles to the body of the call, you can generate some by using the [Sample profile generation API](sample-profile-generation-api.md). |
+| `profiles` | *Optional*. You can add profiles to the request body. If you do not add any profiles, Experience Platform will automatically generate and add profiles to the request. <br> If you want to add profiles to the body of the call, you can generate some by using the [Sample profile generation API](sample-profile-generation-api.md). |
 
 {style="table-layout:auto"}
 

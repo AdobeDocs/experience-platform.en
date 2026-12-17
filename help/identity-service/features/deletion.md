@@ -2,18 +2,19 @@
 title: Deletions in Identity Service
 description: This document provides an overview of the various mechanisms that you can use to delete your identity data in Experience Platform, and to provide clarity on how identity graphs may be impacted.
 exl-id: 0619d845-71c1-4699-82aa-c6436815d5b3
-TQID: https://experienceleague.adobe.com/NjcJ2bCtpJA6rCqhv3rogjaRaUEQZd4mDI2p-CqQ6-A
+TQID: 'https://experienceleague.adobe.com/NjcJ2bCtpJA6rCqhv3rogjaRaUEQZd4mDI2p-CqQ6-A'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
@@ -37,7 +38,7 @@ The document below references the following features of Experience Platform:
   * [Identity namespaces](./namespaces.md): Identity namespaces are a component of Identity Service that serve as indicators of the context to which an identity relates. For example, they distinguish a value of "name<span>@email.com" as an email address or "443522" as a numeric CRMID.
 * [Catalog Service](../../catalog/home.md): Explore the data lineage, metadata, file descriptions, directories, and datasets within the data lake.
 * [Data hygiene](../../hygiene/home.md): Manage your stored consumer data by scheduling automated dataset expirations or or deleting individual records from one dataset or all datasets.
-* [Adobe Experience Platform Privacy Service](../../privacy-service/home.md): Manage customer requests for accessing, opting out of sale, or deleting their personal data across Adobe Experience Cloud applications.
+* [Adobe Experience Platform Privacy Service](../../privacy-service/home.md): Manage customer requests for accessing, opting out of sale, or deleting their personal data across Adobe CX Enterprise applications.
 * [Real-Time Customer Profile](../../profile/home.md): Provides a unified, customer profile in real-time based on aggregated data from multiple sources.
 
 ## Single identity deletions
@@ -61,28 +62,27 @@ The table below provides a breakdown of single identity deletion in Privacy Serv
 
 {style="table-layout:auto"}
 
-## Dataset deletion
+### Single identity deletion through record deletes
 
-The following sections outline the mechanisms that can be used to delete datasets and associated identity linkages in Experience Platform.
+When a Data Lifecycle record-delete work order specifies a single identity, only that identity and its associated links are removed from the identity graph. If the graph contains only two identities, the graph is removed because Identity Service does not support single-node graphs.
 
-### Dataset deletion in Catalog Service
+## Identity deletion through dataset deletion
 
-You can use the Catalog Service to submit requests for dataset deletion. For more information on how to delete datasets with Catalog Service, read the guide on [deleting objects using the Catalog Service API](../../catalog/api/delete-object.md). Alternatively, you can use Experience Platform UI to submit requests for dataset deletion. For more information, read the [datasets user guide](../../catalog/datasets/user-guide.md#delete-a-dataset).
+When you delete a dataset, its identity linkages are removed. Identities can remain in a graph if other datasets still provide links between them.
+
+### Delete a dataset
+
+You can delete a dataset through the Experience Platform UI. For more information on how to delete datasets, read the [datasets user guide](../../catalog/datasets/user-guide.md#delete-a-dataset). Alternatively, you can submit a deletion request through the Catalog Service API. For more information, read the guide on [deleting objects using the Catalog Service API](../../catalog/api/delete-object.md).
 
 ### Dataset expirations in Data hygiene
 
 The [[!UICONTROL Data Hygiene] workspace](../../hygiene/ui/overview.md) in the Adobe Experience Platform UI allows you to schedule expirations for datasets. When a dataset reaches its expiration date, the data lake, Identity Service, and Real-Time Customer Profile begin separate processes to remove the dataset's contents from their respective services. For more information, read the guide on [managing dataset expirations using the [!UICONTROL Data Hygiene] workspace](../../hygiene/ui/dataset-expiration.md).
 
-The table below provides a breakdown of differences between dataset deletion in Catalog Service and Data hygiene:
+Dataset deletion and scheduled expiration use the same deletion process. The difference is when deletion begins: when you submit a deletion request or when the dataset reaches its expiration date.
 
-| Dataset deletion | Catalog Service | Data hygiene |
-| --- | --- | --- |
-| Accepted use cases |  Delete full datasets and their associated identity information in Experience Platform. | Management of data stored in Experience Platform. |
-| Estimated latency | Days | Days |
-| Services impacted | Dataset deletion through Catalog Service deletes data from Identity Service, Real-Time Customer Profile, and data lake. | Dataset deletion through Data hygiene deletes data from Identity Service, Real-Time Customer Profile, and data lake. |
-| Deletion pattern | Delete linked identities from Identity Service established by a particular dataset. | Delete linked identities from Identity Service established by a particular dataset, based on expiration schedule. |
+Data in the data lake and Real-Time Customer Profile is soft-deleted before it is physically removed. Identity Service removes the associated identity linkages through a daily job. For the stages and completion times of scheduled dataset expiration, see the [dataset expiration processing timelines](../../hygiene/data-lifecycle-processing-timelines.md#dataset-expiration-timelines).
 
-{style="table-layout:auto"}
+You can recreate a deleted dataset using the same name, which also retains the same SQL table name. However, the recreated dataset receives a new dataset ID. Recreate any source dataflows that need to write to the new dataset.
 
 ## Different states of identity graphs after deletion
 

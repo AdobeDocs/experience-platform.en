@@ -2,27 +2,19 @@
 title: SFTP connection
 description: Create a live outbound connection to your SFTP server to periodically export delimited data files from Adobe Experience Platform.
 exl-id: 27abfc38-ec19-4321-b743-169370d585a0
-TQID: https://experienceleague.adobe.com/jKSSje0ZycU-dtNXnDtr-qEIVXFj6j8U3oW01xGRTW4
+TQID: 'https://experienceleague.adobe.com/jKSSje0ZycU-dtNXnDtr-qEIVXFj6j8U3oW01xGRTW4'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # SFTP connection
 
@@ -39,7 +31,7 @@ This destination is available in the following [!DNL Adobe CX Enterprise] applic
 
 ## Destination changelog {#changelog}
 
-With the July 2023 Experience Platform release, the SFTP destination provides new functionality, as listed below:
+With the July 2023 [!DNL Experience Platform] release, the SFTP destination provides new functionality, as listed below:
 
 * [Dataset export support](/help/destinations/ui/export-datasets.md).
 * Additional [file naming options](/help/destinations/ui/activate-batch-profile-destinations.md#scheduling).
@@ -56,7 +48,7 @@ Create a live outbound connection to your SFTP server to periodically export del
 
 ## Connect to SFTP through API or UI {#connect-api-or-ui}
 
-* To connect to your SFTP storage location using the Experience Platform user interface, read the sections [Connect to the destination](#connect) and [Activate audiences to this destination](#activate) below.
+* To connect to your SFTP storage location using the [!DNL Experience Platform] user interface, read the sections [Connect to the destination](#connect) and [Activate audiences to this destination](#activate) below.
 * To connect to your SFTP storage location programmatically, read the [Activate audiences to file-based destinations by using the Flow Service API tutorial](../../api/activate-segments-file-based-destinations.md).
 
 ## Supported audiences {#supported-audiences}
@@ -103,20 +95,52 @@ See the table below for information about the destination export type and freque
 
 {style="table-layout:auto"}
 
-![SFTP profile-based export type highlighted in the destinations catalog.](../../assets/catalog/cloud-storage/sftp/catalog.png)
+![SFTP profile-based export type highlighted in the destinations catalog.](../../assets/catalog/cloud-storage/sftp/catalog.png){width="750" zoomable="yes"}
 
 ## Export datasets {#export-datasets}
 
 This destination supports dataset exports. For complete information on how to set up dataset exports, read the tutorials: 
 
-* How to [export datasets using the Experience Platform user interface](/help/destinations/ui/export-datasets.md). 
+* How to [export datasets using the Experience Platform user interface](/help/destinations/ui/export-datasets.md).
 * How to [export datasets programmatically using the Flow Service API](/help/destinations/api/export-datasets.md).
 
 ## File format of the exported data {#file-format}
 
-When exporting *audience data*, Experience Platform creates a `.csv`, `parquet`, or `.json` file in the storage location that you provided. For more information about the files, see the [supported file formats for export](../../ui/activate-batch-profile-destinations.md#supported-file-formats-export) section in the audience activation tutorial.
+When exporting *audience data*, [!DNL Experience Platform] creates a `.csv`, `parquet`, or `.json` file in the storage location that you provided. For more information about the files, see the [supported file formats for export](../../ui/activate-batch-profile-destinations.md#supported-file-formats-export) section in the audience activation tutorial.
 
-When exporting *datasets*, Experience Platform creates a `.parquet` or `.json` file in the storage location that you provided. For more information about the files, see the [verify successful dataset export](../../ui/export-datasets.md#verify) section in the export datasets tutorial.
+When exporting *datasets*, [!DNL Experience Platform] creates a `.parquet` or `.json` file in the storage location that you provided. For more information about the files, see the [verify successful dataset export](../../ui/export-datasets.md#verify) section in the export datasets tutorial.
+
+## File encryption {#file-encryption}
+
+### Encryption standard
+
+When you provide an **[!UICONTROL Encryption key]**, Experience Platform encrypts each exported file with standard OpenPGP, as defined by [RFC 4880](https://www.rfc-editor.org/rfc/rfc4880). The encrypted file is a binary OpenPGP message with a `.gpg` extension. You can decrypt the file with any standard OpenPGP client, including GnuPG with the `gpg --decrypt` command.
+
+The implementation uses standard OpenPGP without a proprietary variant.
+
+### Key handling
+
+SFTP uses hybrid encryption:
+
+* A random AES-128 session key encrypts the file content.
+* The session key is encrypted with your RSA public key. RSA does not encrypt the file content directly.
+* A new session key is generated for each file. Each encrypted file starts with a random 16-byte prefix that randomizes the cipher state, so no key material is reused across an export.
+
+### Encryption process
+
+The encryption process uses AES-128 in OpenPGP CFB mode. The payload is ZLIB-compressed before encryption. GCM and CBC modes are not supported. No RSA key size restriction is enforced. You can use 2048-bit, 3072-bit, or 4096-bit RSA keys. Provide the public key as a Base64-encoded key or a raw ASCII-armored PGP public key block.
+
+### Key custody
+
+Adobe stores only your public key. Adobe does not request, transmit, or store your private key. Experience Platform encrypts outbound files but does not decrypt them.
+
+### Integrity protection
+
+Files are encrypted but not digitally signed. Integrity is protected by the OpenPGP Modification Detection Code (MDC), which uses SHA-1 for this packet type. The MDC detects tampering and is not a digital signature. This protection does not rely on SHA-1 collision resistance.
+
+### Transport encryption
+
+File encryption applies to all destinations. Encryption is applied as a stream while each file is written to the destination, so no unencrypted file is ever placed in your SFTP location. File encryption is separate from transport encryption. SFTP delivery uses SSH.
 
 ## SFTP server connection requirements {#sftp-connection-requirements}
 
@@ -129,6 +153,24 @@ For optimal performance, your SFTP server should allow at least one concurrent c
 If you schedule exports for 100 audiences or datasets simultaneously, your SFTP server should allow at least 30 concurrent connections.
 
 Properly configuring your SFTP server's connection limits helps prevent failed exports and ensures reliable data delivery from [!DNL Adobe Experience Platform].
+
+## Supported SSH algorithms {#supported-ssh-algorithms}
+
+If your SFTP server restricts which SSH algorithms it accepts, ensure it supports at least one algorithm from each category in the table below. The connection negotiates the standard intersection of the client and server algorithm lists. No additional algorithm restrictions are imposed. Each list is in order of preference.
+
+| Algorithm type | Supported algorithms |
+|---|---|
+| Key exchange (KEX) | `curve25519-sha256`, `curve25519-sha256@libssh.org`, `ecdh-sha2-nistp256`, `ecdh-sha2-nistp384`, `ecdh-sha2-nistp521`, `diffie-hellman-group-exchange-sha256`, `diffie-hellman-group16-sha512`, `diffie-hellman-group18-sha512`, `diffie-hellman-group14-sha256` |
+| Host key (server host key) | `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`, `rsa-sha2-512`, `rsa-sha2-256` |
+| Cipher | `aes128-ctr`, `aes192-ctr`, `aes256-ctr`, `aes128-gcm@openssh.com`, `aes256-gcm@openssh.com` <br>The same ciphers apply in both directions, client to server and server to client. |
+| Message authentication code (MAC) | `hmac-sha2-256-etm@openssh.com`, `hmac-sha2-512-etm@openssh.com`, `hmac-sha1-etm@openssh.com`, `hmac-sha2-256`, `hmac-sha2-512`, `hmac-sha1` <br>AES-GCM ciphers do not use a separate MAC. |
+| Client public key authentication | `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`, `rsa-sha2-512`, `rsa-sha2-256` |
+
+{style="table-layout:auto"}
+
+The SFTP destination uses an SSH library embedded in the application. It does not use the OpenSSH client, so `~/.ssh/config` and equivalent files do not apply. Adobe acts as the SSH client. You or your SFTP provider manage the server configuration.
+
+For a restricted SFTP server, run a test export before using the connection in production. Verify a test export with your own OpenPGP tooling before relying on the connection in production.
 
 ## Connect to the destination {#connect}
 
@@ -148,44 +190,48 @@ To connect to this destination, follow the steps described in the [destination c
 >[!CONTEXTUALHELP]
 >id="platform_destinations_connect_sftp_ssh"
 >title="Private SSH key"
->abstract="The private SSH key must be an RSA-formatted, Base64-encoded string, and must not be password-protected."
+>abstract="The private SSH key must be an RSA-formatted, Base64-encoded string, and must not be password-protected. Enter the Base64 string on one continuous line, without spaces, other whitespace, or trailing end-of-line characters."
 
 If you select the **[!UICONTROL SFTP with password]** authentication type to connect to your SFTP location:
 
-![SFTP destination basic authentication with password.](../../assets/catalog/cloud-storage/sftp/stfp-basic-authentication.png)
+![SFTP destination basic authentication with password.](../../assets/catalog/cloud-storage/sftp/stfp-basic-authentication.png){width="500" zoomable="yes"}
 
-* **[!UICONTROL Domain]**: The address of your SFTP storage location;
-* **[!UICONTROL Username]**: The username to log into your SFTP storage location;
-* **[!UICONTROL Port]**: The port used by your SFTP storage location;
+* **[!UICONTROL Domain]**: The address of your SFTP storage location.
+* **[!UICONTROL Username]**: The username to log into your SFTP storage location.
+* **[!UICONTROL Port]**: The port used by your SFTP storage location.
 * **[!UICONTROL Password]**: The password to log into your SFTP storage location.
 * **[!UICONTROL Encryption key]**: Optionally, you can attach your RSA-formatted public key to add encryption to your exported files. View an example of a correctly formatted encryption key in the image below.
 
-  ![Image showing an example of a correctly formatted PGP key in the UI.](../../assets/catalog/cloud-storage/sftp/pgp-key.png)
+  ![Image showing an example of a correctly formatted PGP key in the UI.](../../assets/catalog/cloud-storage/sftp/pgp-key.png){zoomable="yes"}
 
 
 If you select the **[!UICONTROL SFTP with SSH key]** authentication type to connect to your SFTP location:
 
-![SFTP destination SSH key authentication.](../../assets/catalog/cloud-storage/sftp/sftp-ssh-key-authentication.png)
+![SFTP destination SSH key authentication.](../../assets/catalog/cloud-storage/sftp/sftp-ssh-key-authentication.png){width="500" zoomable="yes"}
 
-* **[!UICONTROL Domain]**: Fill in the IP address or the domain name of your SFTP account
-* **[!UICONTROL Port]**: The port used by your SFTP storage location;
-* **[!UICONTROL Username]**: The username to log into your SFTP storage location;
-* **[!UICONTROL SSH Key]**: The private SSH key used to log into your SFTP storage location. The private key must be an RSA-formatted, Base64-encoded string, and must not be password-protected.
+* **[!UICONTROL Domain]**: Fill in the IP address or the domain name of your SFTP account.
+* **[!UICONTROL Port]**: The port used by your SFTP storage location.
+* **[!UICONTROL Username]**: The username to log into your SFTP storage location.
+* **[!UICONTROL SSH Key]**: The private SSH key used to sign in to your SFTP storage location. The private key must be an RSA-formatted, Base64-encoded string, and must not be password-protected. Enter the Base64 string on one continuous line, without spaces, other whitespace, or trailing end-of-line characters. Text editors can add line breaks or trailing end-of-line characters when you save the string.
 * **[!UICONTROL Encryption key]**: Optionally, you can attach your RSA-formatted public key to add encryption to your exported files. View an example of a correctly formatted encryption key in the image below.
 
-    ![Image showing an example of a correctly formatted PGP key in the UI.](../../assets/catalog/cloud-storage/sftp/pgp-key.png)
+    ![Image showing an example of a correctly formatted PGP key in the UI.](../../assets/catalog/cloud-storage/sftp/pgp-key.png){zoomable="yes"}
+
+>[!NOTE]
+>
+>If a valid SSH key returns `Error creating connection: Authentication failed`, check the Base64 string for whitespace or line breaks. These include carriage return and line feed (CR+LF) characters. Re-encode the key as one continuous Base64 line without whitespace, then try connecting again.
     
 ### Destination details {#destination-details}
 
 After establishing the authentication connection to the SFTP location, provide the following information for the destination:
 
-![Destination details fields for the SFTP destination.](../../assets/catalog/cloud-storage/sftp/sftp-destination-details.png)
+![Destination details fields for the SFTP destination.](../../assets/catalog/cloud-storage/sftp/sftp-destination-details.png){zoomable="yes"}
 
-* **[!UICONTROL Name]**: Enter a name that helps you identify this destination in the Experience Platform user interface;
-* **[!UICONTROL Description]**: Enter a description for this destination;
+* **[!UICONTROL Name]**: Enter a name that helps you identify this destination in the [!DNL Experience Platform] user interface.
+* **[!UICONTROL Description]**: Enter a description for this destination.
 * **[!UICONTROL Folder path]**: Enter the path to the folder in your SFTP location where the files will be exported.
-* **[!UICONTROL File type]**: Select the format Experience Platform should use for the exported files. When selecting the [!UICONTROL CSV] option, you can also [configure the file formatting options](../../ui/batch-destinations-file-formatting-options.md).
-* **[!UICONTROL Compression format]**: Select the compression type that Experience Platform should use for the exported files.
+* **[!UICONTROL File type]**: Select the format [!DNL Experience Platform] should use for the exported files. When selecting the [!UICONTROL CSV] option, you can also [configure the file formatting options](../../ui/batch-destinations-file-formatting-options.md).
+* **[!UICONTROL Compression format]**: Select the compression type that [!DNL Experience Platform] should use for the exported files.
 * **[!UICONTROL Include manifest file]**: Toggle this option on if you'd like the exports to include a manifest JSON file that contains information about the export location, export size, and more. The manifest is named using the format `manifest-<<destinationId>>-<<dataflowRunId>>.json`. View a [sample manifest file](/help/destinations/assets/common/manifest-d0420d72-756c-4159-9e7f-7d3e2f8b501e-0ac8f3c0-29bd-40aa-82c1-f1b7e0657b19.json). The manifest file includes the following fields:
   * `flowRunId`: The [dataflow run](/help/dataflows/ui/monitor-destinations.md#dataflow-runs-for-batch-destinations) which generated the exported file. 
   * `scheduledTime`: The time in UTC when the file was exported. 

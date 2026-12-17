@@ -4,13 +4,14 @@ solution: Experience Platform
 title: Basics of Schema Composition
 description: Learn about Experience Data Model (XDM) schemas and the building blocks, principles, and best practices for composing schemas in Adobe Experience Platform.
 exl-id: d449eb01-bc60-4f5e-8d6f-ab4617878f7e
-TQID: https://experienceleague.adobe.com/aWe8rBHi9h54CeVw2w7-s5itqPHoBy3y8ABtRj-J5Ak
+TQID: 'https://experienceleague.adobe.com/aWe8rBHi9h54CeVw2w7-s5itqPHoBy3y8ABtRj-J5Ak'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
 role_v2:
@@ -82,7 +83,7 @@ Schemas define the structure of data ingested into Experience Platform. That dat
 
 To help with this process, key fields within your schemas can be marked as identities. Upon data ingestion, the data in those fields is inserted into the "[!UICONTROL Identity Graph]" for that individual. The graph data can then be accessed by [[!DNL Real-Time Customer Profile]](../../profile/home.md) and other Experience Platform services to provide a stitched-together view of each individual customer.
 
-Fields that are commonly marked as "[!UICONTROL Identity]" include: email address, phone number, [[!DNL Experience Cloud ID (ECID)]](https://experienceleague.adobe.com/docs/id-service/using/home.html), CRM ID, or other unique ID fields. Consider any unique identifiers specific to your organization, as they may be good "[!UICONTROL Identity]" fields as well.
+Fields that are commonly marked as "[!UICONTROL Identity]" include: email address, phone number, [[!DNL ECID]](/help/identity-service/features/ecid.md), CRM ID, or other unique ID fields. Consider any unique identifiers specific to your organization, as they may be good "[!UICONTROL Identity]" fields as well.
 
 To learn more about how identity information can help you deliver digital experiences to your customers, see the [Identity Service overview](../../identity-service/home.md). See the data modeling best practices document for [tips on the use of identities when creating a schema](./best-practices.md#data-validation-fields). 
 
@@ -95,7 +96,7 @@ There are two ways to send identity data to Experience Platform:
 
 `identityMap` is a map-type field that describes the various identity values for an individual, along with their associated namespaces. This field can be used to provide identity information for your schemas, instead of defining identity values within the structure of the schema itself.
 
-The main drawback of using `identityMap` is that identity values are nested and may be harder to work with in tools that expect top-level identity fields, such as Segment Builder or some third-party integrations.
+The main drawback of using `identityMap` is that identity values are nested and may be harder to work with in tools that expect top-level identity fields, such as Audience Builder or some third-party integrations.
 
 >[!NOTE]
 >
@@ -387,7 +388,7 @@ The pros and cons of using objects over free-form fields are listed below.
 
 * Objects are best used when you want to create a logical grouping of certain fields.
 * Objects organize the schema in a more structured manner.
-* Objects indirectly help in creating a good menu structure in the Segment Builder UI. The grouped fields within the schema are directly reflected in the folder structure provided in the Segment Builder UI.
+* Objects indirectly help in creating a good menu structure in the Audience Builder UI. The grouped fields within the schema are directly reflected in the folder structure provided in the Audience Builder UI.
 
 **Cons**:
 

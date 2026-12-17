@@ -3,25 +3,19 @@ title: Magnite Batch Destination
 description: Use this destination to deliver Adobe CDP audiences to the Magnite Streaming platform in batch.
 last-substantial-update: 2024-11-18T00:00:00.000Z
 exl-id: 8cc3890f-84f8-49d1-a329-322c13f9e5af
-TQID: https://experienceleague.adobe.com/P6fNpC1cTwoQImY7TqxqMulwr-A2qAbPs3SgIYIesvU
+TQID: 'https://experienceleague.adobe.com/P6fNpC1cTwoQImY7TqxqMulwr-A2qAbPs3SgIYIesvU'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -130,7 +124,7 @@ If you already have an existing account, you can locate it by changing the Accou
 
 To create a new account, and authenticate it to the destination for the first time, fill in the required "S3 access key" and "S3 secret key" fields (provided to you via your account manager), and select **[!UICONTROL Connect to destination]**
 
-![destination configuration auth fields unfilled](../../assets/catalog/advertising/magnite/destination-batch-config-auth-unfilled.png)
+![destination configuration auth fields unfilled](../../assets/catalog/advertising/magnite/destination-batch-config-auth-unfilled.png){width="750" zoomable="yes"}
 
 >[!NOTE]
 >
@@ -150,7 +144,7 @@ To configure details for the destination, fill in the required and optional fiel
 >
 >The company name must be a string which matches the name of the Amazon S3 delivery bucket you have configured with Magnite and set up in the [authenticate to destination](#authenticate) step. The supported characters include 'a-z', 'A-Z', '0-9', '-'(dash), or '_'(underscore).
 
-![destination configuration auth fields filled](../../assets/catalog/advertising/magnite/destination-batch-config-auth-filled.png)
+![destination configuration auth fields filled](../../assets/catalog/advertising/magnite/destination-batch-config-auth-filled.png){width="750" zoomable="yes"}
 
 >[!NOTE]
 >
@@ -160,7 +154,7 @@ You can then proceed by selecting **[!UICONTROL Next]**
 
 On the next screen, titled "Governance Policy and Enforcement Actions (Optional)", you can optionally select any relevant data governance policies. "Data Export" is generally selected for the Magnite: Batch destination.
 
-![Optional governance policy and enforcement actions](../../assets/catalog/advertising/magnite/destination-batch-config-grouping-policy.png)
+![Optional governance policy and enforcement actions](../../assets/catalog/advertising/magnite/destination-batch-config-grouping-policy.png){width="750" zoomable="yes"}
 
 Once selected, or if you wish to skip this optional screen, select **[!UICONTROL Create]**
 
@@ -182,10 +176,13 @@ Read [Activate audience data to batch profile export destinations](/help/destina
 ### Map attributes and identities {#map}
 
 In the **[!UICONTROL Source field]**, you can select any attribute or identity for your devices. In this example, we've selected a custom IdentityMap called "DeviceId"
-![map desired data fields to the device_id field](../../assets/catalog/advertising/magnite/destination-batch-active-audience-field-mapping.png)
+![map desired data fields to the device_id field](../../assets/catalog/advertising/magnite/destination-batch-active-audience-field-mapping.png){width="750" zoomable="yes"}
 
 In the **[!UICONTROL Target field]**:
-![select the appropriate device type target identity](../../assets/catalog/advertising/magnite/destination-batch-active-audience-select-device-type.png) See [Supported Identities](#supported-identities) for more information.
+
+![select the appropriate device type target identity](../../assets/catalog/advertising/magnite/destination-batch-active-audience-select-device-type.png){width="750" zoomable="yes"}
+
+See [Supported Identities](#supported-identities) for more information.
 In this example, we've selected the **[!UICONTROL Target field]**: magnite_deviceId_CUSTOM, because our **[!UICONTROL Source field]** was defined as a custom IdentityMap: DeviceID. 
 
 >[!NOTE]

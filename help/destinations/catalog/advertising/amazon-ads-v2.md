@@ -1,8 +1,20 @@
 ---
 title: Amazon Ads
 description: Amazon Ads offers a range of options to help you achieve your advertising goals to registered sellers, vendors, book vendors, Kindle Direct Publishing (KDP) authors, app developers, or agencies. The Amazon Ads integration with Adobe Experience Platform provides turn-key integration to Amazon Ads products.
-last-substantial-update: 2026-03-31
+last-substantial-update: 2026-03-31T00:00:00.000Z
 exl-id: 8656e114-af22-4696-b109-ffdf99b5316e
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # Amazon Ads connection {#amazon-ads-v2}
 
@@ -128,11 +140,11 @@ To authenticate to the destination, fill in the required fields and select **[!U
 * **[!UICONTROL Account name]**: Enter a name that helps you identify this destination account. This is especially useful if you have multiple connections to the same destination.
 * **[!UICONTROL Description]** (optional): Add details that help you or your team distinguish between accounts, such as the purpose of the connection or relevant business context.
 
-![Connect to destination dialog in Experience Platform for Amazon Ads](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-connect-to-destination.png)
+![Connect to destination dialog in Experience Platform for Amazon Ads](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-connect-to-destination.png){width="750" zoomable="yes"}
 
 You are redirected to the [!DNL Amazon Ads] interface. Select **[!UICONTROL Allow]** to sign in to your Amazon Account.
 
-![Amazon Ads OAuth authorization prompt asking the user to Allow](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-allow.png)
+![Amazon Ads OAuth authorization prompt asking the user to Allow](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-allow.png){width="750" zoomable="yes"}
 
 After authentication, you are redirected back to [!DNL Adobe Experience Platform] with your new connection.
 
@@ -140,7 +152,7 @@ After authentication, you are redirected back to [!DNL Adobe Experience Platform
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Amazon Ads destination configuration fields in Experience Platform](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-configure-destination.png)
+![Amazon Ads destination configuration fields in Experience Platform](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-configure-destination.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Name]**: A name by which you recognize this destination.
 * **[!UICONTROL Description]**: A description that helps you identify this destination.
@@ -172,7 +184,7 @@ The [!DNL Amazon Ads] destination requires you to configure the following mappin
 | `IdentityMap: Email_LC_SHA256` or `IdentityMap: Email`| `Identity: email` | When your source field contains unhashed attributes, check the **[!UICONTROL Apply transformation]** option to have [!DNL Experience Platform] automatically hash the data on activation.|
 | `xdm: homeAddress.countryCode` | `Identity: countryCode` | Country of the user (2-character ISO code) |
 
-![Identity field mapping configuration for the Amazon Ads destination](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-mapping.png)
+![Identity field mapping configuration for the Amazon Ads destination](../../assets/catalog/advertising/amazon-ads/amazon-ads-v2-mapping.png){width="750" zoomable="yes"}
 
 ### Mapping best practices {#mapping-best-practices}
 

@@ -4,25 +4,19 @@ title: Braze connection
 description: Braze is a comprehensive customer engagement platform that powers relevant and memorable experiences between customers and the brands they love.
 last-substantial-update: 2024-08-20T00:00:00.000Z
 exl-id: 508e79ee-7364-4553-b153-c2c00cc85a73
-TQID: https://experienceleague.adobe.com/9YYwt3GlWNJ5VOzv6Nkzxzsj0J-QFh61pz7g6T02STU
+TQID: 'https://experienceleague.adobe.com/9YYwt3GlWNJ5VOzv6Nkzxzsj0J-QFh61pz7g6T02STU'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
@@ -148,40 +142,40 @@ To correctly map your XDM fields to the [!DNL Braze] destination fields, follow 
 
 In the [!UICONTROL Mapping] step, select **[!UICONTROL Add new mapping]**.
    
-![Braze Destination Add Mapping](../../assets/catalog/mobile-engagement/braze/mapping.png)
+![Braze Destination Add Mapping](../../assets/catalog/mobile-engagement/braze/mapping.png){width="500" zoomable="yes"}
 
 In the [!UICONTROL Source Field] section, click the arrow button next to the empty field.
    
-![Braze Destination Source Mapping](../../assets/catalog/mobile-engagement/braze/mapping-source.png)
+![Braze Destination Source Mapping](../../assets/catalog/mobile-engagement/braze/mapping-source.png){width="750" zoomable="yes"}
 
 In the [!UICONTROL Select source field] window, you can choose between two categories of XDM fields:
 
 * [!UICONTROL Select attributes]: use this option to map a specific field from your XDM schema to a [!DNL Braze] attribute.
 
-![Braze Destination Mapping Source Attribute](../../assets/catalog/mobile-engagement/braze/mapping-attributes.png)
+![Braze Destination Mapping Source Attribute](../../assets/catalog/mobile-engagement/braze/mapping-attributes.png){width="750" zoomable="yes"}
 
 * [!UICONTROL Select identity namespace]: Use this option to map an [!DNL Experience Platform] identity namespace to a [!DNL Braze] namespace.
 
-![Braze Destination Mapping Source Namespace](../../assets/catalog/mobile-engagement/braze/mapping-namespaces.png)
+![Braze Destination Mapping Source Namespace](../../assets/catalog/mobile-engagement/braze/mapping-namespaces.png){width="750" zoomable="yes"}
 
 Choose your source field, then select **[!UICONTROL Select]**.
 
 In the [!UICONTROL Target Field] section, click the mapping icon to the right of the field.
    
-![Braze Destination Target Mapping](../../assets/catalog/mobile-engagement/braze/mapping-target.png)
+![Braze Destination Target Mapping](../../assets/catalog/mobile-engagement/braze/mapping-target.png){width="750" zoomable="yes"}
 
 In the [!UICONTROL Select target field] window, you can choose between two categories of target fields:
 
 * [!UICONTROL Select identity namespace]: Use this option to map [!DNL Experience Platform] identity namespaces to [!DNL Braze] identity namespaces.
 * [!UICONTROL Select custom attributes]: Use this option to map XDM attributes to custom [!DNL Braze] attributes that you defined in your [!DNL Braze] account. <br> You can also use this option to rename existing XDM attributes into [!DNL Braze]. For instance, mapping a `lastName` XDM attribute to a custom `Last_Name` attribute in [!DNL Braze], will create the `Last_Name` attribute in [!DNL Braze], if it doesn't already exist, and map the `lastName` XDM attribute to it.
   
-![Braze Destination Target Mapping Fields](../../assets/catalog/mobile-engagement/braze/mapping-target-fields.png)
+![Braze Destination Target Mapping Fields](../../assets/catalog/mobile-engagement/braze/mapping-target-fields.png){width="750" zoomable="yes"}
 
 Choose your target field, then select **[!UICONTROL Select]**.
 
 You should now see your field mapping in the list.
    
-![Braze Destination Mapping Complete](../../assets/catalog/mobile-engagement/braze/mapping-complete.png)
+![Braze Destination Mapping Complete](../../assets/catalog/mobile-engagement/braze/mapping-complete.png){width="750" zoomable="yes"}
    
 To add more mappings, repeat the previous steps.
 
@@ -196,7 +190,7 @@ Let's say your XDM profile schema and your [!DNL Braze] instance contain the fol
 
 The correct mapping would look like this:
 
-![Braze Destination Mapping Example](../../assets/catalog/mobile-engagement/braze/mapping-example.png)
+![Braze Destination Mapping Example](../../assets/catalog/mobile-engagement/braze/mapping-example.png){width="750" zoomable="yes"}
 
 ## Exported data {#exported-data}
 

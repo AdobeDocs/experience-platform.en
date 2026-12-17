@@ -1,31 +1,21 @@
 ---
 title: Kevel Connection
 description: Use the Kevel streaming destination to activate audiences into Kevel's UserDB and Segment Management APIs for real-time targeting at decision time.
-last-substantial-update: 2026-06-18
+last-substantial-update: 2026-06-18T00:00:00.000Z
 exl-id: 53ce2864-6a3b-4859-b14d-a03c2ce18884
-TQID: https://experienceleague.adobe.com/nJ7SPoowD09LIODa9JajFZXnzw28ovZRV0-bZSIIrYY
+TQID: 'https://experienceleague.adobe.com/nJ7SPoowD09LIODa9JajFZXnzw28ovZRV0-bZSIIrYY'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-  - id: daec7ead-f475-492a-a3b3-02ae08565d6f
-    internal-label: Implementation
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
-  - id: ee602049-8a18-43df-9299-a689a025a371
-    internal-label: Use cases
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
@@ -69,7 +59,7 @@ The [!DNL Kevel] destination supports activation for any identity that your appl
 
 | Identity namespace | Description                     | Typical usage                                                  |
 |--------------------|---------------------------------|----------------------------------------------------------------|
-| **ECID**           | Experience Cloud ID             | Used for onsite personalization and cross-Adobe identification.|
+| **ECID**           | ECID             | Used for onsite personalization and cross-Adobe identification.|
 | **GAID**           | Google Advertising ID           | Used for Android app/device traffic.                           |
 | **IDFA**           | Apple Advertising ID            | Used for iOS app/device traffic (subject to ATT consent).      |
 | **EXTERNAL_ID**    | External ID (custom identifier) | Passes proprietary or backend-generated IDs.                   |
@@ -91,7 +81,7 @@ This means:
 - For each activated profile, [!DNL Kevel] generates one [!DNL UserDB] record per instance of each mapped identity, allowing real-time matching at ad decision time for each identifier your systems send.
 - Only map identities that you send in ad requests to [!DNL Kevel] to avoid unnecessary [!DNL UserDB] storage.
 
-![Screenshot of the identity mapping step showing three identity namespaces mapped to the Kevel identity slots.](/help/destinations/assets/catalog/advertising/kevel-destination-mappings.png)
+![Screenshot of the identity mapping step showing three identity namespaces mapped to the Kevel identity slots.](/help/destinations/assets/catalog/advertising/kevel-destination-mappings.png){width="750" zoomable="yes"}
 
 ## Supported audiences {#supported-audiences}
 
@@ -140,7 +130,7 @@ When connecting to [!DNL Kevel], provide the following field:
 
 - **[!UICONTROL Bearer token]**: Your [!DNL Kevel] API key.
 
-![Screenshot of the authentication step showing the bearer token field for the Kevel destination.](/help/destinations/assets/catalog/advertising/kevel-destination-authentication.png)
+![Screenshot of the authentication step showing the bearer token field for the Kevel destination.](/help/destinations/assets/catalog/advertising/kevel-destination-authentication.png){width="500" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
@@ -150,7 +140,7 @@ After authentication, configure:
 - **[!UICONTROL Description]**: Optional text to describe this destination instance.
 - **[!UICONTROL Kevel Network ID]**: Your [!DNL Kevel] network identifier.
 
-![Screenshot of the destination details step showing the name, description, and Kevel Network ID fields.](/help/destinations/assets/catalog/advertising/kevel-destination-details.png)
+![Screenshot of the destination details step showing the name, description, and Kevel Network ID fields.](/help/destinations/assets/catalog/advertising/kevel-destination-details.png){width="750" zoomable="yes"}
 
 ## Activate audiences to this destination {#activate}
 
@@ -191,7 +181,7 @@ To map a group attribute, add a new mapping row in the **[!UICONTROL Mapping]** 
 1. **[!UICONTROL Source field]**: Select the XDM attribute or computed attribute that contains the user's group number, such as `_yourSchema.incrementalityGroup`.
 1. **[!UICONTROL Target field]**: Open the target-field selector, keep **[!UICONTROL Select attributes]** chosen, and select **`kevelGroup`** (Integer) from the schema.
 
-![Screenshot of the mapping step showing an XDM attribute mapped to the kevelGroup target field for the Kevel destination.](/help/destinations/assets/catalog/advertising/kevel-destination-group-mapping.png)
+![Screenshot of the mapping step showing an XDM attribute mapped to the kevelGroup target field for the Kevel destination.](/help/destinations/assets/catalog/advertising/kevel-destination-group-mapping.png){width="750" zoomable="yes"}
 
 ## Validate the data export {#exported-data}
 

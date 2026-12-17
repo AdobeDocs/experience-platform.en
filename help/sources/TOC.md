@@ -5,6 +5,16 @@ breadcrumb-title: Source Connectors Guide
 user-guide-description: Ingest data from a variety of sources. Learn how to structure, label, and enhance already ingested data.
 feature: Sources
 role: Developer
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+feature_v2:
+  - id: abc02dd6-664f-446a-9aaa-675bc0f2fe4a
+    internal-label: Sources
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+autotag-review: '2026-11-05T19:00:07.740Z'
 ---
 
 # Sources {#sources}
@@ -15,6 +25,7 @@ role: Developer
     - [Analytics Classifications source](connectors/adobe-applications/classifications.md)
     - [Analytics source](connectors/adobe-applications/analytics.md)
     - [Audience Manager source](connectors/adobe-applications/audience-manager.md)
+    - [Adobe Brand Visibility source](connectors/adobe-applications/bv.md)
     - [Adobe Campaign Managed Cloud Services source](connectors/adobe-applications/campaign.md)
     - [Adobe Commerce source](connectors/adobe-applications/commerce.md)
     - [Customer attributes source](connectors/adobe-applications/customer-attributes.md)
@@ -23,8 +34,6 @@ role: Developer
       - [Analytics field mappings](connectors/adobe-applications/mapping/analytics.md)
       - [Audience Manager field mappings](connectors/adobe-applications/mapping/audience-manager.md)
       - [Marketo Engage field mappings](connectors/adobe-applications/mapping/marketo.md)
-      - [Microsoft Dynamics field mappings](connectors/adobe-applications/mapping/dynamics.md)
-      - [Salesforce field mappings](connectors/adobe-applications/mapping/salesforce.md)
     - Marketo {#marketo}
       - [Marketo Engage connector](connectors/adobe-applications/marketo/marketo.md)
       - [Marketo Engage authentication guide](connectors/adobe-applications/marketo/marketo-auth.md)
@@ -32,8 +41,11 @@ role: Developer
       - [ECID mapping migration guide](connectors/adobe-applications/marketo/migration.md)
   - Advertising {#advertising}
     - [Google Ads connector](connectors/advertising/ads.md)
+    - [Google Ads (V2) connector](connectors/advertising/google-ads.md)
     - [Meta Ads connector](connectors/advertising/meta-ads.md)
-    - {hide-from-toc} [Pinterest Ads](connectors/advertising/pinterest-ads.md)
+    - [Pinterest Ads](connectors/advertising/pinterest-ads.md)
+    - [Snapchat Ads](connectors/advertising/snapchat-ads.md)
+    - {hide-from-toc} [TikTok Ads](connectors/advertising/tiktok-ads.md)
   - Analytics {#analytics}
     - [Mixpanel connector](connectors/analytics/mixpanel.md)
     - [Pendo](connectors/analytics/pendo-webhook.md)
@@ -61,6 +73,9 @@ role: Developer
     - [Salesforce connector](connectors/crm/salesforce.md)
     - [SugarCRM connector](connectors/crm/sugarcrm.md)
     - [Veeva CRM connector](connectors/crm/veeva.md)
+    - Field mappings {#crm-field-mappings}
+      - [Microsoft Dynamics field mappings](connectors/adobe-applications/mapping/dynamics.md)
+      - [Salesforce field mappings](connectors/adobe-applications/mapping/salesforce.md)
   - Customer success {#customer-success}
     - [Salesforce Service Cloud connector](connectors/customer-success/salesforce-service-cloud.md)
     - [ServiceNow connector](connectors/customer-success/servicenow.md)
@@ -90,6 +105,7 @@ role: Developer
     - [Acxiom Prospecting Data Import](connectors/data-partners/acxiom-prospecting-data-import.md)
     - [Algolia User Profiles](connectors/data-partners/algolia-user-profiles.md)
     - [Bombora Intent](connectors/data-partners/bombora.md)
+    - [Demandbase](connectors/data-partners/demandbase-b2b.md)
     - [Demandbase Intent](connectors/data-partners/demandbase.md)
     - [Merkury Enterprise Identity Resolution](connectors/data-partners/merkury.md)
   - Data sharing {#data-sharing}
@@ -102,6 +118,7 @@ role: Developer
     - [Local file upload connector](connectors/local-system/local-file-upload.md)  
   - Loyalty {#loyalty}
     - [Capillary Streaming Events](connectors/loyalty/capillary.md)
+    - [Kobie Streaming Events](connectors/loyalty/kobie-streaming.md)
     - [LAVA](connectors/loyalty/lava.md)
     - [Talon.One](connectors/loyalty/talon-one.md)
   - Marketing automation {#marketing-automation}
@@ -116,6 +133,7 @@ role: Developer
     - [PathFactory](connectors/marketing-automation/pathfactory.md)
     - [Salesforce Marketing Cloud](connectors/marketing-automation/salesforce-marketing-cloud.md)
     - [Salesforce Marketing Cloud (V2)](connectors/marketing-automation/sfmc.md)
+    - {hide-from-toc} [WhatsApp](connectors/marketing-automation/whatsapp.md)
   - Payments {#payments}
     - [Square](connectors/payments/square.md)
     - [Stripe](connectors/payments/stripe.md)
@@ -125,7 +143,7 @@ role: Developer
   - Streaming {#streaming}
     - [HTTP API connector](connectors/streaming/http.md)
 - API tutorials {#api-tutorials}
-  - Create a base connection {#create}
+  - Connect a source {#create}
     - Advertising {#advertising}
       - [Google Ads](tutorials/api/create/advertising/ads.md)
       - {hide-from-toc} [Pinterest Ads](tutorials/api/create/advertising/pinterest-ads.md)
@@ -214,44 +232,51 @@ role: Developer
     - [Explore payment data](tutorials/api/explore/payments.md)
     - [Explore protocol data](tutorials/api/explore/protocols.md)
     - [Explore data tables](tutorials/api/explore/tabular.md)
-  - Collect data {#collect}
-    - [Collect advertising data](tutorials/api/collect/advertising.md)
-    - [Collect cloud storage data](tutorials/api/collect/cloud-storage.md)
-    - [Collect CRM data](tutorials/api/collect/crm.md)
-    - [Collect customer success data](tutorials/api/collect/customer-success.md)
-    - [Collect database data](tutorials/api/collect/database-nosql.md)
-    - [Collect eCommerce data](tutorials/api/collect/ecommerce.md)
-    - [Collect marketing automation data](tutorials/api/collect/marketing-automation.md)
-    - [Collect payment data](tutorials/api/collect/payments.md)
-    - [Collect protocol data](tutorials/api/collect/protocols.md)
-    - [Collect streaming data](tutorials/api/collect/streaming.md)
-  - [On-demand ingestion](tutorials/api/on-demand-ingestion.md)
-  - [Filter data at the source level](tutorials/api/filter.md)
-  - [Monitor dataflows](tutorials/api/monitor.md)
-  - [Update accounts](tutorials/api/update.md)
-  - [Update dataflows](tutorials/api/update-dataflows.md)
-  - [Retry failed dataflow runs](tutorials/api/retry-flows.md)
-  - [Delete accounts](tutorials/api/delete.md)
-  - [Delete dataflows](tutorials/api/delete-dataflows.md)
-  - [Ingest encrypted data](tutorials/api/encrypt-data.md)
-  - [Save a dataflow as a draft](tutorials/api/draft.md)
-  - [Apply access labels to a dataflow](tutorials/api/labels.md)
-  - [Use private endpoints](tutorials/api/private-link.md)
-  - [Enable change data capture](tutorials/api/change-data-capture.md)
+  - Create a dataflow {#collect}
+    - [Create a dataflow for advertising sources](tutorials/api/collect/advertising.md)
+    - [Create a dataflow for cloud storage sources](tutorials/api/collect/cloud-storage.md)
+    - [Create a dataflow for CRM sources](tutorials/api/collect/crm.md)
+    - [Create a dataflow for customer success sources](tutorials/api/collect/customer-success.md)
+    - [Create a dataflow for database sources](tutorials/api/collect/database-nosql.md)
+    - [Create a dataflow for eCommerce sources](tutorials/api/collect/ecommerce.md)
+    - [Create a dataflow for marketing automation sources](tutorials/api/collect/marketing-automation.md)
+    - [Create a dataflow for payment sources](tutorials/api/collect/payments.md)
+    - [Create a dataflow for protocol sources](tutorials/api/collect/protocols.md)
+    - [Create a streaming dataflow for raw data](tutorials/api/collect/streaming.md)
+  - Configure ingestion {#api-configure-ingestion}
+    - [Filter data at the source level](tutorials/api/filter.md)
+    - [Ingest encrypted data](tutorials/api/encrypt-data.md)
+    - [Apply access labels to a dataflow](tutorials/api/labels.md)
+    - [Use private endpoints](tutorials/api/private-link.md)
+    - [Enable change data capture](tutorials/api/change-data-capture.md)
+  - Manage accounts and dataflows {#api-manage-accounts-dataflows}
+    - [On-demand ingestion](tutorials/api/on-demand-ingestion.md)
+    - [Update accounts](tutorials/api/update.md)
+    - [Update dataflows](tutorials/api/update-dataflows.md)
+    - [Delete accounts](tutorials/api/delete.md)
+    - [Delete dataflows](tutorials/api/delete-dataflows.md)
+    - [Save a dataflow as a draft](tutorials/api/draft.md)
+  - Monitor and troubleshoot {#api-monitor-troubleshoot}
+    - [Monitor dataflows](tutorials/api/monitor.md)
+    - [Retry failed dataflow runs](tutorials/api/retry-flows.md)
 - UI tutorials {#ui-tutorials}
   - Create a source connection {#create}
     - Adobe applications {#adobe-applications}
       - [Adobe Analytics (report-suite data)](tutorials/ui/create/adobe-applications/analytics.md)
       - [Adobe Analytics (classifications data)](tutorials/ui/create/adobe-applications/classifications.md)
       - [Adobe Audience Manager](tutorials/ui/create/adobe-applications/audience-manager.md)
+      - [Adobe Brand Visibility](tutorials/ui/create/adobe-applications/bv.md)
       - [Adobe Campaign Managed Cloud Services](tutorials/ui/create/adobe-applications/campaign.md)
       - [Customer attributes](tutorials/ui/create/adobe-applications/customer-attributes.md)
       - [Marketo Engage](tutorials/ui/create/adobe-applications/marketo.md)
       - [Marketo Custom Activities](tutorials/ui/create/adobe-applications/marketo-custom-activities.md)
     - Advertising {#advertising}
       - [Google Ads](tutorials/ui/create/advertising/ads.md)
+      - [Google Ads (V2)](tutorials/ui/create/advertising/google-ads.md)
       - [Meta Ads](tutorials/ui/create/advertising/meta-ads.md)
-      - {hide-from-toc} [Pinterest Ads](tutorials/ui/create/advertising/pinterest-ads.md)
+      - [Pinterest Ads](tutorials/ui/create/advertising/pinterest-ads.md)
+      - [Snapchat Ads](tutorials/ui/create/advertising/snapchat-ads.md)
+      - {hide-from-toc} [TikTok Ads](tutorials/ui/create/advertising/tiktok-ads.md)
     - Analytics {#analytics}
       - [Mixpanel](tutorials/ui/create/analytics/mixpanel.md)
       - [Pendo](tutorials/ui/create/analytics/pendo-webhook.md)
@@ -309,6 +334,7 @@ role: Developer
       - [Acxiom Prospecting Data Import](tutorials/ui/create/data-partners/acxiom-prospecting-data-import.md)
       - [Algolia User Profiles](tutorials/ui/create/data-partners/algolia-user-profiles.md)
       - [Bombora Intent](tutorials/ui/create/data-partners/bombora.md)
+      - [Demandbase](tutorials/ui/create/data-partners/demandbase-b2b.md)
       - [Demandbase Intent](tutorials/ui/create/data-partners/demandbase.md)
       - [Merkury Enterprise Identity Resolution](tutorials/ui/create/data-partners/merkury.md)
     - Data sharing {#data-sharing}
@@ -321,7 +347,7 @@ role: Developer
       - [Local file upload](tutorials/ui/create/local-system/local-file-upload.md)  
     - Loyalty {#loyalty}
       - [Capillary Streaming Events](tutorials/ui/create/loyalty/capillary.md)
-      - {hide-from-toc} [Kobie Streaming Events](tutorials/ui/create/loyalty/kobie-streaming.md)
+      - [Kobie Streaming Events](tutorials/ui/create/loyalty/kobie-streaming.md)
       - [LAVA](tutorials/ui/create/loyalty/lava.md)
       - [Talon.One Streaming Events](tutorials/ui/create/loyalty/talon-one-streaming.md)
       - [Talon.One Batch source connector](tutorials/ui/create/loyalty/talon-one-batch.md)
@@ -340,6 +366,7 @@ role: Developer
       - [Relay Connector](tutorials/ui/create/marketing-automation/relay-connector.md)
       - [Salesforce Marketing Cloud](tutorials/ui/create/marketing-automation/salesforce-marketing-cloud.md)
       - [Salesforce Marketing Cloud (V2)](tutorials/ui/create/marketing-automation/sfmc.md)
+      - {hide-from-toc} [WhatsApp](tutorials/ui/create/marketing-automation/whatsapp.md)
     - Payments {#payments}
       - [Square](tutorials/ui/create/payments/square.md)
       - [Stripe](tutorials/ui/create/payments/stripe.md)
@@ -360,41 +387,45 @@ role: Developer
     - [Marketing automation connection dataflow](tutorials/ui/dataflow/marketing-automation.md)
     - [Payment connection dataflow](tutorials/ui/dataflow/payments.md)
     - [Protocol connection dataflow](tutorials/ui/dataflow/protocols.md)
-  - [Manage dataflows in the UI](tutorials/ui/manage.md)
-  - [Create a sources dataflow using templates in the UI](tutorials/ui/templates.md)
-  - {hide-from-toc} [Filter sources objects](tutorials/ui/filter.md)
-  - [Ingest encrypted data](tutorials/ui/encryped-ingestion.md)
-  - [On-demand ingestion](tutorials/ui/on-demand-ingestion.md)
-  - [Monitor batch dataflows](tutorials/ui/monitor.md)
-  - [Monitor streaming dataflows](tutorials/ui/monitor-streaming.md)
-  - [Update accounts](tutorials/ui/update.md)
-  - [Update dataflows](tutorials/ui/update-dataflows.md)
-  - [Delete accounts](tutorials/ui/delete-accounts.md)
-  - [Delete dataflows](tutorials/ui/delete.md)
-  - [Subscribe to sources alerts](tutorials/ui/alerts.md)
-  - [Save a dataflow as a draft](tutorials/ui/draft.md)
-  - [Apply access labels to a dataflow](tutorials/ui/labels.md)
-  - [Create a private endpoint](tutorials/ui/private-link.md)
-- Self-Serve Sources (Batch SDK) {#sdk}
-  - [Overview](sources-sdk/overview.md)
-  - Configure your connection specification {#config}
-    - [Configuration options](sources-sdk/config/config.md)
-    - [Configure authentication specification](sources-sdk/config/authspec.md)
-    - [Configure source specification](sources-sdk/config/sourcespec.md)
-    - [Configure explore specification](sources-sdk/config/explorespec.md)
-  - Self-Serve Sources (Batch SDK) API guide {#self-serve-api}
-    - [Self-Serve Sources (Batch SDK) API overview](sources-sdk/api/api-overview.md)
-    - [Getting started](sources-sdk/api/getting-started.md)
-    - [Create a connection specification](sources-sdk/api/create.md)
-    - [Update a connection specification](sources-sdk/api/update-connection-specs.md)
-    - [Update a flow specification](sources-sdk/api/update-flow-specs.md)
-    - [Submit your source](sources-sdk/api/submit.md)
-  - Documentation guide {#documentation}
-    - [Document your source in Adobe Experience Platform](sources-sdk/documentation/doc-overview.md)
-    - [Use the GitHub web interface to create a sources documentation page](sources-sdk/documentation/github.md)
-    - [Use a text editor in your local environment to create a sources documentation page](sources-sdk/documentation/text-editor.md)
-    - [Documentation self-service API template](sources-sdk/documentation/template.md)
-    - [Documentation self-service UI template](sources-sdk/documentation/ui-template.md)
+  - Configure ingestion {#ui-configure-ingestion}
+    - [Create a sources dataflow using templates in the UI](tutorials/ui/templates.md)
+    - {hide-from-toc} [Filter sources objects](tutorials/ui/filter.md)
+    - [Ingest encrypted data](tutorials/ui/encryped-ingestion.md)
+    - [Apply access labels to a dataflow](tutorials/ui/labels.md)
+    - [Create a private endpoint](tutorials/ui/private-link.md)
+  - Manage accounts and dataflows {#ui-manage-accounts-dataflows}
+    - [Manage dataflows in the UI](tutorials/ui/manage.md)
+    - [On-demand ingestion](tutorials/ui/on-demand-ingestion.md)
+    - [Update accounts](tutorials/ui/update.md)
+    - [Update dataflows](tutorials/ui/update-dataflows.md)
+    - [Delete accounts](tutorials/ui/delete-accounts.md)
+    - [Delete dataflows](tutorials/ui/delete.md)
+    - [Save a dataflow as a draft](tutorials/ui/draft.md)
+  - Monitor and troubleshoot {#ui-monitor-troubleshoot}
+    - [Monitor batch dataflows](tutorials/ui/monitor.md)
+    - [Monitor streaming dataflows](tutorials/ui/monitor-streaming.md)
+    - [Subscribe to sources alerts](tutorials/ui/alerts.md)
+- Build a source connector {#sdk}
+  - Batch SDK {#batch-sdk}
+    - [Batch SDK overview](sources-sdk/overview.md)
+    - Configure your connection specification {#config}
+      - [Configuration options](sources-sdk/config/config.md)
+      - [Configure authentication specification](sources-sdk/config/authspec.md)
+      - [Configure source specification](sources-sdk/config/sourcespec.md)
+      - [Configure explore specification](sources-sdk/config/explorespec.md)
+    - Self-Serve Sources (Batch SDK) API guide {#self-serve-api}
+      - [Self-Serve Sources (Batch SDK) API overview](sources-sdk/api/api-overview.md)
+      - [Getting started](sources-sdk/api/getting-started.md)
+      - [Create a connection specification](sources-sdk/api/create.md)
+      - [Update a connection specification](sources-sdk/api/update-connection-specs.md)
+      - [Update a flow specification](sources-sdk/api/update-flow-specs.md)
+      - [Submit your source](sources-sdk/api/submit.md)
+    - Documentation guide {#documentation}
+      - [Document your source in Adobe Experience Platform](sources-sdk/documentation/doc-overview.md)
+      - [Use the GitHub web interface to create a sources documentation page](sources-sdk/documentation/github.md)
+      - [Use a text editor in your local environment to create a sources documentation page](sources-sdk/documentation/text-editor.md)
+      - [Documentation self-service API template](sources-sdk/documentation/template.md)
+      - [Documentation self-service UI template](sources-sdk/documentation/ui-template.md)
   - Streaming SDK {#streaming-sdk}
     - [Get started with Self-Serve Sources (Streaming SDK)](sources-sdk/streaming/getting-started.md)
     - [Create a connection specification for a streaming source](sources-sdk/streaming/create.md)
@@ -405,11 +436,12 @@ role: Developer
     - [Document your source (Streaming SDK)](sources-sdk/streaming/document-streaming.md)
     - [Documentation self-service API streaming template](sources-sdk/streaming/streaming-template-api.md)
     - [Documentation self-service UI streaming template](sources-sdk/streaming/streaming-template-ui.md)
-- Error messages {#errors}
-  - [Error messages in sources](./errors/sources-errors.md)
-  - [Error messages in Flow Service](./errors/flow-service-errors.md)
-- [Flow run notifications](notifications.md)
-- [IP address allowlist](ip-address-allow-list.md)
-- [Frequently asked questions](./troubleshooting.md)
-- [API reference](https://developer.adobe.com/experience-platform-apis/references/flow-service)
+- Troubleshooting and reference {#troubleshooting-reference}
+  - Error messages {#errors}
+    - [Error messages in sources](./errors/sources-errors.md)
+    - [Error messages in Flow Service](./errors/flow-service-errors.md)
+  - [Flow run notifications](notifications.md)
+  - [IP address allowlist](ip-address-allow-list.md)
+  - [Frequently asked questions](./troubleshooting.md)
+  - [API reference](https://developer.adobe.com/experience-platform-apis/references/flow-service)
 - [Experience Platform release notes](https://experienceleague.adobe.com/en/docs/experience-platform/release-notes/latest)

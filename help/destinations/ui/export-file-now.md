@@ -3,25 +3,19 @@ title: Export files on-demand to batch destinations using the Experience Platfor
 type: Tutorial
 description: Learn how to export files on-demand to batch destinations using the Experience Platform UI.
 exl-id: 0cbe5089-b73d-4584-8451-2fc34d47c357
-TQID: https://experienceleague.adobe.com/myJdR28L35Jy-ovdkeg1j-wHZJ40FvGGyjsw0-GGcVU
+TQID: 'https://experienceleague.adobe.com/myJdR28L35Jy-ovdkeg1j-wHZJ40FvGGyjsw0-GGcVU'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
@@ -70,23 +64,23 @@ To export files on-demand to batch destinations, you must have successfully [con
 
 1. Go to **[!UICONTROL Connections > Destinations]**, select the **[!UICONTROL Browse]** tab and the filter symbol to show existing connections to your desired batch destinations.
     
-    ![Image highlighting how to get to the browse tab and filter existing dataflows.](../assets/ui/activate-on-demand/browse-tab.png)
+    ![Image highlighting how to get to the browse tab and filter existing dataflows.](../assets/ui/activate-on-demand/browse-tab.png){width="750" zoomable="yes"}
 
 2. Select your desired destination connection to inspect the existing dataflow to the destination.
 
-    ![Image highlighting a filtered dataflow.](../assets/ui/activate-on-demand/filtered-dataflow.png)
+    ![Image highlighting a filtered dataflow.](../assets/ui/activate-on-demand/filtered-dataflow.png){width="750" zoomable="yes"}
 
 3. Select the **[!UICONTROL Activation data]** tab and select the audiences for which you want to export files on-demand and select the **[!UICONTROL Export file now]** control to trigger a one-time export which will deliver a file for each selected audience to your batch destination.
 
-    ![Image highlighting the Export file now button.](../assets/ui/activate-on-demand/bulk-export-file-now.png)
+    ![Image highlighting the Export file now button.](../assets/ui/activate-on-demand/bulk-export-file-now.png){width="750" zoomable="yes"}
 
 4. Select **[!UICONTROL Yes]** to confirm and trigger the file export.
 
-    ![Image showing the Export file now confirmation dialog.](../assets/ui/activate-on-demand/confirm-activation.png)
+    ![Image showing the Export file now confirmation dialog.](../assets/ui/activate-on-demand/confirm-activation.png){width="750" zoomable="yes"}
 
 5. A confirmation message appears, letting you know that the file export has started.
 
-    ![Image showing confirmation of successful ad-hoc activation.](../assets/ui/activate-on-demand/ad-hoc-success.png)
+    ![Image showing confirmation of successful ad-hoc activation.](../assets/ui/activate-on-demand/ad-hoc-success.png){width="750" zoomable="yes"}
 
 6. You can also switch to the **[!UICONTROL Dataflow runs]** tab to confirm that the file export has kicked off.
 

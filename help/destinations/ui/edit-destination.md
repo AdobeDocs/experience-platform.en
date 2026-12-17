@@ -3,7 +3,7 @@ title: Edit destinations
 type: Tutorial
 description: Learn how to edit and update existing destinations accounts in the Adobe Experience Platform UI
 exl-id: f3298836-668b-43fb-b4f3-85a650766f05
-TQID: https://experienceleague.adobe.com/AqQPdWQS5LXVdZc69Tdffyn-WVovfOsN5zPD4huCA48
+TQID: 'https://experienceleague.adobe.com/AqQPdWQS5LXVdZc69Tdffyn-WVovfOsN5zPD4huCA48'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
@@ -12,6 +12,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # Edit destinations
 
@@ -38,7 +42,7 @@ In the edit destination window, you can update any settings that you configured 
 
 Depending on how the destination was configured, some fields might be read-only and cannot be edited. To change the value of read-only fields, you must [create a new destination connection](../ui/connect-destination.md) with the new field values.
 
-![Screenshot showing a read-only field.](../assets/ui/edit-destinations/read-only.png)
+![Screenshot showing a read-only field.](../assets/ui/edit-destinations/read-only.png){width="400" zoomable="yes"}
 
 Below are some examples of the settings that you can update for [Amazon S3](../catalog/cloud-storage/amazon-s3.md), [Azure Event Hubs](../catalog/cloud-storage/azure-event-hubs.md), and [Google Ads](../catalog/advertising/google-ads-destination.md) destinations.
 

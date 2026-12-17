@@ -2,31 +2,19 @@
 title: Audiences Frequently Asked Questions
 description: Find out answers to frequently asked questions about audiences and other segmentation related concepts.
 exl-id: 79d54105-a37d-43f7-adcb-97f2b8e4249c
-TQID: https://experienceleague.adobe.com/uIgNpBdbgynUJcsisLGwpNGOnRZ-Wkws2YlWzQIJFWY
+TQID: 'https://experienceleague.adobe.com/uIgNpBdbgynUJcsisLGwpNGOnRZ-Wkws2YlWzQIJFWY'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-  - id: c20d46e7-1c7d-476c-a50e-3961d4dce35f
-    internal-label: Reporting
-subfeature_v2:
-  - id: b3ddd7c3-4e07-4269-8660-8dd1e8139d74
-    internal-label: Monitoring
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
-  - id: e5ae22e3-a3b0-46ed-804f-9abf1bbe3e74
-    internal-label: Guardrails
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
@@ -69,7 +57,7 @@ The data associated with this primary identity column is the **only** data that 
 
 All the other data within the externally generated audience are considered **payload attributes**. These attributes can **only** be used for personalization and enrichment during activation, and are **not** attached to a profile. These attributes are, however, stored in the data lake.
 
-While the externally generated audience can be referenced when creating audiences using Segment Builder, individual profile attributes **cannot** be used. 
+While the externally generated audience can be referenced when creating audiences using Audience Builder, individual profile attributes **cannot** be used. 
 
 ### Can I reconcile externally generated audience data with an existing profile in Experience Platform?
 
@@ -87,7 +75,7 @@ Please note you should **not** include consent information with an externally ge
 
 ### Can I use an externally generated audience to build other audiences?
 
-Yes, any externally generated audience will appear within the audience inventory and can be used when building audiences within [Segment Builder](./ui/segment-builder.md).
+Yes, any externally generated audience will appear within the audience inventory and can be used when building audiences within [Audience Builder](./ui/audience-builder.md).
 
 ### How often are externally generated audiences evaluated?
 
@@ -196,7 +184,7 @@ If an audience that is evaluated using batch segmentation is re-published, which
 
 The method to put an audience into the draft state depends on the origin of the audience.
 
-For audiences created using Segment Builder, you can set the audience to the draft state by selecting "[!UICONTROL Save as draft]" in Segment Builder.
+For audiences created using Audience Builder, you can set the audience to the draft state by selecting "[!UICONTROL Save as draft]" in Audience Builder.
 
 For audiences created in Audience Composition, audiences are automatically saved as a draft until published.
 
@@ -206,7 +194,7 @@ Once an audience is in the published state, you **cannot** change the original a
 
 ### How do I put an audience in the published state?
 
-For audiences created using Segment Builder or Audience Composition, you can set the audience to the published state by selecting "[!UICONTROL Publish]" in their respective UIs.
+For audiences created using Audience Builder or Audience Composition, you can set the audience to the published state by selecting "[!UICONTROL Publish]" in their respective UIs.
 
 Audiences that are externally created are automatically set to published.
 
@@ -296,19 +284,19 @@ At this point in time, no. However, this capability may be available in the futu
 
 The following section lists questions related to Audience Composition.
 
-### When should I use Audience Composition as opposed to using Segment Builder?
+### When should I use Audience Composition as opposed to using Audience Builder?
 
-Both Audience Composition and Segment Builder have important roles in the creation of building audiences in Experience Platform.
+Both Audience Composition and Audience Builder have important roles in the creation of building audiences in Experience Platform.
 
-Segment Builder is more suited for audience **creation** (for building an audience from scratch), while Audience Composition is more suited for audience **curation and personalization** (for creating new audiences based on an existing audience).
+Audience Builder is more suited for audience **creation** (for building an audience from scratch), while Audience Composition is more suited for audience **curation and personalization** (for creating new audiences based on an existing audience).
 
 The following table illustrates the difference between the two services:
 
-| Segment Builder | Audience Composition |
+| Audience Builder | Audience Composition |
 | --------------- | -------------------- |
-| <ul><li>Single stage audience generation</li><li>Creates the basic blocks of audiences from profile, time-series, and multi-entity data</li><li>Used to create **one** audience</li></ul> | <ul><li>Multi-stage audience generation, using set based operations</li><li>Uses the audiences created by Segment Builder and applies data enrichment options such as ranking profile attributes and splitting into sub-audiences</li><li>Used to create **multiple** audiences at once</li></ul> |
+| <ul><li>Single stage audience generation</li><li>Creates the basic blocks of audiences from profile, time-series, and multi-entity data</li><li>Used to create **one** audience</li></ul> | <ul><li>Multi-stage audience generation, using set based operations</li><li>Uses the audiences created by Audience Builder and applies data enrichment options such as ranking profile attributes and splitting into sub-audiences</li><li>Used to create **multiple** audiences at once</li></ul> |
 
-To learn more about Segment Builder, please read the [Segment Builder guide](./ui/segment-builder.md). To learn more about Audience Composition, please read the [Audience Composition guide](./ui/audience-composition.md).
+To learn more about Audience Builder, please read the [Audience Builder guide](./ui/audience-builder.md). To learn more about Audience Composition, please read the [Audience Composition guide](./ui/audience-composition.md).
 
 ### Can I use externally generated audiences in Audience Composition?
 

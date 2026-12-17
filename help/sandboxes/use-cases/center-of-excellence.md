@@ -47,7 +47,7 @@ When planning to create your own center of excellence within your organization, 
 - Create a sandbox with all relevant and validated configurations to be set as the golden sandbox.
 - If required, gain stakeholder input and agreement on your baseline standards.
 
-### UI functionality, Experience Platform components, and Experience Cloud products that you will use {#ui-functionality-and-elements}
+### UI functionality, Experience Platform components, and CX Enterprise products that you will use {#ui-functionality-and-elements}
 
 To successfully implement this use case, you must use multiple areas of Adobe Experience Platform. Ensure you have the necessary [attribute-based access control permissions](../../access-control/abac/overview.md) for all these areas, or ask your system administrator to grant you the necessary permissions.
 
@@ -75,7 +75,7 @@ Read through the sections below which include links to further documentation, to
 
 The first step in enabling your center of excellence is to create your golden sandbox. This sandbox should contain the baseline configurations that represent your best practices. To create this golden sandbox, follow the guide on [creating a new sandbox](../ui/user-guide.md#create-a-new-sandbox) in Experience Platform.
 
-Once your sandbox has been created, begin creating your baseline object configurations, such as [schemas](../../xdm/ui/resources/schemas.md#create-a-new-schema), [datasets](../../catalog/datasets/user-guide.md#create-a-dataset), or [audiences](../../segmentation/ui/segment-builder.md). Be sure to review your configurations before continuing.
+Once your sandbox has been created, begin creating your baseline object configurations, such as [schemas](../../xdm/ui/resources/schemas.md#create-a-new-schema), [datasets](../../catalog/datasets/user-guide.md#create-a-dataset), or [audiences](../../segmentation/ui/audience-builder.md). Be sure to review your configurations before continuing.
 
 ### Export your sandbox into a package
 

@@ -1,19 +1,20 @@
 ---
-description: Learn how to use the destination testing API to test if your streaming destination is configured correctly and to verify the integrity of data flows to your configured destination.
+description: Learn how to use the destination testing API to verify that your streaming destination is configured correctly and check data flow integrity.
 title: Test your streaming destination with sample profiles
 exl-id: 2b54250d-ec30-4ad7-a8be-b86b14e4f074
-TQID: https://experienceleague.adobe.com/iBK4oJed8u-XU9h3giI-jG-tZvDKAsysvJhCXaYA0MY
+TQID: 'https://experienceleague.adobe.com/iBK4oJed8u-XU9h3giI-jG-tZvDKAsysvJhCXaYA0MY'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -26,7 +27,7 @@ topic_v2:
 
 This page lists and describes all the API operations that you can perform using the `/authoring/testing/destinationInstance/` API endpoint, to test if your destination is configured correctly and to verify the integrity of data flows to your configured destination. For a description of the functionality supported by this endpoint, read [Test your destination configuration](streaming-destination-testing-overview.md).
 
-You make requests to the testing endpoint with or without adding profiles to the call. If you don't send any profiles on the request, Adobe will generate those internally for you and add them to the request.
+You make requests to the testing endpoint with or without adding profiles to the call. If you do not send any profiles on the request, Adobe will generate those internally for you and add them to the request.
 
 You can use the [Sample profile generation API](sample-profile-generation-api.md) to create profiles to use in requests to the destination testing API.
 
@@ -36,11 +37,11 @@ You can use the [Sample profile generation API](sample-profile-generation-api.md
 >
 >* To use this API, you must have an existing connection to your destination in the Experience Platform UI. Read [connect to destination](https://experienceleague.adobe.com/docs/experience-platform/destinations/ui/connect-destination.html) and [activate profiles and audiences to a destination](https://experienceleague.adobe.com/docs/experience-platform/destinations/ui/activate/activate-segment-streaming-destinations.html) for more information.
 >* After establishing the connection to your destination, get the destination instance ID that you should use in API calls to this endpoint when [browsing a connection with your destination](https://experienceleague.adobe.com/docs/experience-platform/destinations/ui/destination-details-page.html).
->![UI image how to get destination instance ID](../../assets/testing-api/get-destination-instance-id.png)
+>![UI image showing how to get destination instance ID from the URL.](../../assets/testing-api/get-destination-instance-id.png){width="750" zoomable="yes"}
 
 ## Getting started with destination testing API operations {#get-started}
 
-Before continuing, please review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
+Before continuing, review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
 
 ## Test your destination configuration without adding profiles to the call {#test-without-adding-profiles}
 

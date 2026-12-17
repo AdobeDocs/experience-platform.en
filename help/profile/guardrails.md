@@ -5,22 +5,10 @@ product: experience platform
 type: Documentation
 description: Learn about performance and system-enforced guardrails for profile data and segmentation to ensure an optimal use of Real-Time CDP functionality.
 exl-id: 33ff0db2-6a75-4097-a9c6-c8b7a9d8b78c
-TQID: https://experienceleague.adobe.com/KAewofch1CMa4WA-wU3yQsIAKxbgzeea3UAiKeIBDHQ
+TQID: 'https://experienceleague.adobe.com/KAewofch1CMa4WA-wU3yQsIAKxbgzeea3UAiKeIBDHQ'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
-  - id: e5ae22e3-a3b0-46ed-804f-9abf1bbe3e74
-    internal-label: Guardrails
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -121,7 +109,7 @@ The following guardrails refer to data size and provide recommended limits for d
 | Maximum profile record size | 100KB | System-enforced guardrail | **The maximum size of a profile record is 100KB.** Ingestion will continue, however profile records larger than 100KB will be dropped.|
 | Maximum profile fragment size | 50MB | System-enforced guardrail | **The maximum size of a single profile fragment is 50MB.** Segmentation, exports, and lookups may fail for any [profile fragment](#profile-fragments) that is larger than 50MB.|
 | Maximum profile storage size | 50MB | Performance guardrail | **The maximum size of a stored profile is 50MB.** Adding new [profile fragments](#profile-fragments) into a profile that is larger than 50MB will affect system performance. For example, a profile could contain a single fragment that is 50MB or it could contain multiple fragments across multiple datasets with a combined total size of 50MB. Attempting to store a profile with a single fragment larger than 50MB, or multiple fragments that total more than 50MB in combined size, will affect system performance.|
-| Number of Profile or ExperienceEvent batches ingested per day | 90 | Performance guardrail | **The maximum number of Profile or ExperienceEvent batches ingested per day is 90.** This means that the combined total of Profile and ExperienceEvent batches ingested each day cannot exceed 90. Ingesting additional batches will affect system performance.|
+| Number of Profile or ExperienceEvent batches ingested per day | 90 | Performance guardrail | **The maximum number of Profile or ExperienceEvent batches ingested per day is 90.** Ingest no more than 90 batches per day across Profile and ExperienceEvent combined. If you exceed this total, system performance degrades. |
 | Number of ExperienceEvents per profile record | 5000 | Performance guardrail | **The maximum number of ExperienceEvents per profile record is 5000.** Profiles with more than 5000 ExperienceEvents will only use the **latest** 5000 ExperienceEvents when used with segmentation. |
 
 {style="table-layout:auto"}
@@ -140,9 +128,13 @@ The following guardrails refer to data size and provide recommended limits for d
 
 The guardrails outlined in this section refer to the number and nature of audiences an organization can create within Experience Platform, as well as mapping and activating audiences to destinations.
 
+>[!NOTE]
+>
+>An increase to 10,000 audiences per sandbox is in **limited availability**. This limited availability guardrail lets you have up to 10,000 audiences in a single sandbox. In order to make use of this new guardrail, you **must** have access to Flexible Batch Schedules. For more information on Flexible Batch Schedules, read the [Flexible Batch Schedules guide](/help/segmentation/methods/flexible-batch-schedules.md).
+
 | Guardrail | Limit | Limit Type | Description |
 | --------- | ----- | ---------- | ----------- |
-| Audiences per sandbox | 4000 | Performance guardrail | You can have up to 4000 **active** audiences per sandbox. You can have more than 4000 audiences per organization, as long as there are less than 4000 audiences in each **individual** sandbox. This is inclusive of batch, streaming, and edge audiences. Attempting to create additional audiences may affect system performance. Read more about [creating audiences](/help/segmentation/ui/segment-builder.md) through Segment Builder. |
+| Audiences per sandbox | 4000 | Performance guardrail | You can have up to 4000 **active** audiences per sandbox. You can have more than 4000 audiences per organization, as long as there are less than 4000 audiences in each **individual** sandbox. This is inclusive of batch, streaming, and edge audiences. Attempting to create additional audiences may affect system performance. Read more about [creating audiences](/help/segmentation/ui/audience-builder.md) through Audience Builder. |
 | Edge audiences per sandbox | 150 | Performance guardrail | You can have up to 150 **active** edge audiences per sandbox. You can have more than 150 edge audiences per organization, as long as there are less than 150 edge audiences in each **individual** sandbox. Attempting to create additional edge audiences may affect system performance. Read more about [edge audiences](/help/segmentation/methods/edge-segmentation.md).|
 | Edge throughput across all sandboxes | 1500 RPS | Performance guardrail | Edge segmentation supports a combined peak value of 1500 inbound events per second entering the Adobe Experience Platform Edge Network across your production and development sandboxes. Edge segmentation may take up to 350 milliseconds to process an inbound event after it enters the Adobe Experience Platform Edge Network. Read more about [edge audiences](/help/segmentation/methods/edge-segmentation.md). |
 | Streaming audiences per sandbox | 500 | Performance guardrail | You can have up to 500 **active** streaming audiences per sandbox. You can have more than 500 streaming audiences per organization, as long as there are less than 500 streaming audiences in each **individual** sandbox. This is inclusive of both streaming and edge audiences. Attempting to create additional streaming audiences may affect system performance. Read more about [streaming audiences](/help/segmentation/methods/streaming-segmentation.md).|

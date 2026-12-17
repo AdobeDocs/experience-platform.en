@@ -3,29 +3,25 @@ title: HubSpot connection
 description: Use the HubSpot destination to manage contact records in your HubSpot account.
 last-substantial-update: 2023-09-28T00:00:00.000Z
 exl-id: e2114bde-b7c3-43da-9f3a-919322000ef4
-TQID: https://experienceleague.adobe.com/RJAoSCBXnN1r23TiPeOrm2-8-IGht0LUeXt6Kg3tcq0
+TQID: 'https://experienceleague.adobe.com/RJAoSCBXnN1r23TiPeOrm2-8-IGht0LUeXt6Kg3tcq0'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
-subfeature_v2:
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
-  - id: e5ae22e3-a3b0-46ed-804f-9abf1bbe3e74
-    internal-label: Guardrails
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -147,14 +143,14 @@ Fill in the required fields below. See the [Gather the [!DNL HubSpot] private ap
 * **[!UICONTROL Bearer token]**: The access token for your [!DNL HubSpot] private app.
 
 To authenticate to the destination, select **[!UICONTROL Connect to destination]**.
-![Experience Platform UI screenshot showing how to authenticate.](../../assets/catalog/crm/hubspot/authenticate-destination.png)
+![Experience Platform UI screenshot showing how to authenticate.](../../assets/catalog/crm/hubspot/authenticate-destination.png){width="750" zoomable="yes"}
 
 If the details provided are valid, the UI displays a **[!UICONTROL Connected]** status with a green check mark. You can then proceed to the next step.
 
 ### Fill in destination details {#destination-details}
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
-![Experience Platform UI screenshot showing the destination details.](../../assets/catalog/crm/hubspot/destination-details.png)
+![Experience Platform UI screenshot showing the destination details.](../../assets/catalog/crm/hubspot/destination-details.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 * **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
@@ -184,29 +180,29 @@ To correctly map your XDM fields to the [!DNL HubSpot] destination fields, follo
 The `Email` identity is a mandatory mapping for this destination. Follow the steps below to map it:
 
 1. In the **[!UICONTROL Mapping]** step, select **[!UICONTROL Add new mapping]**. You can now see a new mapping row on the screen.
-![Experience Platform UI screenshot with add new mapping button highlighted.](../../assets/catalog/crm/hubspot/mapping-add-new-mapping.png)
+![Experience Platform UI screenshot with add new mapping button highlighted.](../../assets/catalog/crm/hubspot/mapping-add-new-mapping.png){width="750" zoomable="yes"}
 1. In the **[!UICONTROL Select source field]** window, choose the **[!UICONTROL Select identity namespace]** and select an identity.
-![Experience Platform UI screenshot selecting email as a source attribute to map as identity.](../../assets/catalog/crm/hubspot/mapping-select-source-identity.png)
+![Experience Platform UI screenshot selecting email as a source attribute to map as identity.](../../assets/catalog/crm/hubspot/mapping-select-source-identity.png){width="750" zoomable="yes"}
 1. In the **[!UICONTROL Select target field]** window, choose the **[!UICONTROL Select attributes]** and select `email`.
-![Experience Platform UI screenshot selecting email as a target attribute to map as identity.](../../assets/catalog/crm/hubspot/mapping-select-target-identity.png)
+![Experience Platform UI screenshot selecting email as a target attribute to map as identity.](../../assets/catalog/crm/hubspot/mapping-select-target-identity.png){width="750" zoomable="yes"}
 
 | Source Field | Target Field | Mandatory |
 | --- | --- | --- |
 | `IdentityMap: Email` | `Identity: email` | Yes |
 
 An example with the identity mapping is shown below:
-![Experience Platform UI screenshot example with email identity mapping.](../../assets/catalog/crm/hubspot/mapping-identities.png)
+![Experience Platform UI screenshot example with email identity mapping.](../../assets/catalog/crm/hubspot/mapping-identities.png){width="750" zoomable="yes"}
 
 #### Mapping **optional** attributes {#mapping-optional-attributes}
 
 To add any other attributes you want to update between your XDM profile schema and your [!DNL HubSpot] account repeat the steps below:
 
 1. In the **[!UICONTROL Mapping]** step, select **[!UICONTROL Add new mapping]**. You can now see a new mapping row on the screen.
-![Experience Platform UI screenshot with add new mapping button highlighted.](../../assets/catalog/crm/hubspot/mapping-add-new-mapping.png)
+![Experience Platform UI screenshot with add new mapping button highlighted.](../../assets/catalog/crm/hubspot/mapping-add-new-mapping.png){width="750" zoomable="yes"}
 1. In the **[!UICONTROL Select source field]** window, choose the **[!UICONTROL Select attributes]** category and select the XDM attribute.
-![Experience Platform UI screenshot selecting First Name as a source attribute.](../../assets/catalog/crm/hubspot/mapping-select-source-attribute.png)
+![Experience Platform UI screenshot selecting First Name as a source attribute.](../../assets/catalog/crm/hubspot/mapping-select-source-attribute.png){width="750" zoomable="yes"}
 1. In the **[!UICONTROL Select target field]** window, choose **[!UICONTROL Select attributes]** category and select from the list of attributes which are automatically populated from your [!DNL HubSpot] account. The destination uses the [[!DNL HubSpot] Properties](https://developers.hubspot.com/docs/api/crm/properties) API to retrieve this information. Both [!DNL HubSpot] [default properties](https://knowledge.hubspot.com/contacts/hubspots-default-contact-properties) and any custom properties are retrieved for selection as target fields.
-![Experience Platform UI screenshot selecting First Name as a target attribute.](../../assets/catalog/crm/hubspot/mapping-select-target-attribute.png)
+![Experience Platform UI screenshot selecting First Name as a target attribute.](../../assets/catalog/crm/hubspot/mapping-select-target-attribute.png){width="750" zoomable="yes"}
   
 A few available mappings between your XDM profile schema and [!DNL Hubspot] are shown below:
 
@@ -219,7 +215,7 @@ A few available mappings between your XDM profile schema and [!DNL Hubspot] are 
 | `xdm: workAddress.country` | `Attribute: country` |
 
 An example using these attributes mappings is shown below:
-![Experience Platform UI screenshot example with attribute mappings.](../../assets/catalog/crm/hubspot/mapping-attributes.png)
+![Experience Platform UI screenshot example with attribute mappings.](../../assets/catalog/crm/hubspot/mapping-attributes.png){width="750" zoomable="yes"}
 
 When you are finished providing the mappings for your destination connection, select **[!UICONTROL Next]**.
 
@@ -228,10 +224,10 @@ When you are finished providing the mappings for your destination connection, se
 To validate that you have correctly set up the destination, follow the steps below:
 
 1. Go to the [!DNL HubSpot] website, then navigate to the **[!UICONTROL Contacts]** page to check the audience statuses. This list can be configured to display columns for the custom properties created with the audience name with their value being the audience statuses.
-![HubSpot UI screenshot showing the Contacts page with column headers showing the audience name and cells audience statuses](../../assets/catalog/crm/hubspot/contacts.png)
+![HubSpot UI screenshot showing the Contacts page with column headers showing the audience name and cells audience statuses](../../assets/catalog/crm/hubspot/contacts.png){width="750" zoomable="yes"}
 
 1. You can alternatively drill down into an individual **[!UICONTROL Person]** page and navigate to the properties displaying the audience name and audience statuses.
-![HubSpot UI screenshot showing the Contact page with custom properties displaying the audience name and audience statuses.](../../assets/catalog/crm/hubspot/contact.png)
+![HubSpot UI screenshot showing the Contact page with custom properties displaying the audience name and audience statuses.](../../assets/catalog/crm/hubspot/contact.png){width="500" zoomable="yes"}
 
 ## Data usage and governance {#data-usage-governance}
 

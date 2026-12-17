@@ -4,13 +4,14 @@ title: Edit destination connections using the Flow Service API
 type: Tutorial
 description: Learn how to how to edit various components of a destination connection using the Flow Service API.
 exl-id: d6d27d5a-e50c-4170-bb3a-c4cbf2b46653
-TQID: https://experienceleague.adobe.com/te1OT80nWznZAkM5m7bnOpPcnAgS0my4GdjE3rs99oc
+TQID: 'https://experienceleague.adobe.com/te1OT80nWznZAkM5m7bnOpPcnAgS0my4GdjE3rs99oc'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
 feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
+  - id: f6ac78a3-5b59-40f5-a37d-45df5303d3a3
+    internal-label: Dashboards
+subfeature_v2:
   - id: ed0d8d0e-04b9-4326-be72-a0fbca265377
     internal-label: Integrations
 role_v2:
@@ -18,6 +19,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -77,7 +82,7 @@ The first step in editing your destination connection is to retrieve dataflow de
 >
 >You can use the Experience Platform UI to get the desired dataflow ID of a destination. Go to **[!UICONTROL Destinations]** > **[!UICONTROL Browse]**, select the desired destination dataflow and find the destination ID in the right rail. The destination ID is the value that you will use as flow ID in the next step.
 >
-> ![Get destination ID using the Experience Platform UI](/help/destinations/assets/api/edit-destination/get-destination-id.png)
+> ![Get destination ID using the Experience Platform UI](/help/destinations/assets/api/edit-destination/get-destination-id.png){width="750" zoomable="yes"}
 
 >[!BEGINSHADEBOX]
 

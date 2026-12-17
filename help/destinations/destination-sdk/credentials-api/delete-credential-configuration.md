@@ -2,7 +2,7 @@
 description: This page exemplifies the API call used to delete a credential configuration Adobe Experience Platform Destination SDK.
 title: Delete a credential configuration
 exl-id: a540e349-043c-4f04-8ca8-f650b9943492
-TQID: https://experienceleague.adobe.com/ULJ-9o-PYvGItD0pHUtjRxJz3YgiTA3OXD1WedJ4-FE
+TQID: 'https://experienceleague.adobe.com/ULJ-9o-PYvGItD0pHUtjRxJz3YgiTA3OXD1WedJ4-FE'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
@@ -11,6 +11,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -37,11 +41,11 @@ When using a global authentication system, you must set `"authenticationRule":"P
 
 >[!IMPORTANT]
 >
->All parameter names and values supported by Destination SDK are **case sensitive**. To avoid case sensitivity errors, please use the parameters names and values exactly as shown in the documentation.
+>All parameter names and values supported by Destination SDK are **case sensitive**. To avoid case sensitivity errors, use the parameter names and values exactly as shown in the documentation.
 
 ## Getting started with credentials API operations {#get-started}
 
-Before continuing, please review the [getting started guide](../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
+Before continuing, review the [getting started guide](../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
 
 ## Delete a credential configuration {#delete}
 

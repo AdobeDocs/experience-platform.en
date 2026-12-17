@@ -3,6 +3,12 @@ title: Use The Delta Sharing Source Connector In The UI
 description: Learn how to use the Delta Sharing source connector in the Experience Platform user interface.
 badge: Beta
 exl-id: 4e889401-08c1-4c81-85e7-49fe1328c65d
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
 ---
 # Use the [!DNL Databricks Delta Sharing] source connector in the UI {#use-deltashare-in-the-ui}
 
@@ -13,7 +19,7 @@ exl-id: 4e889401-08c1-4c81-85e7-49fe1328c65d
 
 >[!AVAILABILITY]
 >
->This feature is currently in a **limited beta** and will only be available until 01 August, 2026. Contact your Adobe account team to request access to the beta.
+>The limited beta has concluded. Beta enrollment and access are closed, and Adobe account teams can no longer grant beta access. General availability (GA) is currently planned for 2027. Support for virtual datasets across downstream applications is currently being evaluated and may vary by application. This page will be updated with availability, supported capabilities, and limitations at GA.
 
 Read this guide to learn how to use the [!DNL Databricks Delta Sharing] source connector in the Adobe Experience Platform user interface.
 

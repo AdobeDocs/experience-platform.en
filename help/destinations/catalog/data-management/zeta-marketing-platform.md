@@ -3,6 +3,18 @@ title: Zeta Marketing Platform
 description: The Zeta Marketing Platform (ZMP) is a cloud-based system which helps you acquire, grow, and retain customers more efficiently, powered by intelligence (proprietary data and AI).
 hide: true
 exl-id: 291ee60c-aa81-4f1e-9df2-9905a8eeb612
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 ---
 # Zeta Marketing Platform {#zeta-marketing-platform}
 
@@ -109,7 +121,7 @@ To authenticate to the destination, fill in the required fields and select **[!U
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Image showing ZMP configuration](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-configure-new-destination.png)
+![Image showing ZMP configuration](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-configure-new-destination.png){width="750" zoomable="yes"}
 
 * **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 * **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
@@ -146,17 +158,17 @@ Selecting target fields:
 * (Optional) Select `email_md5_id` as the target identity to which you mapped the source identity namespace that represents email md5 values. It is essential that email addresses are already in MD5 format within the Experience Platform, as the Experience Platform does not convert plain text to MD5
 * Select any additional target mappings if needed.
 
-![Identity mapping](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-mapping-example.png)
+![Identity mapping](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-mapping-example.png){width="750" zoomable="yes"}
 
 ## Exported data / Validate data export {#exported-data}
 
 A successful audience activation from Experience Platform to the Zeta Marketing Platform updates the target customer list in the ZMP. The count and the sample profiles in the target customer list will be equal to the number of identities that were successfully activated.
 
-![Customer List in ZMP](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-customer-list-in-zmp.png)
+![Customer List in ZMP](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-customer-list-in-zmp.png){width="750" zoomable="yes"}
 
 Each audience member that was activated from Experience Platform will also be visible under **Audiences** > **People** in the ZMP. You will also be able to view the **Customer List** segment a profile belongs to in the Single Customer view as shown below.
 
-![SingleCustomerViewInZMP](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-single-customer-view-in-zmp.png)
+![SingleCustomerViewInZMP](../../assets/catalog/data-management-platform/zeta-marketing-platform/zeta-single-customer-view-in-zmp.png){width="750" zoomable="yes"}
 
 ## Data usage and governance {#data-usage-governance}
 

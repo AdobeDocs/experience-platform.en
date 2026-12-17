@@ -3,18 +3,19 @@ keywords: advertising; criteo;
 title: Criteo connection
 description: Criteo powers trusted and impactful advertising to bring richer experiences to every consumer across the open internet. With the world's largest commerce data set and best-in-class AI, Criteo ensures each touchpoint across the shopping journey is personalized to reach customers with the right ad, at the right time.
 exl-id: e6f394b2-ab82-47bb-8521-1cf9d01a203b
-TQID: https://experienceleague.adobe.com/WNRnMVT0tVOHKY2uQdexYZGkX3yHTQZDJTupB19CxkY
+TQID: 'https://experienceleague.adobe.com/WNRnMVT0tVOHKY2uQdexYZGkX3yHTQZDJTupB19CxkY'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -40,7 +41,7 @@ Criteo powers trusted and impactful advertising to bring richer experiences to e
 * Criteo only accepts [!DNL SHA-256]-hashed and plain-text emails (to be transformed into [!DNL SHA-256] before sending). Please do not send any PII (Personal Identifiable Information, such as individuals' names or phone numbers).
 * Criteo needs at least one identifier to be provided by the client. It prioritizes [!DNL GUM ID] as identifier over hashed email as it contributes to better matching rate.
 
-![Prerequisites](../../assets/catalog/advertising/criteo/prerequisites.png)
+![Prerequisites](../../assets/catalog/advertising/criteo/prerequisites.png){width="750" zoomable="yes"}
 
 ## Supported identities {#supported-identities}
 
@@ -111,22 +112,22 @@ Steps to connect are as follows:
 
 1. Log in to [!DNL Adobe Experience Platform] and connect to the Criteo destination.
   
-    ![Log in](../../assets/catalog/advertising/criteo/connect-destination.png)
+    ![Log in](../../assets/catalog/advertising/criteo/connect-destination.png){width="750" zoomable="yes"}
 
 1. You will be redirected to Criteo to authorize the connection. You may need to first log in with your Criteo credentials:
 
-    ![Criteo login](../../assets/catalog/advertising/criteo/log-in-1.png)
+    ![Criteo login](../../assets/catalog/advertising/criteo/log-in-1.png){width="750" zoomable="yes"}
     
-    ![Criteo login](../../assets/catalog/advertising/criteo/log-in-2.png)
+    ![Criteo login](../../assets/catalog/advertising/criteo/log-in-2.png){width="750" zoomable="yes"}
     
-    ![Criteo login](../../assets/catalog/advertising/criteo/log-in-3.png)
+    ![Criteo login](../../assets/catalog/advertising/criteo/log-in-3.png){width="750" zoomable="yes"}
 
 
 ### Connection parameters {#connection-parameters}
 
 After authenticating to the destination, please fill in the following connection parameters.
 
-![Connection parameters](../../assets/catalog/advertising/criteo/connection-parameters.png)
+![Connection parameters](../../assets/catalog/advertising/criteo/connection-parameters.png){width="750" zoomable="yes"}
 
 | Field | Description | Required |
 | --- | --- | --- |

@@ -3,27 +3,19 @@ title: Gainsight PX Connection
 description: Use the Gainsight PX destination to send segmentation information to the Gainsight PX platform.
 last-substantial-update: 2024-02-20T00:00:00.000Z
 exl-id: 0ca0d34f-f866-4f59-80f8-60198fbb86be
-TQID: https://experienceleague.adobe.com/Gh5RDxJtfZDrmwk7an3v3WAOUn1O2BElB2ZMW9kES7A
+TQID: 'https://experienceleague.adobe.com/Gh5RDxJtfZDrmwk7an3v3WAOUn1O2BElB2ZMW9kES7A'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: a37e4ecd-c740-426a-addf-cb1b483c5c5a
-    internal-label: Segmentation
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
-subfeature_v2:
-  - id: b784da9a-7978-4766-bf1f-5ab2b23d894a
-    internal-label: Federated Audience Composition
-  - id: cbd4a8d8-97a6-4ac9-b8d6-b6c1f28d3342
-    internal-label: Segments
-  - id: d1823595-9241-4128-8a33-e4ac3bf08773
-    internal-label: Audiences
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
@@ -52,7 +44,7 @@ A SaaS company wants to engage their customers via an in-application guide const
 
 * Contact the [!DNL Gainsight] support team and request the activation of external segment features for your subscription.
 * Generate an OAuth Secret value for your PX subscription, using the **[!UICONTROL Generate New Secret]** button at the bottom of the [Company Details page](https://app.aptrinsic.com/settings/subscription)
-![Company Details screen in Gainsight PX showing the Generate New Secret button](../../assets/catalog/analytics/gainsight-px/generate_oauth_secret.png)
+![Company Details screen in Gainsight PX showing the Generate New Secret button](../../assets/catalog/analytics/gainsight-px/generate_oauth_secret.png){width="500" zoomable="yes"}
 
 ## Supported identities {#supported-identities}
 
@@ -112,7 +104,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 To authenticate to the destination, fill in the required fields and select **[!UICONTROL Connect to destination]**.
 
-![Authentication screenshot](../../assets/catalog/analytics/gainsight-px/auth-screen.png)
+![Authentication screenshot](../../assets/catalog/analytics/gainsight-px/auth-screen.png){width="500" zoomable="yes"}
 
 * **[!UICONTROL Password]**: The password used to log in to [[!DNL Gainsight PX]](https://app.aptrinsic.com)
 * **[!UICONTROL Client ID]**: The Gainsight PX subscription ID on the [Company Details page](https://app.aptrinsic.com/settings/subscription)
@@ -123,7 +115,7 @@ To authenticate to the destination, fill in the required fields and select **[!U
 
 To configure details for the destination, fill in the required and optional fields below. An asterisk next to a field in the UI indicates that the field is required.
 
-![Destination details screen in the Experience Platform user interface showing how to fill in the Name and Description fields](../../assets/catalog/analytics/gainsight-px/destination_details.png)
+![Destination details screen in the Experience Platform user interface showing how to fill in the Name and Description fields](../../assets/catalog/analytics/gainsight-px/destination_details.png){width="500" zoomable="yes"}
 
 * **[!UICONTROL Name]**: A name by which you will recognize this destination in the future.
 * **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
@@ -149,13 +141,13 @@ See the examples below to better understand how to configure mapping.
 
 In the example shown below, the source field is an XDM profile attribute which gets mapped to the IDENTIFY_ID target namespace.
 
-![Identity Namespace example mapping screen showing how to select the source and target values](../../assets/catalog/analytics/gainsight-px/mapping_attribute.png)
+![Identity Namespace example mapping screen showing how to select the source and target values](../../assets/catalog/analytics/gainsight-px/mapping_attribute.png){width="500" zoomable="yes"}
 
 #### Map an identity namespace {#map-identity-namespace}
 
 In the example shown below, the source field is an identity namespace (**[!UICONTROL ECID]**) which gets mapped to the **[!UICONTROL IDENTIFY_ID]** target namespace.
 
-![Attribute example mapping screen showing how to select the source and target values](../../assets/catalog/analytics/gainsight-px/mapping_identities.png)
+![Attribute example mapping screen showing how to select the source and target values](../../assets/catalog/analytics/gainsight-px/mapping_identities.png){width="500" zoomable="yes"}
 
 ## Exported data / Validate data export {#exported-data}
 
@@ -163,11 +155,11 @@ Segmentation data is streamed from the Experience Platform to Gainsight PX.
 
 Segment metadata is visible in the Segments screen within the [!DNL Gainsight PX] UI.
 
-![Segment list screen in Gainsight PX showing external segments.](../../assets/catalog/analytics/gainsight-px/segment_metadata.png)  
+![Segment list screen in Gainsight PX showing external segments.](../../assets/catalog/analytics/gainsight-px/segment_metadata.png){width="500" zoomable="yes"}  
 
 Segment membership information is visible on the Segments tab of the Audience Explorer screen of the [!DNL Gainsight PX] UI.
 
-![Audience Explorer screen in Gainsight PX showing associated segments for a user.](../../assets/catalog/analytics/gainsight-px/PX_Segments.png)
+![Audience Explorer screen in Gainsight PX showing associated segments for a user.](../../assets/catalog/analytics/gainsight-px/PX_Segments.png){width="500" zoomable="yes"}
 
 ## Data usage and governance {#data-usage-governance}
 

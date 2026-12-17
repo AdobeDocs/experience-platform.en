@@ -3,18 +3,19 @@ title: Export arrays, maps, and objects from Real-Time CDP
 type: Tutorial
 description: Learn how to export arrays, maps, and objects from Real-Time CDP to cloud storage destinations.
 exl-id: ff13d8b7-6287-4315-ba71-094e2270d039
-TQID: https://experienceleague.adobe.com/phkEIfPLpUrOhiwg3xkRXCGcV1Thzpm7yFqXgPnvcJ4
+TQID: 'https://experienceleague.adobe.com/phkEIfPLpUrOhiwg3xkRXCGcV1Thzpm7yFqXgPnvcJ4'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
@@ -97,7 +98,7 @@ In addition to arrays, you can also export maps and objects from Experience Plat
 
 When connecting to a file-based cloud storage destination, you can set the **[!UICONTROL Export arrays, maps, objects]** toggle on or off.
 
-![Export arrays, maps, objects toggle shown with an on or off setting, as well as highlighting the popover.](/help/destinations/assets/ui/export-arrays-calculated-fields/export-objects-toggle.gif)
+![Export arrays, maps, objects toggle shown with an on or off setting, as well as highlighting the popover.](/help/destinations/assets/ui/export-arrays-calculated-fields/export-objects-toggle.gif){width="500" zoomable="yes"}
 
 Toggle this setting **on** to enable the export of arrays, maps, and objects to JSON or Parquet files. You can select these object types in the source field view of the [mapping step](/help/destinations/ui/activate-batch-profile-destinations.md#mapping) when activating audiences to cloud storage destinations. However, with this setting on, you cannot use the calculated fields option to transform data on activation.
 
@@ -107,11 +108,11 @@ With this toggle **off**, you can use the calculated fields option and apply var
 
 With this setting on, you can export entire objects (for example `person.name`) and arrays by selecting them via the source field selector in the mapping step of the activation workflow.
 
-![Select objects via source field selector in the mapping step of the activation workflow.](/help/destinations/assets/ui/export-arrays-calculated-fields/select-object.gif)
+![Select objects via source field selector in the mapping step of the activation workflow.](/help/destinations/assets/ui/export-arrays-calculated-fields/select-object.gif){width="750" zoomable="yes"}
 
 With this option selected, the user interface blocks users from using calculated fields, and the **[!UICONTROL Add calculated fields]** control is disabled, as shown below. To use calculated fields for data transformations, set up a destination connection with the toggle off.
 
-![Calculated fields control disabled.](/help/destinations/assets/ui/export-arrays-calculated-fields/calculated-fields-disabled.png)
+![Calculated fields control disabled.](/help/destinations/assets/ui/export-arrays-calculated-fields/calculated-fields-disabled.png){width="750" zoomable="yes"}
 
 ## Export arrays, maps, objects toggle *off* {#export-arrays-maps-objects-toggle-off}
 

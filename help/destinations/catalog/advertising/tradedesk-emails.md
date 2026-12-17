@@ -1,20 +1,21 @@
 ---
 title: The Trade Desk - CRM connection
 description: Activate profiles to your Trade Desk account for audience targeting and suppression based on CRM data.
-last-substantial-update: 2026-04-29T00:00:00.000Z
+last-substantial-update: 2026-10-27T00:00:00.000Z
 exl-id: e09eaede-5525-4a51-a0e6-00ed5fdc662b
-TQID: https://experienceleague.adobe.com/ffAWVtX2AVWGf99mqthLKZI8prjJWRKJ2vM--zkSYag
+TQID: 'https://experienceleague.adobe.com/ffAWVtX2AVWGf99mqthLKZI8prjJWRKJ2vM--zkSYag'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c7d04a2c-412a-4c9d-9d7a-4456eaa5adeb
     internal-label: Governance
@@ -54,13 +55,13 @@ Depending on the type of IDs that you ingest into [!DNL Adobe Experience Platfor
 
 [!DNL The Trade Desk] supports the activation of identities described in the table below. Learn more about [identities](/help/identity-service/features/namespaces.md).
 
-Both unhashed and hashed emails addresses and phone numbers are supported by [!DNL Adobe Experience Platform]. Follow the instructions in the ID matching requirements section and use the appropriate namespaces for plain text and hashed email addresses, respectively.
+Experience Platform supports both unhashed and hashed email addresses and phone numbers. Follow the instructions in the [ID matching requirements](#id-matching-requirements) section and use the appropriate namespaces for plain text and hashed email addresses.
 
 |Target Identity|Description|
 |---|---|
 |Email|Email addresses (clear text)|
-|Email_LC_SHA256|Email addresses need to be hashed using SHA256 and lowercased. You won't be able to change this setting later.|
-|Phone (E.164)|Phone numbers that need to be normalized in E.164 format. The E.164 format includes a plus sign (+), an international country calling code, a local area code, and a phone number. For example: (+)(country code)(area code)(phone number). This identifier is not available for The Trade Desk – First-Party Data (EU).|
+|Email_LC_SHA256|Email addresses converted to lowercase and then hashed using SHA256. You cannot change this setting later.|
+|Phone (E.164)|Phone numbers normalized to E.164 format. The E.164 format includes a plus sign (+), an international country calling code, a local area code, and a phone number. For example: (+)(country code)(area code)(phone number). This identifier is not available for The Trade Desk – First-Party Data (EU).|
 |Phone (SHA256_E.164)|Phone numbers that have already been normalized to E.164 format and then hashed using SHA-256, with the resulting hash Base64-encoded. This identifier is not available for The Trade Desk – First-Party Data (EU).|
 |TDID|Cookie ID in The Trade Desk|
 |GAID|Google Advertising ID|
@@ -74,6 +75,25 @@ Both unhashed and hashed emails addresses and phone numbers are supported by [!D
 |FirstID|The user's First-id, a first-party cookie typically set by publishers in France. This ID is supported only in Europe.|
 
 {style="table-layout:auto"}
+
+### UID2 conversion identities {#uid2-conversion-identities}
+
+Convert email addresses and phone numbers to UID2 before activation. In the **[!UICONTROL Mapping]** step of the [activation workflow](#activate), select one of the following target identity namespaces.
+
+>[!IMPORTANT]
+>
+>These target identity namespaces are available only in the **[!DNL The Trade Desk - CRM (NAMER & APAC)]** destination. They are not available in the **[!DNL The Trade Desk - CRM (EU)]** destination.
+
+|Target identity namespace|Description|
+|---|---|
+|`email_to_uid2`|Transcodes email addresses to UID2 before activation.|
+|`hashed_email_to_uid2`|Transcodes pre-hashed email addresses to UID2 before activation.|
+|`phone_to_uid2`|Transcodes phone numbers in E.164 format to UID2 before activation.|
+|`hashed_phone_to_uid2`|Transcodes pre-hashed phone numbers to UID2 before activation. Normalize phone numbers to E.164 format before you hash them.|
+
+{style="table-layout:auto"}
+
+For email hashing and phone number normalization requirements, read the [email hashing requirements](#email-hashing) and [phone number normalization and hashing requirements](#phone-hashing) sections.
 
 ## Supported audiences {#supported-audiences}
 
@@ -183,7 +203,7 @@ Before you can send, or activate, audience data to a destination, you must set u
 * **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
 * **[!UICONTROL Advertiser ID]**: your [!DNL Trade Desk Advertiser ID], which can either be shared by your [!DNL Trade Desk] Account Manager or be found under [!DNL Advertiser Preferences] in the [!DNL Trade Desk] UI. 
 
-![Experience Platform UI screenshot showing how to fill in destination details.](/help/destinations/assets/catalog/advertising/tradedesk/configuredestination2.png)
+![Experience Platform UI screenshot showing how to fill in destination details.](/help/destinations/assets/catalog/advertising/tradedesk/configuredestination2.png){width="400" zoomable="yes"}
 
 When connecting to the destination, setting a data governance policy is completely optional. Please review the Experience Platform [data governance overview](/help/data-governance/policies/overview.md) for more details.  
 
@@ -198,17 +218,17 @@ Read [activate audience data to batch profile export destinations](/help/destina
 
 In the **[!UICONTROL Scheduling]** page, you can configure the schedule and the file names for each audience you are exporting. Configuring the schedule is mandatory, but configuring the file name is optional. 
 
-![Experience Platform UI screenshot to schedule audience activation.](/help/destinations/assets/catalog/advertising/tradedesk/schedulesegment1.png)
+![Experience Platform UI screenshot to schedule audience activation.](/help/destinations/assets/catalog/advertising/tradedesk/schedulesegment1.png){width="750" zoomable="yes"}
 
 >[!NOTE]
 >
 >All audiences activated to [!DNL The Trade Desk] CRM Destination are automatically set to a daily frequency and full file export.
 
-![Experience Platform UI screenshot to schedule audience activation.](/help/destinations/assets/catalog/advertising/tradedesk/schedulesegment2.png)
+![Experience Platform UI screenshot to schedule audience activation.](/help/destinations/assets/catalog/advertising/tradedesk/schedulesegment2.png){width="500" zoomable="yes"}
 
 In the **[!UICONTROL Mapping]** page, you must select attributes or identity namespaces from the source column and map to the target column.  
 
-![Experience Platform UI screenshot to map audience activation.](/help/destinations/assets/catalog/advertising/tradedesk/mappingsegment1.png)
+![Experience Platform UI screenshot to map audience activation.](/help/destinations/assets/catalog/advertising/tradedesk/mappingsegment1.png){width="750" zoomable="yes"}
 
 Below is an example of correct identity mapping when activating audiences to [!DNL The Trade Desk] CRM destination. 
 
@@ -233,6 +253,8 @@ Selecting source and target fields:
 |FirstID|first_id|
 
 {style="table-layout:auto"}
+
+To convert email addresses and phone numbers to UID2 before activation, select a [UID2 conversion identity](#uid2-conversion-identities) as the target field. These target identity namespaces are available only in the [!DNL The Trade Desk - CRM (NAMER & APAC)] destination.
 
 ## Validate Data Export {#validate}
 

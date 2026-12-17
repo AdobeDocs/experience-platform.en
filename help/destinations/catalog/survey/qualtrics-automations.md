@@ -4,18 +4,19 @@ title: Qualtrics Automations
 description: Synchronize experience and operational customer data to unlock personalization at scale. Use the aggregation of multiple sources of operational data in Adobe Experience Platform as an input in Qualtrics Experience iD to better understand your customers and enable targeted outreach to close the gap when it comes to understanding intent, emotion and experience drivers.
 last-substantial-update: 2023-10-25T00:00:00.000Z
 exl-id: 3289ed4c-8542-4e22-a574-e49cc6527a24
-TQID: https://experienceleague.adobe.com/dGEc2bMqzOfR82A3jq1g6ocHn2FnVPKbaWqyIAQvHTo
+TQID: 'https://experienceleague.adobe.com/dGEc2bMqzOfR82A3jq1g6ocHn2FnVPKbaWqyIAQvHTo'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
@@ -127,7 +128,7 @@ To connect to this destination, follow the steps described in the [destination c
 
 As part of authentication you will need to provide a **Username** and **Password**. The username is your Qualtrics username, and the password is your Qualtrics account's API token. To retrieve the API token follow the instructions from the **Prerequisites** section above.
 
-![Authentication](/help/destinations/assets/catalog/survey/qualtrics/authentication.png)
+![Authentication](/help/destinations/assets/catalog/survey/qualtrics/authentication.png){width="750" zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
@@ -137,7 +138,7 @@ To configure details for the destination, fill in the required and optional fiel
 *  **[!UICONTROL Description]**: A description that will help you identify this destination in the future.
 *  **[!UICONTROL URL]**: The URL found in the [JSON Event](https://www.qualtrics.com/support/survey-platform/actions-module/json-events/#About) that triggers your [workflow in Qualtrics](https://www.qualtrics.com/support/survey-platform/actions-module/setting-up-actions/#About). See below screenshot for an example.
 
-![URL](/help/destinations/assets/catalog/survey/qualtrics/json-event-url.png)
+![URL](/help/destinations/assets/catalog/survey/qualtrics/json-event-url.png){width="750" zoomable="yes"}
 
 ### Enable alerts {#enable-alerts}
 
@@ -161,11 +162,11 @@ This destination has an open schema so you may send any properties to Qualtrics.
 
 To add an attribute to your mapping, select **custom attributes** when adding a new mapping. You may enter any name for your attribute. Qualtrics encourages the *camelCase* naming convention for attribute names (see below screenshot for an example).
 
-![Custom attribute](/help/destinations/assets/catalog/survey/qualtrics/custom-attribute.png)
+![Custom attribute](/help/destinations/assets/catalog/survey/qualtrics/custom-attribute.png){width="750" zoomable="yes"}
 
 See below screenshot for an example of possible attribute mappings.
 
-![Example mappings](/help/destinations/assets/catalog/survey/qualtrics/example-mappings.png)
+![Example mappings](/help/destinations/assets/catalog/survey/qualtrics/example-mappings.png){width="750" zoomable="yes"}
 
 #### Map identities {#map-identities}
 
@@ -178,7 +179,7 @@ It's mandatory to select an identity namespace for this destination. The two pos
 
 See below screenshot for an example.
 
-![Identity namespace](/help/destinations/assets/catalog/survey/qualtrics/identity-namespace.png)
+![Identity namespace](/help/destinations/assets/catalog/survey/qualtrics/identity-namespace.png){width="750" zoomable="yes"}
 
 ## Exported data / Validate data export {#exported-data}
 

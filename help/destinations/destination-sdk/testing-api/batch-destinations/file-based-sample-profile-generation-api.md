@@ -1,19 +1,20 @@
 ---
-description: This page explains how to use the /sample-profiles API endpoint from Destination SDK to generate sample profiles based on a source schema. You can use these sample profiles to test your file-based destination configuration.
+description: Learn how to use the sample profiles endpoint to generate sample profiles based on a source schema for testing your file-based destination.
 title: Generate sample profiles based on a source schema
 exl-id: aea50d2e-e916-4ef0-8864-9333a4eafe80
-TQID: https://experienceleague.adobe.com/9B9yemNNDAQZj3OnO-CNoKFf7F02NBJIORYFJLgY4Ow
+TQID: 'https://experienceleague.adobe.com/9B9yemNNDAQZj3OnO-CNoKFf7F02NBJIORYFJLgY4Ow'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
@@ -26,7 +27,7 @@ Sample profiles can help you understand the JSON structure of a profile. Additio
 
 ## Getting started {#getting-started}
 
-Before continuing, please review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
+Before continuing, review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
 
 ## Prerequisites {#prerequisites}
 
@@ -36,7 +37,7 @@ Before you can use the `/sample-profiles` endpoint, make sure you meet the follo
 * You have created at least one activation flow for your destination in the Experience Platform UI. The `/sample-profiles` endpoint creates the profiles based on the source schema that you defined in your activation flow. See the [activation tutorial](../../../ui/activate-batch-profile-destinations.md) to learn how to create an activation flow.
 * To successfully make the API request, you need the destination instance ID corresponding to the destination instance that you will be testing. Get the destination instance ID that you should use in the API call, from the URL, when browsing a connection with your destination in the Experience Platform UI.
 
-   ![UI image showing how to get destination instance ID from the URL.](../../assets/testing-api/get-destination-instance-id.png)
+   ![UI image showing how to get destination instance ID from the URL.](../../assets/testing-api/get-destination-instance-id.png){width="750" zoomable="yes"}
 
 ## Generate sample profiles for destination testing {#generate-sample-profiles}
 
@@ -109,7 +110,7 @@ A successful response returns HTTP status 200 with the specified number of sampl
 ]
 ```
 
-![Image showing the mapping from the UI to the fields from the API response.](../../assets/testing-api/batch-destinations/sample-api-response-mapping.png)
+![Image showing the mapping from the UI to the fields from the API response.](../../assets/testing-api/batch-destinations/sample-api-response-mapping.png){width="750" zoomable="yes"}
 
 | Property | Description |
 | -------- | ----------- |

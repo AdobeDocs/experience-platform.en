@@ -2,18 +2,19 @@
 description: This page exemplifies the API call used to update an existing destination configuration through Adobe Experience Platform Destination SDK.
 title: Update a destination configuration
 exl-id: d7f18689-9806-4f73-a63a-fa112569819c
-TQID: https://experienceleague.adobe.com/rKGQ-tHk2-Ettsjj3DkOSvz57A9ZYUjbyEV2v9kgOBA
+TQID: 'https://experienceleague.adobe.com/rKGQ-tHk2-Ettsjj3DkOSvz57A9ZYUjbyEV2v9kgOBA'
 product_v2:
   - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
     internal-label: Experience Platform
-feature_v2:
-  - id: c132d929-fa62-4271-803e-b823be07b914
-    internal-label: Profile
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
@@ -45,11 +46,11 @@ For a detailed description of the capabilities of a destination configuration, r
 
 >[!IMPORTANT]
 >
->All parameter names and values supported by Destination SDK are **case sensitive**. To avoid case sensitivity errors, please use the parameters names and values exactly as shown in the documentation.
+>All parameter names and values supported by Destination SDK are **case sensitive**. To avoid case sensitivity errors, use the parameter names and values exactly as shown in the documentation.
 
 ## Getting started with destination configuration API operations {#get-started}
 
-Before continuing, please review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
+Before continuing, review the [getting started guide](../../getting-started.md) for important information that you need to know to successfully make calls to the API, including how to obtain the required destination authoring permission and required headers.
 
 ## Update a destination configuration {#update}
 
@@ -78,7 +79,7 @@ PUT /authoring/destinations/{INSTANCE_ID}
 The following request updates the destination we created in [this example](create-destination-configuration.md#create) with different `filenameConfig` options.
 
 ```shell {line-numbers="true" highlight="115-128"}
-curl -X POST https://platform.adobe.io/data/core/activation/authoring/destinations/{INSTANCE_ID} \
+curl -X PUT https://platform.adobe.io/data/core/activation/authoring/destinations/{INSTANCE_ID} \
  -H 'Authorization: Bearer {ACCESS_TOKEN}' \
  -H 'Content-Type: application/json' \
  -H 'x-gw-ims-org-id: {ORG_ID}' \
@@ -179,7 +180,7 @@ curl -X POST https://platform.adobe.io/data/core/activation/authoring/destinatio
       "allowMandatoryFieldSelection":true,
       "allowDedupeKeyFieldSelection":true,
       "defaultExportMode":"DAILY_FULL_EXPORT",
-      "allowedExportMode":[
+      "allowedExportModes":[
          "DAILY_FULL_EXPORT",
          "FIRST_FULL_THEN_INCREMENTAL"
       ],

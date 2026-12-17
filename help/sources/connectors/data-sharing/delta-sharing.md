@@ -1,14 +1,19 @@
 ---
 title: Delta Sharing
 description: Learn how to use the Delta Sharing source on Adobe Experience Platform.
-badge: Beta
 exl-id: 69c4e250-aa9b-4db1-b44b-6056bdddb637
+product_v2:
+  - id: edbd1a0e-46c8-49da-8c10-dba9ec80bba9
+    internal-label: Experience Platform
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
 ---
 # [!DNL Delta Sharing]
 
 >[!AVAILABILITY]
 >
->This feature is currently in a **limited beta** and will only be available until 01 August, 2026. Contact your Adobe account team to request access to the beta.
+>The limited beta has concluded. Beta enrollment and access are closed, and Adobe account teams can no longer grant beta access. General availability (GA) is currently planned for 2027. Support for virtual datasets across downstream applications is currently being evaluated and may vary by application. This page will be updated with availability, supported capabilities, and limitations at GA.
 
 With the [!DNL Delta Sharing] source connector, you can securely connect to your [!DNL Databricks Delta Sharing] source and create virtual datasets in Adobe Experience Platform. This allows you to query and use external tables through Experience Platform services, while representing the shared data through relational schemas, without physically ingesting the data into Platform. By using [!DNL Delta Sharing], you can reduce duplicate data storage, lower storage costs, and simplify data management. 
 
