@@ -29,7 +29,7 @@ autotag-review: '2026-11-05T22:08:57.077Z'
 
 Reddit is a social media platform with a diverse user base, making it ideal for advertisers targeting specific audiences.
 
-Use the [[!DNL Reddit] Conversions API extension](https://ads-api.reddit.com/docs/v2/#tag/Conversions-API) to send user interaction events captured in the Adobe Experience Platform Edge Network to [!DNL Reddit Ads]. Use this extension to help your brand reach an audience of over 379 million weekly active users, and better understand user behavior and run targeted advertisements.
+Use the [[!DNL Reddit] Conversions API extension](https://ads-api.reddit.com/docs/v3/guides/programs/capi/direct-integration) to send user interaction events captured in the Adobe Experience Platform Edge Network to [!DNL Reddit Ads]. Use this extension to help your brand reach an audience of over 379 million weekly active users, and better understand user behavior and run targeted advertisements.
 
 Read this guide to learn how to install, configure, and use the [!DNL Reddit] Conversions API extension in your event forwarding [rules](https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules).
 
@@ -73,14 +73,16 @@ After you set up your data elements, create event forwarding rules to determine 
 1. Navigate to **Rules** in your event forwarding property and create a new [rule](https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules).
 2. Under **Actions**, add a new action and set the extension to **[!DNL Reddit CAPI]**.
 3. Set the **Action Type** to **Send Event**.
-    ![Event forwarding rule configuration interface for the Reddit Conversions API extension, with the extension and action type fields highlighted.](../../../images/extensions/server/reddit/reddit-rule.png)
+    ![Event configuration interface for the Reddit Conversions API extension, including the Test ID and required Action Source fields.](../../../images/extensions/server/reddit/reddit-rule.png)
 4. Configure the additional controls for your event as shown in the table below:
 
     | Field name | Description | Example |
     | --- | --- | --- |
-    | `Event Name` | Specify the name of the conversion event. | `Purchase` |
-    | `Event Type` | Define the type of event that can be a [supported Reddit conversion event](https://business.reddithelp.com/s/article/supported-conversion-events#supported-conversion-events) or a custom one. | `SignUp`, `MyCustomEvent` |
+    | `Event Name` | Specify the name of the conversion event. | `PURCHASE` |
+    | `Event Type` | Define the event type. For v3 standard events, use [`UPPER_SNAKE_CASE` values](https://ads-api.reddit.com/docs/v3/guides/programs/capi/migration#standard-events); use `CUSTOM` for a custom event. | `PAGE_VISIT`, `VIEW_CONTENT`, `SEARCH`, `ADD_TO_CART`, `ADD_TO_WISHLIST`, `PURCHASE`, `LEAD`, `SIGN_UP`, `CUSTOM` |
     | `Timestamp` | Provide the event time in ISO format or epoch time. | `2025-04-15T16:01:00.000Z`, `1744742460000` |
+    | `Test ID` | Optionally provide the Test ID from [Event Testing](https://ads.reddit.com) to verify events before deployment. Remove the Test ID before sending production events. | `{EVENTS_MANAGER_TEST_ID}` |
+    | `Action Source` (required) | Select the source where the conversion occurred. Select `Website` for website conversions; otherwise, choose the value that matches the event source. | `Website` |
     | `Client Dedupe ID` | Add a unique ID for deduplication. | `abc123` |
     | `Match Keys` | Include user and device identifiers for attribution. | `{"email":"hashed_email@example.com", "phone":"hashed_phone"}` |
     | `Value` | Specify the monetary value of the event. | `99.99` |
@@ -106,7 +108,7 @@ Read this section for a detailed breakdown of the event metadata and user data f
 
 | Field Name | Description | Example |
 | --- | --- | --- |
-| `Conversion ID` (required) | The unique ID for the conversion event, used for deduplication. | `abc123` |
+| `Conversion ID` | A unique identifier used to deduplicate corresponding Reddit Pixel and CAPI events. Recommended when both integrations send the same event. | `abc123` |
 | `Item Count` | The total number of items for the conversion event. | `6` |
 | `Currency` | The currency for the value is provided, in [ISO-4217](https://www.iso.org/iso-4217-currency-codes.html) format. | `USD` |
 | `Value` | The total monetary value of the conversion event, including decimals. | `1.23` |
@@ -136,6 +138,8 @@ Before sending data to [!DNL Reddit Ads], the extension hashes and normalizes th
 ## Validate and deploy {#validate-deploy}
 
 After configuring the extension and rules, validate the integration by checking event data in the [[!DNL Reddit Ads] Events Manager](https://business.reddithelp.com/s/article/Events-Manager). Use the [Match Quality Score (MQS)](https://business.reddithelp.com/s/article/match-quality-score) to evaluate the accuracy and reliability of your signal integrations.
+
+To test an event before deployment, open [Event Testing](https://ads.reddit.com) in [!DNL Reddit Ads] Manager and copy the Test ID. Add it to the event configuration, send the event, and verify that it appears in Event Testing. Remove the Test ID before deploying the rule to production.
 
 For additional details on [!DNL Reddit Ads], visit the [Reddit Ads documentation](https://ads.reddit.com/).
 
