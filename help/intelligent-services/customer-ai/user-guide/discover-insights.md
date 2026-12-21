@@ -164,23 +164,23 @@ You can see that profiles with low propensity to convert are less likely to have
 
 ### Create an audience
 
-Selecting the **[!UICONTROL Create audience]** button in any of the buckets for low, medium, and high propensity redirects you to Segment Builder.
+Selecting the **[!UICONTROL Create segment]** button in any of the buckets for low, medium, and high propensity redirects you to Audience Builder.
 
 >[!NOTE]
 >
->The **[!UICONTROL Create audience]** button is only available if Real-Time Customer Profile is enabled for the dataset. For more information on how to enable Real-Time Customer Profile, visit the [Real-Time Customer Profile overview](../../../rtcdp/overview.md).
+>The **[!UICONTROL Create segment]** button is only available if Real-Time Customer Profile is enabled for the dataset. For more information on how to enable Real-Time Customer Profile, visit the [Real-Time Customer Profile overview](../../../rtcdp/overview.md).
 
 ![Button to create an audience from influential factors in Customer AI insights.](../images/insights/influential-factors-create-segment.png)
 
-![Button to create an audience from influential factors in Customer AI insights.](../images/insights/create-segment.png)
+Audience Builder is used to create an audience. When selecting **[!UICONTROL Create audience]** from the Insights page, Customer AI automatically adds the selected buckets information to the audience. To finish creating your audience, fill in the **[!UICONTROL Name]** and **[!UICONTROL Description]** within the Audience Properties section of Audience Builder. After you give the audience a name and description, select **[!UICONTROL Save as draft]** to save the audience as a draft or **[!UICONTROL Publish]** to save and publish the audience.
 
-Segment Builder is used to create an audience. When selecting **[!UICONTROL Create audience]** from the Insights page, Customer AI automatically adds the selected buckets information to the audience. To finish creating your audience, simply fill in the **Name** and **Description** containers located in the right rail of the Segment Builder user interface. After you have given the audience a name and description, select **[!UICONTROL Save]** in the top-right.
+![The audience is created by selecting the Create segment button within the Customer AI insights page.](../images/insights/create-audience.png)
 
 >[!NOTE]
 >
->Since the propensity scores are written to the individual profile, they are available in Segment Builder like any other profile attributes. When you navigate to Segment Builder to create new audiences you can see all the various propensity scores under your namespace Customer AI.
+>Since the propensity scores are written to the individual profile, they are available in Audience Builder like any other profile attributes. When you navigate to Audience Builder to create new audiences you can see all the various propensity scores under your namespace Customer AI.
 
-![Audience saving interface showing fields to input audience name and description before saving.](../images/insights/segment-saving.png)
+![The Audience properties section is displayed, showing where you can add details such as the audience name and description.](../images/insights/audience-properties.png)
 
 To view your new audience in the Experience Platform UI, select **[!UICONTROL Audiences]** in the left navigation. The **[!UICONTROL Browse]** page appears and displays all available audiences.
 
