@@ -39,7 +39,7 @@ The table below describes each available column.
 | **[!UICONTROL Created by]** | The name of the user who created the query. |
 | **[!UICONTROL Created]** | The timestamp when the query was created, in UTC format.  |
 | **[!UICONTROL Last run timestamp]** | The most recent timestamp when the query was run. This column highlights whether a query has been executed according to its current schedule.  |
-| **[!UICONTROL Last run status]** | The status of the most recent query execution. The status values are: `Success`, `Failed`, `In progress`, and `No runs`. |
+| **[!UICONTROL Last run status]** | The status of the most recent query execution. The status values are: `Success`, `Failed`, `In progress`, and `No runs`. If the status is **[!UICONTROL Failed]**, [use Coworker to diagnose the failure](./overview.md#diagnose-query-with-coworker). |
 | **[!UICONTROL Schedule Status]** | The current status of the scheduled query. There are six potential values, [!UICONTROL Registering], [!UICONTROL Active], [!UICONTROL Inactive], [!UICONTROL Deleted], a hyphen, and [!UICONTROL Quarantined].<ul><li>The **[!UICONTROL Registering]** status indicates that the system is still processing the creation of the new schedule for the query. Note, you cannot disable or delete a scheduled query while it is registering.</li><li>The **[!UICONTROL Active]** status indicates that the scheduled query has **not yet passed** its completion date and time.</li><li>The **[!UICONTROL Inactive]** status indicates that the scheduled query has **passed** its completion date and time or has been marked by a user to be in a inactive state.</li><li>The **[!UICONTROL Deleted]** status indicates that the query schedule has been deleted.</li><li>The hyphen indicates the scheduled query is a one-time, non-recurring query.</li><li>The **[!UICONTROL Quarantined]** status indicates that the query has failed ten consecutive runs and requires your intervention before any further executions can take place.</li></ul> |
 
 >[!TIP]
@@ -66,9 +66,11 @@ Toggle the relevant checkboxes to remove or add a table column. Next, select **[
 
 ## Manage scheduled queries with inline actions {#inline-actions}
 
-The [!UICONTROL Scheduled Queries] view offers various inline actions to manage all of your scheduled queries from one location. Inline actions are indicated in each row with ellipsis. Select the ellipsis of a scheduled query that you want to manage to see the available options in a pop-up menu. The available options include [[!UICONTROL Disable schedule]](#disable) or [!UICONTROL Enable schedule], [[!UICONTROL Edit schedule]](#edit), [[!UICONTROL Delete schedule]](#delete), [[!UICONTROL Subscribe]](#alert-subscription) to query alerts, and [Enable or [!UICONTROL Disable quarantine]](#quarantined-queries).
+The [!UICONTROL Scheduled Queries] view offers various inline actions to manage all of your scheduled queries from one location. Inline actions are indicated in each row with ellipsis. Select the ellipsis of a scheduled query that you want to manage to see the available options in a pop-up menu. The available options include [[!UICONTROL Disable schedule]](#disable) or [!UICONTROL Enable schedule], [[!UICONTROL Edit schedule]](#edit), [[!UICONTROL Delete schedule]](#delete), [[!UICONTROL Subscribe]](#alert-subscription) to query alerts, [Enable or [!UICONTROL Disable quarantine]](#quarantined-queries), and **[!UICONTROL Optimize with Coworker]**.
 
 ![The Scheduled Queries tab with the inline action ellipses and popup menu highlighted](../images/ui/monitor-queries/inline-actions.png)
+
+If a scheduled query regularly takes longer than expected, [ask Coworker to assess its SQL](./overview.md#optimize-sql-with-coworker). Coworker can identify opportunities to improve performance and explain its recommendations. Verify that any suggested SQL produces the intended results before you update the query.
 
 ### Disable or enable a scheduled query {#disable}
 
@@ -160,6 +162,8 @@ To choose a threshold duration that triggers the notification, either enter a nu
 
 See the subscribe to alerts section to learn how to [subscribe to [!UICONTROL Query Run Delay] alerts](#alert-subscription).
 
+If the same query regularly triggers delay alerts, [ask Coworker to assess its SQL for performance improvements](./overview.md#optimize-sql-with-coworker).
+
 ## Filter queries {#filter}
 
 You can filter queries based on run frequency. From the [!UICONTROL Scheduled Queries] tab, select the filter icon (![A filter icon](/help/images/icons/filter.png)) to open the filter sidebar. 
@@ -193,6 +197,8 @@ This information is provided in a five-column table. Each row denotes a query ex
 | **[!UICONTROL Dataset]** | The dataset involved in the execution. |
 
 Details of the query being scheduled can be seen in the [!UICONTROL Properties] panel. This panel includes the initial query ID, client type, template name, query SQL, and cadence of the schedule.
+
+If the latest run failed, select **[!UICONTROL Diagnose error]** in the failure alert in the **[!UICONTROL Properties]** panel. Coworker can explain what caused the failure and suggest a fix. Use that explanation to decide what to change before you rerun the query. See [Diagnose a failed query](./overview.md#diagnose-query-with-coworker) for detailed instructions.
 
 ![The schedule details page with the properties panel highlighted.](../images/ui/monitor-queries/properties-panel.png)
 
