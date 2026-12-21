@@ -30,7 +30,7 @@ There are several destination types in [!DNL Experience Platform], as shown in t
 >
 >This documentation page only describes the profile export behavior for the connections highlighted at the bottom of the diagram.
 
-![Types of destinations diagram](/help/destinations/assets/how-destinations-work/types-of-destinations-v4.png)
+![Types of destinations diagram](/help/destinations/assets/how-destinations-work/types-of-destinations-v4.png){width="750" zoomable="yes"}
 
 ## Message aggregation in streaming destinations {#message-aggregation}
 
@@ -85,11 +85,13 @@ Regarding the data that is exported for a given profile, it is important to unde
 >
 >Enterprise destinations stream backfill data when activating profiles to a destination. This means that the first data export after configuring an activation workflow to a destination will include profiles who qualified for the activated audience prior to the audience being mapped to the destination. 
 
+Audience reactivation to the same destination does not repeat this backfill, as explained in the [audience reactivation FAQ](/help/destinations/destinations-faq.md#low-match-rates-reactivation).
+
 >[!BEGINSHADEBOX]
 
 For example, consider this dataflow to an HTTP destination where three audiences are selected in the dataflow, and four attributes are mapped to the destination.  
 
-![enterprise destination dataflow](/help/destinations/assets/catalog/http/profile-export-example-dataflow.png)
+![enterprise destination dataflow](/help/destinations/assets/catalog/http/profile-export-example-dataflow.png){width="750" zoomable="yes"}
 
 A profile export to the destination can be determined by a profile qualifying for or exiting one of the *three mapped segments*. However, in the data export, in the `segmentMembership` object, other unmapped audiences might appear, if that particular profile is a member of them and if these share the same merge policy as the audience that triggered the export. If a profile qualifies for the **Customer with DeLorean Cars** audience but is also a member of the **Watched "Back to the Future" movie** and **Science fiction fans** segments, then these other two audiences will also be present in the `segmentMembership` object of the data export, even though these are not mapped in the dataflow, if these share the same merge policy with the **Customer with DeLorean Cars** segment.
 
@@ -155,7 +157,7 @@ Regarding the data that is exported for a given profile, it is important to unde
 
 For example, consider this dataflow to a streaming destination where three audiences are selected in the dataflow.
 
-![Two steps of the activation workflow. In the Select segments step, the Basic Site Active, City - Dallas, and Customers with DeLorean cars audiences are selected. In the Mapping step, three source fields are mapped to email identity target fields.](/help/destinations/assets/how-destinations-work/streaming-destination-example-dataflow.png)
+![Two steps of the activation workflow. In the Select segments step, the Basic Site Active, City - Dallas, and Customers with DeLorean cars audiences are selected. In the Mapping step, three source fields are mapped to email identity target fields.](/help/destinations/assets/how-destinations-work/streaming-destination-example-dataflow.png){width="750" zoomable="yes"}
 
 A profile export to the destination can be determined by a profile qualifying for or exiting one of the three mapped segments. If a profile qualified for the **Customer with DeLorean Cars** segment, this qualification triggers an export. The other audiences (**City - Dallas** and **Basic Site Active**) might be exported as well in case the profile has that audience present with one of the possible statuses (`realized` or `exited`). Unmapped audiences (like **Science fiction fans**) are not exported.
 
@@ -191,7 +193,7 @@ If a new audience is added to a destination mapping, that does not affect qualif
 
 For example, in the export setting illustrated below, where an audience is exporting incremental file updates, note the following circumstances where a profile is included in an incremental file export or not: 
 
-![Export setting with several selected attributes.](/help/destinations/assets/how-destinations-work/export-selection-batch-destination.png)
+![Export setting with several selected attributes.](/help/destinations/assets/how-destinations-work/export-selection-batch-destination.png){width="750" zoomable="yes"}
 
 * A profile *is* included in an incremental file export when it qualifies or disqualifies for the segment.
 * A profile *is* included in an incremental file export when a new phone number is added to the identity graph.
@@ -204,13 +206,17 @@ For example, in the export setting illustrated below, where an audience is expor
 
 Based on the information in the section above, the profile export behavior to file-based destinations can be summarized as described below:
 
+The export schema is inferred from the data in each batch. If a selected attribute has no non-null values in the batch, the exported file omits that column, including its header. Files from different export runs can therefore contain different columns. There is no setting to include empty columns.
+
+If your downstream system requires a fixed schema, add any missing columns during post-processing.
+
 **Full file exports**
 
 The full active population of the audience is exported every day.
 
 |What determines a destination export | What is included in the exported file |
 |---------|----------|
-|<ul><li>The export schedule set in the UI or API and user action (selecting [Export file now](/help/destinations/ui/export-file-now.md) in the UI or using the [ad-hoc activation API](/help/destinations/api/ad-hoc-activation-api.md)) determine the start of a destination export.</li></ul> | In full file exports, the entire active profile population of a segment, based on the latest audience evaluation, is included with each file export. The latest values for each XDM attribute selected for export are also included as columns in each file. Note that profiles in exited status are not included in the file export. |
+|<ul><li>The export schedule set in the UI or API and user action (selecting [Export file now](/help/destinations/ui/export-file-now.md) in the UI or using the [ad-hoc activation API](/help/destinations/api/ad-hoc-activation-api.md)) determine the start of a destination export.</li></ul> | In full file exports, the entire active profile population of a segment definition, based on the latest audience evaluation, is included with each file export. The file includes the latest values for each selected XDM attribute that has at least one non-null value in the batch. Profiles in exited status are not included in the file export. |
 
 {style="table-layout:fixed"}
 
@@ -220,7 +226,7 @@ In the first file export after setting up the activation workflow, the entire po
 
 |What determines a destination export | What is included in the exported file |
 |---------|----------|
-|<ul><li>The export schedule set in the UI or API determines the start of a destination export.</li><li>Any changes in audience membership of a profile, whether it qualifies or disqualifies from the segment, or changes in identity maps, qualify a profile to be included in incremental exports. Changes in attributes for a profile *do not* qualify a profile to be included in incremental exports.</li></ul> | <p>The profiles for which the audience membership has changed, along with the latest information for each XDM attribute selected for export.</p><p>Profiles with the exited status are included in destination exports, if the `segmentMembership.status` XDM field is selected in the mapping step.</p> |
+|<ul><li>The export schedule set in the UI or API determines the start of a destination export.</li><li>Any changes in audience membership of a profile, whether it qualifies or disqualifies from the segment, or changes in identity maps, qualify a profile to be included in incremental exports. Changes in attributes for a profile *do not* qualify a profile to be included in incremental exports.</li></ul> | <p>The profiles for which the audience membership has changed, along with the latest values for each selected XDM attribute that has at least one non-null value in the batch.</p><p>Profiles with the exited status are included in destination exports, if the `segmentMembership.status` XDM field is selected in the mapping step.</p> |
 
 {style="table-layout:fixed"}
 

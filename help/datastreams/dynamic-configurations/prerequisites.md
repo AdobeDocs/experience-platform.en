@@ -31,7 +31,7 @@ Prepare your schemas and datasets before configuring rules. Datasets must exist 
 
 - Set the XDM schema for [!DNL Dynamic Datastream Configuration] conditions in the **[!UICONTROL Mapping Schema]** section of the datastream (see [Create a datastream](/help/datastreams/configure.md#create)).
 - Verify that your XDM schema includes all fields you plan to use as rule conditions, for example `eventType`, custom data layer fields, or geographic fields.
-- If you plan to use bot filtering rules, add the **[!UICONTROL Bot Detection Information]** field group to your XDM schema and enable [bot detection](/help/datastreams/bot-detection.md) on the datastream. Allow up to 15 minutes for bot detection rules to propagate before testing.
+- If you plan to use bot filtering rules, add the **[!UICONTROL Bot Detection Information]** field group to your XDM schema and enable [bot detection](/help/datastreams/bot-detection.md) on the datastream. Allow up to 15 minutes for bot detection settings to propagate before testing.
 - [Create all target datasets](/help/catalog/datasets/user-guide.md#schema) before configuring rules, using the correct schema and naming convention. After you validate your rules, you can enable profile, configure data retention, and enable [!DNL Customer Journey Analytics] connections.
 
 For details on configuring dataset retention windows, see the [Experience Event Dataset Retention guide](/help/catalog/datasets/experience-event-dataset-retention-ttl-guide.md).

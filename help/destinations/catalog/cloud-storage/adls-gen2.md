@@ -89,6 +89,14 @@ To connect to this destination, follow the steps described in the [destination c
 
 ### Authenticate to destination {#authenticate}
 
+>[!NOTE]
+>
+>To write audience and dataset exports, assign the service principal at least the **[!UICONTROL Storage Blob Data Contributor]** role. Assign the role on the target storage account or container.
+>
+>Ensure that access control lists (ACLs) on the target container and folder also grant the service principal write access.
+>
+>If an export fails with HTTP `403` or `ACTBTC-2400-400` after a successful connection, check the role assignment and ACLs.
+
 To authenticate to the destination, fill in the required fields and select **[!UICONTROL Connect to destination]**.
 
 * **[!UICONTROL URL]**: The endpoint for [!DNL Azure Data Lake Storage Gen2]. The endpoint pattern is: `abfss://<container>@<accountname>.dfs.core.windows.net`.
@@ -97,7 +105,7 @@ To authenticate to the destination, fill in the required fields and select **[!U
 * **[!UICONTROL Service principal key]**: The application's key.
 * **[!UICONTROL Encryption key]**: Optionally, you can attach your RSA-formatted public key to add encryption to your exported files. View an example of a correctly formatted encryption key in the image below.
 
-    ![Image showing an example of a correctly formatted PGP key in the UI](../../assets/catalog/cloud-storage/sftp/pgp-key.png)
+    ![Image showing an example of a correctly formatted PGP key in the UI](../../assets/catalog/cloud-storage/sftp/pgp-key.png){zoomable="yes"}
 
 ### Fill in destination details {#destination-details}
 
