@@ -26,6 +26,10 @@ Adobe Experience Platform [!DNL Privacy Service] processes customer requests to 
 
 This document covers essential concepts related to processing privacy requests for [!DNL Identity Service] within Adobe Experience Platform.
 
+>[!IMPORTANT]
+>
+>Privacy Service is only meant for data subject and consumer rights requests. It must not be used for general identity deletion, data cleanup, or maintenance.
+
 >[!NOTE]
 >
 >This guide only covers how to make privacy requests for the Identity data store in Experience Platform. If you also plan to make privacy requests for the Experience Platform data lake or [!DNL Real-Time Customer Profile], refer to the guide on [privacy request processing in the data lake](../catalog/privacy.md) and to the guide on [privacy request processing for Profile](../profile/privacy.md) in addition to this tutorial.
