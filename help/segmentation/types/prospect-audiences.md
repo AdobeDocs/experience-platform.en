@@ -49,9 +49,9 @@ To create a prospect audience, on the Audience Portal, select **[!UICONTROL Crea
 
 ![The [!UICONTROL Create audience] button is highlighted on the prospect audience browse page.](../images/types/prospect/select-create-audience.png)
 
-Segment Builder appears, with the prospect profile attributes appearing on the left navigation bar. 
+Audience Builder appears, with the prospect profile attributes available to pick within the **[!UICONTROL Attributes]** section. 
 
-![Segment Builder is displayed. Note that the only available attributes are for the Prospect Profile class.](../images/types/prospect/segment-builder.png)
+![Audience Builder is displayed.](../images/types/prospect/audience-builder.png)
 
 For more information on using Audience Builder, please read the [Audience Builder UI guide](../ui/audience-builder.md).
 

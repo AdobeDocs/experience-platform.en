@@ -457,9 +457,9 @@ Selecting **[!UICONTROL Compose audiences]** takes you to Audience Composition. 
 
 ### Audience Builder {#segment-builder}
 
-Selecting **[!UICONTROL Build rule]** takes you to Audience Builder. This workspace provides intuitive controls for building and editing segment definitions, such as drag-and-drop tiles used to represent data properties. To learn more about creating segment definitions, please read the [Audience Builder guide](./audience-builder.md)
+Selecting **[!UICONTROL Build rule]** takes you to Audience Builder. This workspace provides intuitive controls for building and editing segment definitions, such as drag-and-drop tiles used to represent data properties. To learn more about creating segment definitions, please read the [Audience Builder guide](./audience-builder.md).
 
-![The Audience Builder workspace is displayed.](/help/segmentation/images/ui/audience-portal/segment-builder.png)
+![The Audience Builder workspace is displayed.](/help/segmentation/images/ui/audience-portal/audience-builder.png)
 
 ### Federated Audience Composition {#fac}
 
