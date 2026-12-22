@@ -115,6 +115,8 @@ You must add the following IP addresses to your allowlist to let traffic flow fo
 - `20.101.246.9`
 - `52.142.236.87`
 - `108.141.12.47`
+- `74.144.162.0/25`
+- `74.144.163.0/27`
 
 >[!TAB AUS5: Australia]
 

@@ -96,11 +96,11 @@ The Bodea marketer checks that all field groups are appropriately mapped and con
 
 ## Create an audience to evaluate your data
 
-The next task is to create an audience for Bodea's new email marketing campaign based on specific attributes from related entities in the source data. Within the Experience Platform UI, the Bodea marketer first selects **[!UICONTROL Segments]** in the left navigation, then **[!UICONTROL Create segment]**.
+The next task is to create an audience for Bodea's new email marketing campaign based on specific attributes from related entities in the source data. Within the Experience Platform UI, the Bodea marketer first selects **[!UICONTROL Audiences]** in the left navigation, then **[!UICONTROL Create audience]**.
 
 In this example, the audience finds all the people who work in the sales department and are related to any account that has at least one open opportunity. This audiences requires a link between the XDM Individual Profile class, XDM Business Account class, and XDM Business Opportunity class.
 
-![Use case segment](./assets/b2b-tutorial/use-case-segment.png) 
+![Audience Builder is displayed, showing an example of an audience you can create using Audience Builder.](./assets/b2b-tutorial/use-case-audience.png) 
 
 >[!NOTE]
 > 

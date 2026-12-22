@@ -45,8 +45,8 @@ These decisions can be summarized through the following questions:
 
 1. **What information am I gathering from my customers?**
     * To make the best use of Privacy Service, you must have a detailed understanding of the types of data you collect from your customers, and which of it is subject to privacy regulations. See the section on [determining privacy requirements](#requirements) for more information.
-1. **Have I correctly labeled my data?**
-    * Data must be properly labeled for the service to determine which fields to access or delete during privacy jobs. See the section on [labeling data](#label) for more information.
+1. **Have I configured my applications to process privacy requests?**
+    * Each Adobe application has its own requirements for identifying the data to access or delete. See the section on [preparing applications for privacy requests](#label) for more information.
 1. **Do I know which IDs to send to Privacy Service?**
     * When sending privacy requests, individual customer IDs specific to particular Adobe applications must be provided. See the sections on [providing identity data](#identity)  and [making privacy requests](#requests) for more information.
 1. **How am I tracking my privacy jobs?**
@@ -64,9 +64,9 @@ If your data operations fall under the purview of any of the supported regulatio
 
 In addition to legal regulations, any organizational or industry standards applicable to your organization should also be considered when making these decisions.
 
-### Label data for privacy requests {#label}
+### Prepare applications for privacy requests {#label}
 
-Depending on the [!DNL CX Enterprise] applications that you are using, you must label the specific data fields that should be accessed or deleted in response to privacy requests. The process for labeling data varies between applications. To learn how to label data for each supported Adobe application, see the document on [CX Enterprise applications](./experience-cloud-apps.md).
+The steps required to prepare data for privacy requests vary by Adobe application. Some applications require privacy-specific data labels, while others use different configuration methods. Follow the instructions for each application in the [CX Enterprise applications guide](./experience-cloud-apps.md).
 
 ### Determine the types of identity data to send to Privacy Service {#identity}
 

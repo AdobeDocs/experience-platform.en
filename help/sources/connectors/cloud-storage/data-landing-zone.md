@@ -25,6 +25,10 @@ topic_v2:
 
 [!DNL Data Landing Zone] supports SAS-based authentication and its data is protected with standard [!DNL Azure Blob] storage security mechanisms at rest and in transit. SAS-based authentication allows you to securely access your [!DNL Data Landing Zone] container through a public internet connection. There are no network changes required for you to access your [!DNL Data Landing Zone] container, which means you do not need to configure any allowlists or cross-region setups for your network. Experience Platform enforces a strict seven-day expiration time on all files and folders uploaded to a [!DNL Data Landing Zone] container. All files and folders are deleted after seven days.
 
+>[!NOTE]
+>
+>Parquet files must contain only columns present in the target XDM schema. For details and remediation, see [Parquet schema-mismatch errors](../../../ingestion/batch-ingestion/troubleshooting.md#parquet-schema-mismatch).
+
 ## Set up your [!DNL Data Landing Zone] source for Experience Platform on Azure {#azure}
 
 Follow the steps below to learn how you can set up your [!DNL Data Landing Zone] account for Experience Platform on Azure.
@@ -45,6 +49,10 @@ The following is a list of constraints that you must account for when naming you
 - The following file names are not allowed: LPT1, LPT2, LPT3, LPT4, LPT5, LPT6, LPT7, LPT8, LPT9, COM1, COM2, COM3, COM4, COM5, COM6, COM7, COM8, COM9, PRN, AUX, NUL, CON, CLOCK$, dot character (.), and two dot characters (..).
 
 ### Manage the contents of your Data Landing Zone{#manage-the-contents-of-your-data-landing-zone}
+
+>[!NOTE]
+>
+>For an Azure-provisioned [!DNL Data Landing Zone], Adobe does not provide storage account access keys or connection strings. Only shared access signature (SAS) authentication is supported. Authenticate with the `SASUri` or `SASToken` returned by the [credentials API](/help/sources/tutorials/api/create/cloud-storage/data-landing-zone.md). Access is scoped to your container.
 
 You can use [[!DNL Azure Storage Explorer]](https://azure.microsoft.com/en-us/features/storage-explorer/) to manage the contents of your [!DNL Data Landing Zone] container. 
 

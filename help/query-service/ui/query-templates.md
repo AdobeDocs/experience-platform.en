@@ -58,7 +58,10 @@ From the details panel you can execute the following actions:
 * Select **[!UICONTROL Add schedule]** to begin editing your schedule for your query template. 
 * Select **[!UICONTROL View schedule]** to navigate to the [!UICONTROL Schedules] tab of the Query Editor. This view contains any schedule information associated with the query.
 * Select **[!UICONTROL Delete query]** to delete the template.
+* Select **[!UICONTROL Optimize with Coworker]** to identify opportunities to improve query performance.
 * Select the template name to navigate to the Query Editor where the SQL is pre-populated for editing. 
+
+If a saved query runs slowly or you want to check its performance before scheduling it, [ask Coworker to review the SQL](./overview.md#optimize-sql-with-coworker). Review the suggested SQL and verify that it produces the intended results before updating the template.
 
 ### Use the Query Service API to create a template
 

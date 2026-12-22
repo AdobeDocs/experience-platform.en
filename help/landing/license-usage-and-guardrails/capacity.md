@@ -636,6 +636,73 @@ If real-time processing is not required, you should use batch ingestion instead 
 
 +++
 
+### How can I access streaming throughput metrics through APIs?
+
++++ Answer
+
+You can use API metrics to monitor streaming throughput and build custom capacity dashboards. Use Axia metrics to compare streaming usage against allocated capacity, and Profile streaming metrics to monitor request and processing rates.
+
+**Axia metrics**
+
+Use the following metrics to retrieve streaming throughput capacity and usage information.
+
+| Metric | Description | Labels |
+| --- | --- | --- |
+| `axia_streaming_throughput_capacity` | Returns the allocated streaming throughput capacity. | `imsOrgId`, `sandboxId`, `sandboxName` |
+| `axia_streaming_throughput_consumption_ratio` | Returns streaming throughput usage relative to allocated capacity. | `imsOrgId`, `sandboxId`, `sandboxName` |
+
+**Profile streaming metrics**
+
+Use the following metrics to monitor request and processing throughput.
+
+| Metric | Description | Labels |
+| --- | --- | --- |
+| `adobe.aep.dataflow.cdp.request.rps` | Returns the request throughput. | `imsOrgId`, `acp.sandboxId`, `acp.sandboxName`, `datasetId` |
+| `adobe.aep.dataflow.cdp.ingestion.rps` | Returns the processing throughput. | `imsOrgId`, `acp.sandboxId`, `acp.sandboxName`, `datasetId` |
+
+>[!NOTE]
+>
+> - Capacity usage uses a 15-minute rolling calculation, while request and processing throughput use one-minute windows. As a result, reported values may differ.
+> - Label names are case-sensitive. Axia metrics use `sandboxId` and `sandboxName`, while Profile streaming metrics use `acp.sandboxId` and `acp.sandboxName`.
+
++++
+
+### How can I access edge segmentation throughput metrics through APIs?
+
++++ Answer
+
+You can use API metrics to monitor edge segmentation throughput and build custom capacity dashboards. Select the appropriate usage and capacity metrics based on the level of detail you need.
+
+**Usage metrics**
+
+Edge segmentation usage metrics follow the hierarchy **Organization → Sandbox → Edge region**.
+
+Use the following metrics to retrieve usage information at the organization, sandbox, or edge region level.
+
+| Metric | Scope | Labels |
+| --- | --- | --- |
+| `adobe.edge.aep.segmentation.imsOrgRPS` | Organization | `imsOrgId` |
+| `adobe.edge.aep.segmentation.sandboxRPS` | Sandbox | `imsOrgId`, `sandboxId`, `sandboxName` |
+| `adobe.edge.aep.segmentation.edgeRPS` | Edge region within a sandbox | `imsOrgId`, `sandboxId`, `sandboxName`, `acp.sandboxId`, `acp.sandboxName`, `edgeRegion` |
+
+**Capacity metrics**
+
+Axia capacity metrics follow the hierarchy **Organization → Edge region → Sandbox**.
+
+Use the following metrics to retrieve allocated edge segmentation throughput capacity.
+
+| Metric | Scope | Labels |
+| --- | --- | --- |
+| `axia_edge_segmentation_throughput_capacity_org` | Organization | `imsOrgId` |
+| `axia_edge_segmentation_throughput_capacity_edge_region` | Edge region | `imsOrgId`, `edgeRegion` |
+| `axia_edge_segmentation_throughput_capacity_sandbox` | Sandbox within an edge region | `imsOrgId`, `edgeRegion`, `sandboxId`, `sandboxName` |
+
+>[!NOTE]
+>
+> Edge segmentation usage and capacity metrics currently follow different hierarchies. Account for these differences when comparing usage against allocated capacity.
+
++++
+
 ### Can I have more than one active schedule?
 
 +++ Answer

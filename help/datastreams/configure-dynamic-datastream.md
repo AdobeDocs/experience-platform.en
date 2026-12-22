@@ -39,6 +39,10 @@ By default, the [!DNL Adobe Experience Platform Edge Network] sends all events t
 
 Dynamic datastream configurations address this through sets of rules that you define for each service enabled for your datastream, which control what [!DNL CX Enterprise] solution receives each type of data.
 
+>[!IMPORTANT]
+>
+>[!DNL Dynamic Datastream Configuration] should not be used for consent data handling across solutions.
+
 ## [!DNL Dynamic Datastream Configurations] guide {#guide}
 
 If you are new to [!DNL Dynamic Datastream Configurations] or are planning a production implementation, read the full guide before configuring rules. The guide covers the event taxonomy, dataset strategies, use cases, best practices, and testing approach.
@@ -140,7 +144,7 @@ Dynamic datastream configuration rules work with specific data types to ensure o
 | Data Type | Status | Notes |
 |-----------|--------|-------|
 | String | Allowed | - |
-| Number (Integer, Long, Short, Byte) | Allowed | - |
+| Number (Double, Integer, Long, Short, Byte) | Allowed | - |
 | Enum | Allowed | - |
 | Boolean | Allowed | - |
 | Date | Allowed | - |
@@ -154,7 +158,7 @@ Rules can use the following operators, depending on the data type:
 | Data type | Supported operators |
 |-----------|-------------------|
 | **String** | `equals`, `starts with`, `ends with`, `contains`, `exists`, `does not equal`, `does not start with`, `does not end with`, `does not contain`, `does not exist` |
-| **Number (Long, Integer, Short, Byte)** | `equals`, `does not equal`, `greater than`, `less than`, `greater than or equal to`, `less than or equal to`, `exists`, `does not exist` |
+| **Number (Double, Long, Integer, Short, Byte)** | `equals`, `does not equal`, `greater than`, `less than`, `greater than or equal to`, `less than or equal to`, `exists`, `does not exist` |
 | **Boolean** | `equals true/false`, `does not equal true/false` |
 | **Enum** | `equals`, `does not equal`, `exists`, `does not exist` |
 | **Date** | `today`, `yesterday`, `this month`, `this year`, `custom date`, `in last`, `from`, `during`, `within`, `before`, `after`, `rolling range`, `in next`, `exists`, `does not exist` |

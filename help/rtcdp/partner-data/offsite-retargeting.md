@@ -114,15 +114,15 @@ A dialog appears, asking you to choose between [!UICONTROL Compose audience] and
 
 ![The [!UICONTROL Build rule] button is highlighted.](../assets/offsite-retargeting/select-build-rule.png)
 
-The Segment Builder page appears. On this page, you can use the components to build your audience.
+Audience Builder appears. On this page, you can use the components to build your audience.
 
-![Audience Builder is displayed.](../assets/offsite-retargeting/segment-builder.png)
+![Audience Builder is displayed.](../assets/offsite-retargeting/audience-builder.png)
 
 >[!NOTE]
 >
 >For more detailed information about using Audience Builder, please read the [Audience Builder UI guide](/help/segmentation/ui/audience-builder.md).
 
-To achieve the goal of finding these visitors, you'll first need to add a **[!UICONTROL Page View]** event to your audience. Select the **[!UICONTROL Events]** tab under **[!UICONTROL Fields]**, then drag and drop the **[!UICONTROL Page View]** event and add it to the events section canvas.
+To achieve the goal of finding these visitors, you'll first need to add a **[!UICONTROL Page Views]** event to your audience. In the **[!UICONTROL Events]** section, select **[!UICONTROL Add event]** to search for "Page view" to add a **[!UICONTROL Page Views]** event to the rule-building canvas.
 
 ![The [!UICONTROL Events] tab in the [!UICONTROL Fields] section is highlighted, while displaying the [!UICONTROL Page View ]event.](../assets/offsite-retargeting/add-page-view.png)
 

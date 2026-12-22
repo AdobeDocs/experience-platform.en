@@ -26,7 +26,7 @@ topic_v2:
 ---
 # Create audiences with predicted scores
 
-When a prediction run completes, predicted propensity scores are automatically consumed by Profiles. Enriching Profiles with Customer AI scores allows for the creation of audiences to find audiences based on their propensity scores. This section provides steps for creating audiences using Audience Builder. For a more robust tutorial on creating audiences, please see the [Audience Builder user guide](../../../segmentation/ui/audience-builder.md).
+When a prediction run completes, predicted propensity scores are automatically consumed by Profiles. Enriching Profiles with Customer AI scores allows for the creation of audiences to find audiences based on their propensity scores. This section provides steps for creating audiences using Audience Builder. For a more robust tutorial on creating audiences, please see the [Audience Builder user guide](/help/segmentation/ui/audience-builder.md).
 
 >[!IMPORTANT]
 >
@@ -34,22 +34,20 @@ When a prediction run completes, predicted propensity scores are automatically c
 
 In the Experience Platform UI, select **[!UICONTROL Audiences]** in the left navigation, followed by **[!UICONTROL Create audience]**. 
 
-![Screenshot of the Audiences page in the Experience Platform UI, showing the option to create a new audience.](../images/user-guide/segments_new.png)
+![The Create audience button is highlighted within Audience Portal.](../images/user-guide/select-create-audience.png)
 
-**Segment Builder** appears. From the left **[!UICONTROL Fields]** column and under the **[!UICONTROL Attributes]** tab, select the folder named **[!UICONTROL XDM Individual Profile]** and then select the folder with the namespace of your organization. The folder named **[!UICONTROL Customer AI]** contains the results of prediction runs and are named after the instance the scores belong to. Click an instance folder to access its results of the desired instance.
+**Audience Builder** appears. Within the **[!UICONTROL Attributes]** section, select **[!UICONTROL Add field]**, followed by the **[!UICONTROL XDM Individual Profile]** folder and the folder with the namespace of your organization to find the **[!UICONTROL CustomerAI]** folder. 
 
-![](../images/user-guide/results_new.png)
+![The CustomerAI folder is highlighted within the Discovery Panel.](../images/user-guide/results.png)
 
-Located in the center of Segment Builder, drag and drop the **[!UICONTROL Score]** attribute onto the *rule builder canvas* to define a rule.
+The **[!UICONTROL CustomerAI]** folder contains the results of prediction runs and are named after the instance the scores belong to. Select an instance folder to access results, including the score of the instance. To add the score to your audience, select **[!UICONTROL Add field]**. 
 
-Under the right-hand *Audience properties* column, provide a name for the audience.
+![The Add field button is highlighted for the Score attribute.](../images/user-guide/add-score.png)
 
-![](../images/user-guide/properties_new.png)
+Within the **Audience properties** section, provide a name for the audience. Select **[!UICONTROL Save as draft]** to save the audience as a draft or **[!UICONTROL Publish]** to save and publish the audience.
 
-Above the left-hand *Fields* column, select the **gear** icon and select a *Merge policy* from the drop-down. Select **[!UICONTROL Save]** to create the audience.
-
-![](../images/user-guide/merge_policy_new.png)
+![The Audience properties section is highlighted, as well as the options to save the audience.](../images/user-guide/properties.png)
 
 ## Next steps
 
-By following this tutorial, you have successfully found audiences based on their propensity scores using Segment Builder. You can now target your audiences by activating them to destinations. See the [destinations overview](../../../destinations/home.md) for more information.
+By following this tutorial, you have successfully found audiences based on their propensity scores using Audience Builder. You can now target your audiences by activating them to destinations. See the [destinations overview](/help/destinations/home.md) for more information.

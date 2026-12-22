@@ -89,6 +89,14 @@ To connect to this destination, follow the steps described in the [destination c
 
 ### Authenticate to destination {#authenticate}
 
+>[!NOTE]
+>
+>To write audience and dataset exports, assign the service principal at least the **[!UICONTROL Storage Blob Data Contributor]** role. Assign the role on the target storage account or container.
+>
+>Ensure that access control lists (ACLs) on the target container and folder also grant the service principal write access.
+>
+>If an export fails with HTTP `403` or `ACTBTC-2400-400` after a successful connection, check the role assignment and ACLs.
+
 To authenticate to the destination, fill in the required fields and select **[!UICONTROL Connect to destination]**.
 
 * **[!UICONTROL URL]**: The endpoint for [!DNL Azure Data Lake Storage Gen2]. The endpoint pattern is: `abfss://<container>@<accountname>.dfs.core.windows.net`.
