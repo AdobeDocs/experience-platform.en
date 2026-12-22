@@ -43,13 +43,9 @@ Before getting started with account audiences, please review the differences bet
 >
 >If you want to enable scheduled segmentation for your account audiences, you **must** open Audience Portal within the **Customer** section. If you enable scheduled segmentation within Audience Portal, this enable scheduled segmentation for **both** people-based audiences and account audiences.
 
-To access account audiences, select **[!UICONTROL Audiences]** in the **[!UICONTROL Accounts]** section.
+To access account audiences, select **[!UICONTROL Audiences]** in the **[!UICONTROL Accounts]** section. The [!UICONTROL Browse] page is displayed, showing a list of all the account audiences for the organization.
 
 ![The Audiences button is highlighted within the Accounts section.](../images/types/account/select.png)
-
-The [!UICONTROL Browse] page is displayed, showing a list of all the account audiences for the organization.
-
-![The account audiences belonging to the organization are displayed.](../images/types/account/browse.png)
 
 This view lists information about the audience, including name, profile count, origin, lifecycle status, created date, and last updated date.
 
@@ -61,17 +57,17 @@ You can also use the search and filtering functionality to quickly search and so
 >
 >Account audiences are evaluated using **batch** segmentation, and will be evaluated every 24 hours.
 
-To create an account audience, select **[!UICONTROL Create audience]** on the [!UICONTROL Browse] page.
+To create an account audience, select **[!UICONTROL Create audience]** in Audience Portal.
 
 ![The [!UICONTROL Create audience] button is highlighted on the account audience browse page.](../images/types/account/select-create-audience.png)
 
-Audience Builder appears. The account attributes and audiences are displayed on the left navigation bar. Under the [!UICONTROL Attributes] tab, you can add both Experience-Platform-created and custom attributes.
+Audience Builder appears. Within the [!UICONTROL Attributes] section, you can add Experience-Platform-created and custom attributes after selecting **[!UICONTROL Add field]**.
 
-![Segment Builder is displayed. Note that only the attributes and audiences are displayed.](../images/types/account/segment-builder.png)
+![Audience Builder is displayed.](../images/types/account/audience-builder.png)
 
-Under the [!UICONTROL Audiences] tab, you can add previously created people-based audiences to build off of when creating your own account audience.
+Within the Discovery Panel, under the [!UICONTROL Audiences] tab, you can add previously created people-based audiences to build off of when creating your own account audience.
 
-![The Audiences tab within the Segment Builder is highlighted.](../images/types/account/audiences.png)
+![The Audiences tab within the Discovery Panel in Audience Builder is highlighted.](../images/types/account/audiences.png)
 
 For more information on using Audience Builder, please read the [Audience Builder UI guide](../ui/audience-builder.md).
 
@@ -81,15 +77,15 @@ By default for account audiences, the Audience Builder UI displays the direct re
 
 To use the alternate relationship types, select ![the settings icon](../../images/icons/settings.png).
 
-![The settings icon is highlighted on the Fields section.](../images/types/account/select-settings.png)
+![The settings icon is highlighted within Audience Builder.](../images/types/account/select-settings.png)
 
-On the [!UICONTROL Settings] tab, select **[!UICONTROL Show relationship selectors]** in the **[!UICONTROL Relationship of fields]** section.
+On the [!UICONTROL Settings] tab, enable the **[!UICONTROL Show relation selectors]** toggle.
 
-![The Show relation selectors toggle is selected within the Relationship of fields section of the Settings tab.](../images/types/account/show-relation-selectors.png)
+![The Show relation selectors toggle is selected within settings.](../images/types/account/show-relation-selectors.png)
 
-Select ![the settings icon](../../images/icons/settings.png) again to return to the [!UICONTROL Fields] tab. You can now see the **[!UICONTROL Establish relationships]** section, which lets you establish how the account is connected to the person and how the person is connected to the opportunity.
+Once the toggle is enabled, you can now establish how the account is connected to the person and how the person is connected to the opportunity.
 
-![The Establish relationships section is highlighted, displaying the options for how to connect an account to person and how to connect a person to an opportunity.](../images/types/account/establish-relationships.png)
+![The options for how to connect an account to person and how to connect a person to an opportunity are highlighted within settings.](../images/types/account/establish-relationships.png)
 
 When connecting the account to the person, you can choose from the following options:
 

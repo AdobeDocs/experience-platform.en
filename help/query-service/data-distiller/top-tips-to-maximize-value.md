@@ -679,19 +679,19 @@ To create a new audience, select **[!UICONTROL Create Audience]** in the top-rig
 
 ![The Create audience dialog with Build rule selected and Create highlighted.](../images/data-distiller/top-tips-to-maximize-value/create-audience-dialog.png)  
 
-The Audience Composition UI provides access to profile attributes. Navigate to **[!UICONTROL Attributes] > [!UICONTROL XDM Individual Profile]** to view available attributes.
+The Audience Builder UI provides access to profile attributes. Navigate to **[!UICONTROL Attributes] > [!UICONTROL XDM Individual Profile]** to view available attributes.
 
 For more details on using Audience Composition, see the [Audience Composition UI guide](../../segmentation/ui/audience-composition.md). For more details on using Audience Builder, see the [Audience Builder UI guide](../../segmentation/ui/audience-builder.md).
 
-![The Audience Composition UI with XDM Individual Profile attributes available.](../images/data-distiller/top-tips-to-maximize-value/audience-composer.png)  
+![The Audience Builder UI with XDM Individual Profile attributes available.](../images/data-distiller/top-tips-to-maximize-value/audience-composer.png)  
 
 Custom attributes created in Data Distiller are stored in the folder matching the tenant namespace name, which appears next to the sandbox name. These attributes can be used to define audience segmentation criteria.  
 
-![Custom attributes displayed in the Audience Composition UI.](../images/data-distiller/top-tips-to-maximize-value/custom-attributes.png)  
+![Custom attributes displayed in the Audience Builder UI.](../images/data-distiller/top-tips-to-maximize-value/custom-attributes.png)  
 
-To build an audience using RFM attributes, drag and drop the `Rfm_Model` attribute into the Audience Composer. These attributes can be used for Edge, Streaming, and Batch Audiences.  
+To build an audience using RFM attributes, drag and drop the `Rfm_Model` attribute into Audience Builder. These attributes can be used for Edge, Streaming, and Batch Audiences.  
 
-![Creating an audience in the Audience Composition UI.](../images/data-distiller/top-tips-to-maximize-value/drag-and-drop.png)  
+![Creating an audience in the Audience Builder UI.](../images/data-distiller/top-tips-to-maximize-value/drag-and-drop.png)  
 
 To finalize the audience, select **[!UICONTROL Save and Publish]** in the top-right corner. After saving, the newly created audience appears in the [!UICONTROL Audiences] workspace, where you can review its summary and qualifying criteria.  
 
